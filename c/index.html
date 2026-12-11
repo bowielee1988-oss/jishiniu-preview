@@ -1,0 +1,2960 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="吉时牛 3.0：即时分享，及时增长。一套企业自己说了算的 AI 私域商业系统。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-title" content="吉时牛" />
+  <style id="share-mobile-patch">
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    @media (hover: none) { * { -webkit-tap-highlight-color: transparent; } }
+  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>吉时牛 3.0 · 即时分享，及时增长</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231D1D1F'/%3E%3Cpath d='M17.8 7L11 17.2h5.1L14.2 25 21 14.8h-5.1L17.8 7z' fill='%23F5F5F7'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg-hero: #F7F7F5;
+      --bg-gallery: #F5F5F7;
+      --bg-pure: #FFFFFF;
+      --ink: #1D1D1F;
+      --ink-dot: #111113;
+      --muted: #86868B;
+      --sub: #6E6E73;
+      --accent: #0071E3;
+      --brand-rose: #DF2D7A;
+      --hairline: rgba(29, 29, 31, 0.09);
+      --surface-glass: rgba(255, 255, 255, 0.76);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+      --text-display: clamp(1.85rem, 3.3vw, 2.85rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-tab: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      background-color: var(--bg-hero);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100%;
+      background-color: var(--bg-hero);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+      line-height: 1.45;
+    }
+
+    img, svg, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Host isolation & anti-overlap button discipline */
+    button {
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      height: auto !important;
+      white-space: normal !important;
+      box-shadow: none !important;
+      box-sizing: border-box !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================
+       GLOBAL APPLE FROSTED HEADER
+       ========================================================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      transition: background-color 0.24s var(--ease-apple), border-color 0.24s var(--ease-apple), backdrop-filter 0.24s var(--ease-apple);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(247, 247, 245, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom-color: var(--hairline);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 2.8vw, 40px);
+      min-width: 0;
+    }
+
+    .nav-link {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--sub);
+      transition: color 0.18s var(--ease-apple);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      transition: transform 0.2s var(--ease-apple), background-color 0.2s var(--ease-apple);
+      flex-shrink: 0;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      background-color: #000000;
+    }
+
+    /* =========================================================
+       SCREEN 1 · KINDRED LED DOT-MATRIX HALFTONE HERO
+       ========================================================= */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 680px;
+      background-color: var(--bg-hero);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #halftoneCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 3;
+      width: min(92vw, 760px);
+      margin: clamp(112px, 17vh, 176px) auto 0;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-size: clamp(2.55rem, 5.2vw, 4.65rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-title-muted {
+      display: block;
+      color: var(--muted);
+    }
+
+    .hero-title-ink {
+      display: block;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 18px auto 0;
+      max-width: 34em;
+      font-size: var(--text-body);
+      font-weight: 400;
+      color: var(--sub);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-cta-wrap {
+      position: relative;
+      display: inline-block;
+      margin-top: clamp(26px, 3.2vw, 40px);
+      pointer-events: auto;
+    }
+
+    .hero-cta-wrap::before {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: -7px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #ffcf5a, #7dffa8, #5ad7ff, #9b7bff, #ff6fd8, #ffb36b);
+      filter: blur(10px);
+      opacity: 0.86;
+      z-index: -1;
+      transition: opacity 0.24s var(--ease-apple), filter 0.24s var(--ease-apple), transform 0.24s var(--ease-apple);
+    }
+
+    .hero-cta-wrap:hover::before {
+      opacity: 1;
+      filter: blur(13px);
+      transform: translateY(2px);
+    }
+
+    .hero-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 26px;
+      border-radius: 999px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      transition: transform 0.22s var(--ease-apple), background-color 0.22s var(--ease-apple);
+    }
+
+    .hero-cta-pill:hover {
+      transform: translateY(-1px);
+      background-color: #000000;
+    }
+
+    .hero-footer {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px clamp(22px, 4vh, 42px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pose-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--hairline);
+    }
+
+    .pose-tab {
+      padding: 5px 13px;
+      min-height: 28px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--sub);
+      transition: background-color 0.2s var(--ease-apple), color 0.2s var(--ease-apple);
+    }
+
+    .pose-tab[aria-selected="true"] {
+      background-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .endorse-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px clamp(18px, 3.2vw, 40px);
+      color: var(--sub);
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+
+    .endorse-logo-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lanka-logo {
+      height: 20px;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.88;
+    }
+
+    .endorse-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background-color: rgba(29, 29, 31, 0.25);
+    }
+
+    /* =========================================================
+       SCREEN 2 · BLENDY 970MS 5-LAYER PARALLAX GALLERY
+       ========================================================= */
+    .gallery-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 740px;
+      max-height: 1040px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      background-color: #F2F5F9;
+    }
+
+    .slides-viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .gallery-slide {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 0;
+      will-change: clip-path;
+    }
+
+    .gallery-slide.is-current {
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .gallery-slide.is-incoming {
+      visibility: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .slide-bg-0 { background-color: #F2F5F9; }
+    .slide-bg-1 { background-color: #EEF4FA; }
+    .slide-bg-2 { background-color: #F8F5F0; }
+    .slide-bg-3 { background-color: #EFF6F3; }
+    .slide-bg-4 { background-color: #F3F1F8; }
+    .slide-bg-5 { background-color: #FAF1F4; }
+
+    .parallax-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Layer 1: Giant Word (factor 0.40) */
+    .layer-word {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .giant-word {
+      font-size: clamp(9.5rem, 25vw, 22rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      text-shadow: 0 18px 48px rgba(29, 29, 31, 0.045);
+      -webkit-text-stroke: 1px rgba(29, 29, 31, 0.04);
+      white-space: nowrap;
+      transform: translateY(-10px);
+    }
+
+    /* Layer 2: Soft Floor Shadows (factor 0.30) */
+    .layer-shadow {
+      z-index: 2;
+    }
+
+    .floor-shadow {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(29, 29, 31, 0.14), rgba(29, 29, 31, 0));
+      filter: blur(5px);
+    }
+
+    .floor-shadow.main {
+      width: min(420px, 68vw);
+      height: 36px;
+      left: 50%;
+      bottom: clamp(92px, 12vh, 130px);
+      transform: translateX(-50%);
+    }
+
+    .floor-shadow.left {
+      width: 170px;
+      height: 22px;
+      left: 16%;
+      bottom: 20%;
+    }
+
+    .floor-shadow.right {
+      width: 170px;
+      height: 22px;
+      right: 16%;
+      bottom: 22%;
+    }
+
+    /* Layer 3: Central Apple Hardware Mockup (factor 0.15) */
+    .layer-device {
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 132px 18px 96px;
+    }
+
+    .slide-headline-block {
+      text-align: center;
+      margin-bottom: 18px;
+      pointer-events: auto;
+      max-width: 92vw;
+    }
+
+    .slide-module-name {
+      font-size: var(--text-display);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .slide-module-slogan {
+      margin-top: 4px;
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--sub);
+    }
+
+    /* Apple Hardware Frame: Titanium iPhone & Studio Display */
+    .hw-iphone {
+      pointer-events: auto;
+      width: min(316px, 86vw);
+      background: linear-gradient(145deg, #3A3A3E 0%, #1C1C1E 50%, #2C2C30 100%);
+      border-radius: 40px;
+      padding: 10px;
+      box-shadow: 0 26px 60px rgba(29, 29, 31, 0.16), inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+    }
+
+    .hw-iphone-screen {
+      background-color: #FFFFFF;
+      border-radius: 31px;
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 332px;
+      justify-content: space-between;
+    }
+
+    .dynamic-island {
+      width: 78px;
+      height: 20px;
+      border-radius: 999px;
+      background-color: #111113;
+      margin: 0 auto;
+    }
+
+    .hw-studio {
+      pointer-events: auto;
+      width: min(500px, 90vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hw-studio-bezel {
+      width: 100%;
+      background: linear-gradient(160deg, #2B2B2E 0%, #141416 100%);
+      border-radius: 22px;
+      padding: 11px 11px 16px;
+      box-shadow: 0 26px 60px rgba(29, 29, 31, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .hw-studio-screen {
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      padding: 16px 18px;
+      min-height: 276px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hw-studio-chin {
+      width: 100%;
+      height: 18px;
+      background: linear-gradient(90deg, #D5D6DA, #ECECEF, #D0D1D6);
+      border-radius: 0 0 14px 14px;
+      margin-top: -4px;
+    }
+
+    .hw-studio-stand {
+      width: 82px;
+      height: 34px;
+      background: linear-gradient(180deg, #C7C8CC 0%, #E5E6EA 75%, #B8B9BE 100%);
+      clip-path: polygon(14% 0%, 86% 0%, 100% 100%, 0% 100%);
+    }
+
+    .hw-studio-foot {
+      width: 126px;
+      height: 5px;
+      border-radius: 999px;
+      background: #C4C5CA;
+    }
+
+    /* Interactive Screen UI inside Devices */
+    .mock-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background-color: #F3F3F6;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .mock-tab {
+      min-width: 0;
+      min-height: 30px;
+      padding: 5px 6px;
+      border-radius: 9px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--sub);
+      text-align: center;
+      transition: background-color 0.18s var(--ease-apple), color 0.18s var(--ease-apple);
+    }
+
+    .mock-tab.is-active {
+      background-color: #FFFFFF;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .mock-stage {
+      background-color: #F7F7FA;
+      border: 1px solid rgba(29, 29, 31, 0.06);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mock-visual {
+      width: 100%;
+      height: 64px;
+      border-radius: 11px;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(29, 29, 31, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      overflow: hidden;
+    }
+
+    .mock-visual svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .mock-metric {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mock-accent-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--brand-rose);
+      flex-shrink: 0;
+    }
+
+    .mock-line {
+      font-size: var(--text-sm);
+      color: var(--sub);
+      overflow-wrap: anywhere;
+    }
+
+    .mock-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mock-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      transition: transform 0.18s var(--ease-apple), background-color 0.18s var(--ease-apple);
+    }
+
+    .mock-btn:hover {
+      transform: translateY(-1px);
+      background-color: var(--accent);
+    }
+
+    .mock-feedback {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--accent);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* Layer 4: Floating Interactive Feature Capsules (factor 0.55) */
+    .layer-capsules {
+      z-index: 4;
+    }
+
+    .float-capsule-slot {
+      position: absolute;
+      pointer-events: auto;
+    }
+
+    .slot-tl { left: max(4%, calc(50% - 450px)); top: 27%; }
+    .slot-bl { left: max(5%, calc(50% - 430px)); bottom: 23%; }
+    .slot-tr { right: max(4%, calc(50% - 450px)); top: 31%; }
+
+    @keyframes floatBob {
+      from { transform: translateY(-6px) rotate(-1.2deg); }
+      to   { transform: translateY(6px) rotate(1.2deg); }
+    }
+
+    .float-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(29, 29, 31, 0.08);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink);
+      animation: floatBob var(--bob-dur, 4.2s) ease-in-out var(--bob-delay, -1.2s) infinite alternate;
+      transition: border-color 0.2s var(--ease-apple), background-color 0.2s var(--ease-apple);
+    }
+
+    .float-capsule.is-active,
+    .float-capsule:hover {
+      background-color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .cap-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+
+    /* Layer 5: Blurred Foreground Corner Depth Accents (factor 0.75) */
+    .layer-corner {
+      z-index: 5;
+    }
+
+    .corner-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(16px);
+      opacity: 0.65;
+    }
+
+    .corner-orb.bl {
+      width: 210px;
+      height: 210px;
+      left: -55px;
+      bottom: -45px;
+      background: radial-gradient(circle at 35% 35%, #FFFFFF, rgba(29, 29, 31, 0.08));
+    }
+
+    .corner-orb.tr {
+      width: 180px;
+      height: 180px;
+      right: -45px;
+      top: 64px;
+      background: radial-gradient(circle at 35% 35%, #FFFFFF, rgba(0, 113, 227, 0.11));
+    }
+
+    /* Gallery Fixed UI Overlay: Gliding Underline Tabs & Bottom Arrows */
+    .gallery-chrome {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 76px 24px 26px;
+    }
+
+    .gallery-tabs-bar {
+      align-self: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px clamp(12px, 2.5vw, 34px);
+      pointer-events: auto;
+      padding: 4px 2px 8px;
+      max-width: 100%;
+    }
+
+    .gallery-tab {
+      position: relative;
+      padding: 6px 4px;
+      min-height: 32px;
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--sub);
+      transition: color 0.2s var(--ease-apple);
+    }
+
+    .gallery-tab[aria-current="true"] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .gallery-underline {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 2px;
+      width: 48px;
+      background-color: var(--ink);
+      border-radius: 2px;
+      pointer-events: none;
+      transition: transform 0.6s var(--ease-tab), width 0.6s var(--ease-tab);
+    }
+
+    .gallery-bottom-controls {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .gallery-arrow {
+      pointer-events: auto;
+      width: 46px;
+      height: 46px !important;
+      min-height: 46px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: transform 0.2s var(--ease-apple), background-color 0.2s var(--ease-apple);
+      flex-shrink: 0;
+    }
+
+    .gallery-arrow:hover {
+      background-color: #FFFFFF;
+      transform: scale(1.04);
+    }
+
+    .gallery-buy-jump {
+      pointer-events: auto;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      padding: 8px 18px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--hairline);
+      transition: background-color 0.2s var(--ease-apple);
+    }
+
+    .gallery-buy-jump:hover {
+      background-color: #FFFFFF;
+    }
+
+    /* =========================================================
+       SCREEN 3 · APPLE COMPARE SEGMENTED SWITCH
+       ========================================================= */
+    .compare-section {
+      background-color: var(--bg-pure);
+      padding: clamp(72px, 10vh, 116px) 24px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .section-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: var(--text-display);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.018em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      margin-top: 10px;
+      font-size: var(--text-body);
+      color: var(--sub);
+    }
+
+    .segmented-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 34px;
+    }
+
+    .ios-segmented {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background-color: #EFEFF4;
+      padding: 4px;
+      border-radius: 999px;
+      width: min(100%, 520px);
+    }
+
+    .ios-seg-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: transform 0.24s var(--ease-apple);
+      pointer-events: none;
+    }
+
+    .ios-seg-btn {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      min-height: 38px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--sub);
+      text-align: center;
+      transition: color 0.2s var(--ease-apple);
+    }
+
+    .ios-seg-btn[aria-selected="true"] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .compare-grid {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .compare-card {
+      min-width: 0;
+      min-height: 0;
+      background-color: var(--bg-gallery);
+      border-radius: 26px;
+      padding: clamp(28px, 3.6vw, 42px) 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.22s var(--ease-apple), opacity 0.22s var(--ease-apple), background-color 0.22s var(--ease-apple);
+    }
+
+    .compare-card.is-muted-mode {
+      background-color: #F7F7F8;
+    }
+
+    .compare-label {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .compare-value {
+      font-size: var(--text-display);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .compare-card.is-muted-mode .compare-value {
+      color: #515154;
+    }
+
+    .compare-note {
+      font-size: var(--text-sm);
+      color: var(--sub);
+      overflow-wrap: anywhere;
+    }
+
+    /* =========================================================
+       SCREEN 4 · APPLE BUY STRIP TRANSPARENT CONFIGURATOR
+       ========================================================= */
+    .pricing-section {
+      background-color: var(--bg-gallery);
+      padding: clamp(72px, 10vh, 116px) 24px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .buy-workspace {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .tier-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .tier-card {
+      min-width: 0;
+      min-height: 148px;
+      background-color: #FFFFFF;
+      border: 2px solid rgba(29, 29, 31, 0.08);
+      border-radius: 22px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-align: left;
+      gap: 14px;
+      transition: border-color 0.18s var(--ease-apple), transform 0.18s var(--ease-apple);
+    }
+
+    .tier-card:hover {
+      border-color: rgba(29, 29, 31, 0.28);
+    }
+
+    .tier-card[aria-checked="true"] {
+      border-color: var(--accent);
+    }
+
+    .tier-top {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tier-name {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .tier-seats {
+      font-size: var(--text-sm);
+      color: var(--sub);
+    }
+
+    .tier-bottom {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tier-price {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tier-unit {
+      font-size: var(--text-sm);
+      color: var(--sub);
+    }
+
+    .summary-panel {
+      min-width: 0;
+      background-color: #FFFFFF;
+      border-radius: 26px;
+      padding: 28px 26px;
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .summary-head {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .summary-tier-title {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .summary-price-line {
+      font-size: var(--text-display);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .summary-meta {
+      font-size: var(--text-sm);
+      color: var(--sub);
+    }
+
+    .included-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .included-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .check-mark {
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .summary-cta {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: var(--text-body);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s var(--ease-apple), transform 0.18s var(--ease-apple);
+    }
+
+    .summary-cta:hover {
+      background-color: #0077ED;
+      transform: translateY(-1px);
+    }
+
+    .summary-boundary {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .site-footer {
+      background-color: var(--bg-pure);
+      border-top: 1px solid var(--hairline);
+      padding: 36px 24px 44px;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-logos {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo-jsn {
+      height: 26px;
+      width: auto;
+    }
+
+    .footer-logo-lk {
+      height: 18px;
+      width: auto;
+      opacity: 0.85;
+    }
+
+    .footer-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: var(--text-sm);
+      color: var(--sub);
+    }
+
+    /* =========================================================
+       ADVISOR MODAL (ZERO GHOST OVERLAY)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(29, 29, 31, 0.36);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.22s var(--ease-apple), visibility 0.22s var(--ease-apple);
+    }
+
+    .modal-backdrop.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none !important;
+    }
+
+    .modal-sheet {
+      width: min(100%, 440px);
+      max-height: min(560px, 88vh);
+      overflow-y: auto;
+      background-color: #FFFFFF;
+      border-radius: 26px;
+      padding: 28px 26px;
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px !important;
+      min-height: 32px;
+      border-radius: 50%;
+      background-color: #F2F2F7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-body);
+      color: var(--sub);
+    }
+
+    .modal-selected-plan {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: var(--bg-gallery);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-input {
+      width: 100%;
+      box-sizing: border-box;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(29, 29, 31, 0.16);
+      background-color: #FFFFFF;
+      font-family: inherit;
+      font-size: var(--text-body);
+      color: var(--ink);
+      line-height: normal;
+    }
+
+    .modal-submit {
+      min-height: 44px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: var(--text-body);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-success {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 16px;
+      background-color: #EFF6F3;
+      color: var(--ink);
+      font-size: var(--text-sm);
+    }
+
+    .modal-success.is-visible {
+      display: flex;
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS (TABLET & 390PX MOBILE)
+       ========================================================= */
+    @media (max-width: 1024px) {
+      .layer-capsules {
+        display: none;
+      }
+      .buy-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner {
+        padding: 12px 16px;
+      }
+      .main-nav {
+        display: none;
+      }
+      .brand-logo {
+        height: 26px;
+      }
+      .hero-section {
+        min-height: 640px;
+      }
+      .hero-copy {
+        margin-top: clamp(92px, 14vh, 128px);
+      }
+      .endorse-dot {
+        display: none;
+      }
+      .endorse-strip {
+        gap: 8px 16px;
+      }
+      .gallery-section {
+        height: 100svh;
+        min-height: 760px;
+      }
+      .gallery-chrome {
+        padding: 66px 12px 18px;
+      }
+      .gallery-tabs-bar {
+        gap: 4px 10px;
+      }
+      .gallery-tab {
+        font-size: var(--text-sm);
+        padding: 4px 3px;
+      }
+      .layer-device {
+        padding: 148px 14px 86px;
+      }
+      .hw-studio-screen {
+        padding: 14px;
+        min-height: 256px;
+      }
+      .hw-iphone-screen {
+        min-height: 304px;
+      }
+      .compare-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+      .tier-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 380px) {
+      .tier-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .float-capsule {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       APPLE MINIMAL FROSTED HEADER
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-link" aria-label="吉时牛 NIU NOW 首页">
+        <img src="./assets/资源 6.png" alt="NIU NOW" class="brand-logo" width="79" height="30">
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#hero" class="nav-link">点阵首屏</a>
+        <a href="#gallery" class="nav-link">六大板块</a>
+        <a href="#compare" class="nav-link">模式对比</a>
+        <a href="#pricing" class="nav-link">透明选型</a>
+      </nav>
+      <button type="button" class="nav-cta" id="headerBookBtn">预约顾问</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SCREEN 1 · KINDRED LED DOT-MATRIX HALFTONE HERO
+         ========================================================= -->
+    <section class="hero-section" id="hero" aria-label="吉时牛点阵交互首屏">
+      <canvas id="halftoneCanvas" aria-hidden="true"></canvas>
+
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          <span class="hero-title-muted">即时分享，</span>
+          <span class="hero-title-ink">及时增长。</span>
+        </h1>
+        <p class="hero-sub">一套企业自己说了算的 AI 私域商业系统。</p>
+        <div class="hero-cta-wrap">
+          <a href="#gallery" class="hero-cta-pill">探索六大板块</a>
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        <div class="pose-switcher" role="tablist" aria-label="点阵姿态切换">
+          <button type="button" class="pose-tab" role="tab" aria-selected="true" data-pose="0">连接之手</button>
+          <button type="button" class="pose-tab" role="tab" aria-selected="false" data-pose="1">吉时牛图腾</button>
+          <button type="button" class="pose-tab" role="tab" aria-selected="false" data-pose="2">六核飞轮</button>
+        </div>
+
+        <div class="endorse-strip">
+          <span class="endorse-logo-item">
+            <img src="./assets/01_logo_lanka_light_bg.png" alt="蓝卡吉时集团" class="lanka-logo" width="105" height="20">
+            <span>蓝卡吉时集团背书</span>
+          </span>
+          <span class="endorse-dot" aria-hidden="true"></span>
+          <span>20年供应链积淀</span>
+          <span class="endorse-dot" aria-hidden="true"></span>
+          <span>服务 50,000+ 企业</span>
+          <span class="endorse-dot" aria-hidden="true"></span>
+          <span>京杭佛三大自建仓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 2 · BLENDY 970MS 5-LAYER PARALLAX GALLERY
+         ========================================================= -->
+    <section class="gallery-section" id="gallery" aria-label="六大板块全屏视差画廊">
+      <div class="slides-viewport" id="slidesViewport"></div>
+
+      <div class="gallery-chrome">
+        <div class="gallery-tabs-bar" id="galleryTabsBar" role="tablist" aria-label="六大功能板块">
+          <button type="button" class="gallery-tab" role="tab" data-slide="0" aria-current="true">电子名片</button>
+          <button type="button" class="gallery-tab" role="tab" data-slide="1">企业官网</button>
+          <button type="button" class="gallery-tab" role="tab" data-slide="2">品牌商城</button>
+          <button type="button" class="gallery-tab" role="tab" data-slide="3">严选供应链</button>
+          <button type="button" class="gallery-tab" role="tab" data-slide="4">AI 智能</button>
+          <button type="button" class="gallery-tab" role="tab" data-slide="5">吉时分享</button>
+          <span class="gallery-underline" id="galleryUnderline" aria-hidden="true"></span>
+        </div>
+
+        <div class="gallery-bottom-controls">
+          <button type="button" class="gallery-arrow" id="prevSlideBtn" aria-label="上一板块">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M 24 14 H 4 M 12 6 l -8 8 8 8"/>
+            </svg>
+          </button>
+
+          <a href="#pricing" class="gallery-buy-jump">透明选型</a>
+
+          <button type="button" class="gallery-arrow" id="nextSlideBtn" aria-label="下一板块">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M 4 14 h 20 M 16 6 l 8 8 -8 8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 3 · APPLE COMPARE THREE-SELF PRINCIPLES
+         ========================================================= -->
+    <section class="compare-section" id="compare" aria-label="三自原则模式对比">
+      <div class="section-shell">
+        <div class="section-header">
+          <h2 class="section-title">把客户与增长握在自己手里</h2>
+          <p class="section-sub">三自商业原则，一套系统闭环交付。</p>
+        </div>
+
+        <div class="segmented-wrap">
+          <div class="ios-segmented" role="tablist" aria-label="商业模式对比切换">
+            <span class="ios-seg-thumb" id="compareThumb" aria-hidden="true"></span>
+            <button type="button" class="ios-seg-btn" role="tab" aria-selected="true" data-mode="0">吉时牛一体引擎</button>
+            <button type="button" class="ios-seg-btn" role="tab" aria-selected="false" data-mode="1">传统公域买量</button>
+            <button type="button" class="ios-seg-btn" role="tab" aria-selected="false" data-mode="2">传统软件外包</button>
+          </div>
+        </div>
+
+        <div class="compare-grid" id="compareGrid">
+          <article class="compare-card">
+            <span class="compare-label" id="cmpLabel0">客户归属</span>
+            <strong class="compare-value" id="cmpVal0">100% 自有</strong>
+            <p class="compare-note" id="cmpNote0">会员与订单沉淀自家账户</p>
+          </article>
+          <article class="compare-card">
+            <span class="compare-label" id="cmpLabel1">交易抽佣</span>
+            <strong class="compare-value" id="cmpVal1">0%</strong>
+            <p class="compare-note" id="cmpNote1">货款直进企业自有商户号</p>
+          </article>
+          <article class="compare-card">
+            <span class="compare-label" id="cmpLabel2">上线周期</span>
+            <strong class="compare-value" id="cmpVal2">15 日</strong>
+            <p class="compare-note" id="cmpNote2">最快 3 天跑通标准交付</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 4 · APPLE BUY STRIP TRANSPARENT CONFIGURATOR
+         ========================================================= -->
+    <section class="pricing-section" id="pricing" aria-label="官方统一指导价选型舱">
+      <div class="section-shell">
+        <div class="section-header">
+          <h2 class="section-title">透明选型，六大板块一体交付</h2>
+          <p class="section-sub">全国统一终端指导价，零隐藏拆卖。</p>
+        </div>
+
+        <div class="buy-workspace">
+          <div class="tier-strip" role="radiogroup" aria-label="选择团队规模版本" id="tierStrip">
+            <button type="button" class="tier-card" role="radio" aria-checked="true" data-tier="0">
+              <div class="tier-top">
+                <span class="tier-name">标准版</span>
+                <span class="tier-seats">1–49 人团队</span>
+              </div>
+              <div class="tier-bottom">
+                <span class="tier-price">¥19,800</span>
+                <span class="tier-unit">每年 · 含 1 次线上培训</span>
+              </div>
+            </button>
+
+            <button type="button" class="tier-card" role="radio" aria-checked="false" data-tier="1">
+              <div class="tier-top">
+                <span class="tier-name">专业版</span>
+                <span class="tier-seats">50–99 人团队</span>
+              </div>
+              <div class="tier-bottom">
+                <span class="tier-price">¥29,800</span>
+                <span class="tier-unit">每年 · 含 4 次线上培训</span>
+              </div>
+            </button>
+
+            <button type="button" class="tier-card" role="radio" aria-checked="false" data-tier="2">
+              <div class="tier-top">
+                <span class="tier-name">旗舰版</span>
+                <span class="tier-seats">100–200 人团队</span>
+              </div>
+              <div class="tier-bottom">
+                <span class="tier-price">¥39,800</span>
+                <span class="tier-unit">每年 · 多门店不限次培训</span>
+              </div>
+            </button>
+
+            <button type="button" class="tier-card" role="radio" aria-checked="false" data-tier="3">
+              <div class="tier-top">
+                <span class="tier-name">专项档</span>
+                <span class="tier-seats">201–299 人区间</span>
+              </div>
+              <div class="tier-bottom">
+                <span class="tier-price">专项报批</span>
+                <span class="tier-unit">暂未定价 · 提交业务报批</span>
+              </div>
+            </button>
+
+            <button type="button" class="tier-card" role="radio" aria-checked="false" data-tier="4">
+              <div class="tier-top">
+                <span class="tier-name">集团版</span>
+                <span class="tier-seats">300 人以上规模</span>
+              </div>
+              <div class="tier-bottom">
+                <span class="tier-price">集团定制</span>
+                <span class="tier-unit">按行业门店与部署核定</span>
+              </div>
+            </button>
+          </div>
+
+          <aside class="summary-panel" aria-live="polite">
+            <div class="summary-head">
+              <span class="summary-tier-title" id="sumTitle">标准版 · 1–49 人团队</span>
+              <strong class="summary-price-line" id="sumPrice">¥19,800 / 年</strong>
+              <span class="summary-meta" id="sumMeta">人均约 ¥404/年 · 按席位与基础算力交付</span>
+            </div>
+
+            <ul class="included-list">
+              <li class="included-item"><span class="check-mark">✓</span><span>吉时电子名片：分享，你才能被看见</span></li>
+              <li class="included-item"><span class="check-mark">✓</span><span>吉时企业官网：真实力看官网</span></li>
+              <li class="included-item"><span class="check-mark">✓</span><span>吉时品牌商城：自家的店自己管</span></li>
+              <li class="included-item"><span class="check-mark">✓</span><span>吉时严选供应链：吉时自营+严选，海量货源</span></li>
+              <li class="included-item"><span class="check-mark">✓</span><span>吉时 AI 智能：AI 无所不能</span></li>
+              <li class="included-item"><span class="check-mark">✓</span><span>吉时分享：分享，想你所享</span></li>
+            </ul>
+
+            <button type="button" class="summary-cta" id="openAdvisorBtn">预约专属架构顾问</button>
+            <p class="summary-boundary">最快 3 天跑通 · 标准 7–15 工作日交付</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MINIMALIST GALLERY FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logos">
+        <img src="./assets/资源 6.png" alt="NIU NOW" class="footer-logo-jsn" width="69" height="26">
+        <img src="./assets/01_logo_lanka_light_bg.png" alt="蓝卡吉时集团" class="footer-logo-lk" width="94" height="18">
+      </div>
+      <div class="footer-facts">
+        <span>杭州吉时牛科技有限公司</span>
+        <span>专线 17310656552</span>
+        <span>杭州上城区近江时代大厦 B座 19楼</span>
+        <span>不代运营 · 不碰资金 · 主体归企业</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       ADVISOR BOOKING SHEET MODAL
+       ========================================================= -->
+  <div class="modal-backdrop is-hidden" id="advisorModal" role="dialog" aria-modal="true" aria-labelledby="advisorModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h3 class="modal-title" id="advisorModalTitle">预约吉时牛架构顾问</h3>
+        <button type="button" class="modal-close" id="closeAdvisorBtn" aria-label="关闭窗口">×</button>
+      </div>
+
+      <div class="modal-selected-plan" id="modalPlanBadge">已选方案：标准版（1–49 人）· ¥19,800/年</div>
+
+      <form class="modal-form" id="advisorForm">
+        <input type="text" class="modal-input" id="companyInput" placeholder="企业或品牌名称" required aria-label="企业或品牌名称">
+        <input type="tel" class="modal-input" id="phoneInput" placeholder="联系人手机号码" required aria-label="联系人手机号码">
+        <button type="submit" class="modal-submit">确认预约回电</button>
+      </form>
+
+      <div class="modal-success" id="modalSuccess" role="status">
+        <strong>预约登记已就绪</strong>
+        <span id="modalSuccessText">架构顾问将于工作日内与您联系。</span>
+        <span>直拨专线：17310656552</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let prefersReducedMotion = reduceMotionQuery.matches;
+      reduceMotionQuery.addEventListener('change', (e) => {
+        prefersReducedMotion = e.matches;
+      });
+
+      /* =========================================================
+         HEADER SCROLL SEPARATION
+         ========================================================= */
+      const siteHeader = document.getElementById('siteHeader');
+      function syncHeaderScroll() {
+        if (window.scrollY > 18) {
+          siteHeader.classList.add('is-scrolled');
+        } else {
+          siteHeader.classList.remove('is-scrolled');
+        }
+      }
+      window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+      syncHeaderScroll();
+
+      /* =========================================================
+         SCREEN 1 · KINDRED 60FPS 5-LEVEL LED HALFTONE ENGINE
+         ========================================================= */
+      const canvas = document.getElementById('halftoneCanvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const poseTabs = Array.from(document.querySelectorAll('.pose-tab'));
+
+      const LEVELS = [0, 0.26, 0.52, 0.78, 1];
+      const POSE_HOLD = 6.0;
+      const DISSOLVE_DUR = 1.45;
+
+      const fA = document.createElement('canvas');
+      const fB = document.createElement('canvas');
+      const fACtx = fA.getContext('2d', { willReadFrequently: true });
+      const fBCtx = fB.getContext('2d', { willReadFrequently: true });
+
+      /* Pre-rendered high-precision offline grayscale sculptural tiles */
+      const SRC_W = 640;
+      const SRC_H = 420;
+      const handLeftTile = document.createElement('canvas');
+      const handRightTile = document.createElement('canvas');
+      const bullTile = document.createElement('canvas');
+      const flywheelBaseTile = document.createElement('canvas');
+      [handLeftTile, handRightTile, bullTile, flywheelBaseTile].forEach((c) => {
+        c.width = SRC_W;
+        c.height = SRC_H;
+      });
+
+      function fillSculptedCapsule(g, x1, y1, x2, y2, r1, r2, dark, mid, rim) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+        const maxR = Math.max(r1, r2);
+        const grad = g.createLinearGradient(
+          (x1 + x2) * 0.5 + nx * maxR,
+          (y1 + y2) * 0.5 + ny * maxR,
+          (x1 + x2) * 0.5 - nx * maxR,
+          (y1 + y2) * 0.5 - ny * maxR
+        );
+        grad.addColorStop(0, rim);
+        grad.addColorStop(0.38, mid);
+        grad.addColorStop(0.82, dark);
+        grad.addColorStop(1, '#686868');
+
+        g.save();
+        g.fillStyle = grad;
+        g.beginPath();
+        const ang = Math.atan2(dy, dx);
+        g.arc(x1, y1, r1, ang + Math.PI * 0.5, ang + Math.PI * 1.5);
+        g.arc(x2, y2, r2, ang - Math.PI * 0.5, ang + Math.PI * 0.5);
+        g.closePath();
+        g.fill();
+        g.restore();
+      }
+
+      function buildPoseSources() {
+        /* Pose A: Reaching Left & Right Hands (Creation-of-Adam smart card connection) */
+        const gL = handLeftTile.getContext('2d');
+        gL.fillStyle = '#FFFFFF';
+        gL.fillRect(0, 0, SRC_W, SRC_H);
+        fillSculptedCapsule(gL, -30, 255, 225, 212, 54, 38, '#3B3B3B', '#727272', '#B5B5B5');
+        fillSculptedCapsule(gL, 218, 212, 345, 196, 40, 32, '#424242', '#787878', '#BCBCBC');
+        /* Extended index finger */
+        fillSculptedCapsule(gL, 336, 180, 448, 170, 17, 13, '#383838', '#6D6D6D', '#B2B2B2');
+        fillSculptedCapsule(gL, 444, 170, 520, 168, 13, 9.5, '#3E3E3E', '#747474', '#BDBDBD');
+        /* Curled middle/ring/pinky fingers & thumb */
+        fillSculptedCapsule(gL, 338, 200, 442, 218, 15, 11, '#4C4C4C', '#828282', '#C2C2C2');
+        fillSculptedCapsule(gL, 438, 218, 482, 244, 11, 8.5, '#555555', '#8C8C8C', '#C8C8C8');
+        fillSculptedCapsule(gL, 326, 218, 412, 246, 14, 10, '#585858', '#8F8F8F', '#CCCCCC');
+        fillSculptedCapsule(gL, 310, 232, 378, 266, 12, 9, '#626262', '#9A9A9A', '#D2D2D2');
+        fillSculptedCapsule(gL, 278, 226, 372, 254, 18, 12, '#484848', '#7C7C7C', '#BEBEBE');
+        /* Floating smart-card aura near fingertip */
+        const cardGradL = gL.createRadialGradient(562, 168, 6, 562, 168, 68);
+        cardGradL.addColorStop(0, '#4A4A4A');
+        cardGradL.addColorStop(0.5, '#9E9E9E');
+        cardGradL.addColorStop(1, 'rgba(255,255,255,0)');
+        gL.fillStyle = cardGradL;
+        gL.beginPath();
+        gL.arc(562, 168, 68, 0, Math.PI * 2);
+        gL.fill();
+
+        const gR = handRightTile.getContext('2d');
+        gR.fillStyle = '#FFFFFF';
+        gR.fillRect(0, 0, SRC_W, SRC_H);
+        gR.save();
+        gR.translate(SRC_W, 0);
+        gR.scale(-1, 1);
+        gR.drawImage(handLeftTile, 0, 12);
+        gR.restore();
+
+        /* Pose B: Jishi Intelligent Bull Geometric Totem */
+        const gB = bullTile.getContext('2d');
+        gB.fillStyle = '#FFFFFF';
+        gB.fillRect(0, 0, SRC_W, SRC_H);
+        const cx = SRC_W * 0.5;
+        const cy = 248;
+
+        /* Sweeping left & right crescent bull horns */
+        [-1, 1].forEach((dir) => {
+          fillSculptedCapsule(gB, cx + dir * 82, cy - 58, cx + dir * 188, cy - 118, 24, 18, '#3A3A3A', '#707070', '#B6B6B6');
+          fillSculptedCapsule(gB, cx + dir * 184, cy - 118, cx + dir * 244, cy - 186, 18, 9, '#404040', '#787878', '#C0C0C0');
+          /* Outer signal arcs */
+          gB.strokeStyle = '#9E9E9E';
+          gB.lineWidth = 10;
+          gB.lineCap = 'round';
+          gB.beginPath();
+          if (dir === -1) {
+            gB.arc(cx - 128, cy - 30, 138, Math.PI * 0.75, Math.PI * 1.24);
+          } else {
+            gB.arc(cx + 128, cy - 30, 138, -Math.PI * 0.24, Math.PI * 0.25);
+          }
+          gB.stroke();
+        });
+
+        /* Sculpted geometric bull head shield */
+        const headGrad = gB.createRadialGradient(cx, cy - 26, 18, cx, cy + 10, 138);
+        headGrad.addColorStop(0, '#969696');
+        headGrad.addColorStop(0.58, '#545454');
+        headGrad.addColorStop(1, '#3A3A3A');
+        gB.fillStyle = headGrad;
+        gB.beginPath();
+        gB.moveTo(cx, cy - 92);
+        gB.lineTo(cx + 104, cy - 52);
+        gB.lineTo(cx + 116, cy + 36);
+        gB.lineTo(cx + 68, cy + 108);
+        gB.lineTo(cx - 68, cy + 108);
+        gB.lineTo(cx - 116, cy + 36);
+        gB.lineTo(cx - 104, cy - 52);
+        gB.closePath();
+        gB.fill();
+
+        /* Bright inner visor & muzzle highlight */
+        const muzzleGrad = gB.createLinearGradient(cx, cy - 4, cx, cy + 98);
+        muzzleGrad.addColorStop(0, '#DCDCDC');
+        muzzleGrad.addColorStop(1, '#8A8A8A');
+        gB.fillStyle = muzzleGrad;
+        gB.beginPath();
+        gB.roundRect(cx - 76, cy + 4, 152, 86, 38);
+        gB.fill();
+
+        /* Expressive bull eyes & NIU NOW forehead lightning bolt */
+        gB.fillStyle = '#262626';
+        gB.beginPath();
+        gB.roundRect(cx - 42, cy + 28, 18, 36, 9);
+        gB.roundRect(cx + 24, cy + 28, 18, 36, 9);
+        gB.fill();
+
+        gB.fillStyle = '#FFFFFF';
+        gB.beginPath();
+        gB.moveTo(cx + 8, cy - 72);
+        gB.lineTo(cx - 14, cy - 36);
+        gB.lineTo(cx + 2, cy - 36);
+        gB.lineTo(cx - 8, cy - 6);
+        gB.lineTo(cx + 18, cy - 44);
+        gB.lineTo(cx + 2, cy - 44);
+        gB.closePath();
+        gB.fill();
+
+        /* Pose C Base: Six-Core Private Domain Star-Mesh Flywheel Hub */
+        const gF = flywheelBaseTile.getContext('2d');
+        gF.fillStyle = '#FFFFFF';
+        gF.fillRect(0, 0, SRC_W, SRC_H);
+        const hubGrad = gF.createRadialGradient(cx, 250, 8, cx, 250, 74);
+        hubGrad.addColorStop(0, '#363636');
+        hubGrad.addColorStop(0.6, '#767676');
+        hubGrad.addColorStop(1, 'rgba(255,255,255,0)');
+        gF.fillStyle = hubGrad;
+        gF.beginPath();
+        gF.arc(cx, 250, 74, 0, Math.PI * 2);
+        gF.fill();
+      }
+
+      buildPoseSources();
+
+      let W = 0;
+      let H = 0;
+      let DPR = 1;
+      let step = 7;
+      let rowStep = 14.35;
+      let cols = 1;
+      let rows = 1;
+      let baseR = 3.2;
+      let seeds = new Float32Array(1);
+
+      function fract(x) {
+        return x - Math.floor(x);
+      }
+      function hash(a, b) {
+        return fract(Math.sin(a * 127.1 + b * 311.7) * 43758.5453123);
+      }
+      function clamp(v, lo, hi) {
+        return v < lo ? lo : v > hi ? hi : v;
+      }
+      function smooth(a, b, x) {
+        const t = clamp((x - a) / (b - a), 0, 1);
+        return t * t * (3 - 2 * t);
+      }
+
+      function resizeHalftone() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        W = Math.max(320, Math.round(rect.width));
+        H = Math.max(560, Math.round(rect.height));
+        DPR = Math.min(2, window.devicePixelRatio || 1);
+
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+        step = Math.max(5.5, W / 195);
+        rowStep = step * 2.05;
+        cols = Math.ceil(W / step);
+        rows = Math.ceil(H / rowStep);
+        baseR = step * 0.46;
+
+        fA.width = cols;
+        fA.height = rows;
+        fB.width = cols;
+        fB.height = rows;
+
+        seeds = new Float32Array(cols * rows);
+        for (let j = 0; j < rows; j++) {
+          const rowBias = hash(j * 3.1, 7.7);
+          for (let i = 0; i < cols; i++) {
+            seeds[j * cols + i] = 0.55 * hash(i, j) + 0.45 * rowBias;
+          }
+        }
+      }
+
+      window.addEventListener('resize', resizeHalftone);
+      resizeHalftone();
+
+      /* Mouse interactive ripple state */
+      const ripples = [];
+      let lastRippleTime = 0;
+      const heroSection = document.getElementById('hero');
+
+      heroSection.addEventListener('pointermove', (e) => {
+        if (prefersReducedMotion) return;
+        const now = performance.now() * 0.001;
+        if (now - lastRippleTime < 0.07) return;
+        lastRippleTime = now;
+        const rect = canvas.getBoundingClientRect();
+        ripples.push({
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top,
+          t0: now
+        });
+        if (ripples.length > 6) ripples.shift();
+      }, { passive: true });
+
+      /* Pose state & row-streak glitch dissolve controller */
+      let activePose = 0;
+      let targetPose = 0;
+      let transitionStart = -1;
+      let lastSwitchAt = 0;
+      let manualHoldUntil = 0;
+
+      function syncPoseTabs(idx) {
+        poseTabs.forEach((btn, i) => {
+          btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        });
+      }
+
+      function triggerPoseSwitch(nextIdx, nowSec, isManual) {
+        const cleanIdx = ((nextIdx % 3) + 3) % 3;
+        if (cleanIdx === activePose && transitionStart < 0) return;
+        if (transitionStart >= 0) {
+          activePose = targetPose;
+        }
+        targetPose = cleanIdx;
+        syncPoseTabs(targetPose);
+        if (prefersReducedMotion) {
+          activePose = targetPose;
+          transitionStart = -1;
+          lastSwitchAt = nowSec;
+          return;
+        }
+        transitionStart = nowSec;
+        lastSwitchAt = nowSec;
+        if (isManual) {
+          manualHoldUntil = nowSec + 10;
+        }
+      }
+
+      poseTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.pose || 0);
+          triggerPoseSwitch(idx, performance.now() * 0.001, true);
+        });
+      });
+
+      function drawPoseIntoField(fieldCtx, poseIndex, t) {
+        fieldCtx.save();
+        fieldCtx.setTransform(1, 0, 0, 1, 0, 0);
+        fieldCtx.fillStyle = '#FFFFFF';
+        fieldCtx.fillRect(0, 0, cols, rows);
+
+        const portrait = H > W;
+        fieldCtx.scale(cols / W, rows / H);
+
+        const a = (Math.PI * 2 * t) / 16;
+
+        if (poseIndex === 0) {
+          /* Pose A: Reaching Hands left & right */
+          const hw = W * (portrait ? 0.64 : 0.50);
+          const hh = hw * (SRC_H / SRC_W);
+          const cy = H * (portrait ? 0.68 : 0.60);
+
+          [0, 1].forEach((side) => {
+            const ph = side === 0 ? 0 : Math.PI;
+            const reach = (0.032 * Math.sin(a + ph) + 0.011 * Math.sin(2 * a + 1.3 + ph)) * W;
+            const sc = 1 + 0.055 * Math.sin(a + 0.9 + ph);
+            const rot = (side === 0 ? 1 : -1) * 0.04 * Math.sin(a + 2.1 + ph);
+            const x = side === 0 ? reach - W * 0.04 : W - hw + W * 0.04 - reach;
+            const pivotX = side === 0 ? 0 : W;
+
+            fieldCtx.save();
+            fieldCtx.translate(pivotX, cy);
+            fieldCtx.rotate(rot);
+            fieldCtx.scale(sc, sc);
+            fieldCtx.translate(-pivotX, -cy);
+            fieldCtx.drawImage(side === 0 ? handLeftTile : handRightTile, x, cy - hh * 0.5, hw, hh);
+            fieldCtx.restore();
+          });
+        } else if (poseIndex === 1) {
+          /* Pose B: Jishi Intelligent Bull Geometric Totem */
+          const bw = Math.min(W * (portrait ? 0.92 : 0.66), 880);
+          const bh = bw * (SRC_H / SRC_W);
+          const cy = H * (portrait ? 0.67 : 0.61);
+          const sc = 1 + 0.045 * Math.sin(a * 1.2);
+          const driftY = 10 * Math.sin(a);
+
+          fieldCtx.save();
+          fieldCtx.translate(W * 0.5, cy + driftY);
+          fieldCtx.scale(sc, sc);
+          fieldCtx.drawImage(bullTile, -bw * 0.5, -bh * 0.54, bw, bh);
+          fieldCtx.restore();
+        } else {
+          /* Pose C: Six-Core Private Domain Star-Mesh Flywheel */
+          const cy = H * (portrait ? 0.68 : 0.62);
+          const rx = W * (portrait ? 0.37 : 0.33);
+          const ry = H * (portrait ? 0.14 : 0.18);
+
+          fieldCtx.save();
+          /* Outer & inner orbital rings */
+          fieldCtx.strokeStyle = '#9A9A9A';
+          fieldCtx.lineWidth = Math.max(10, W * 0.011);
+          fieldCtx.beginPath();
+          fieldCtx.ellipse(W * 0.5, cy, rx, ry, 0, 0, Math.PI * 2);
+          fieldCtx.stroke();
+
+          fieldCtx.strokeStyle = '#BEBEBE';
+          fieldCtx.lineWidth = Math.max(6, W * 0.006);
+          fieldCtx.beginPath();
+          fieldCtx.ellipse(W * 0.5, cy, rx * 0.6, ry * 0.6, 0, 0, Math.PI * 2);
+          fieldCtx.stroke();
+
+          /* Central energy hub */
+          const hubR = Math.max(46, W * 0.055);
+          const hubG = fieldCtx.createRadialGradient(W * 0.5, cy, 4, W * 0.5, cy, hubR);
+          hubG.addColorStop(0, '#383838');
+          hubG.addColorStop(0.65, '#7A7A7A');
+          hubG.addColorStop(1, 'rgba(255,255,255,0)');
+          fieldCtx.fillStyle = hubG;
+          fieldCtx.beginPath();
+          fieldCtx.arc(W * 0.5, cy, hubR, 0, Math.PI * 2);
+          fieldCtx.fill();
+
+          /* 6 Orbiting module spheres + spokes */
+          const spin = prefersReducedMotion ? 0.35 : t * 0.42;
+          for (let k = 0; k < 6; k++) {
+            const theta = spin + (k * Math.PI) / 3;
+            const nx = W * 0.5 + Math.cos(theta) * rx;
+            const ny = cy + Math.sin(theta) * ry;
+            const depth = 0.82 + 0.24 * Math.sin(theta);
+            const nodeR = Math.max(26, W * 0.032) * depth;
+
+            fieldCtx.strokeStyle = '#B0B0B0';
+            fieldCtx.lineWidth = Math.max(5, W * 0.005);
+            fieldCtx.beginPath();
+            fieldCtx.moveTo(W * 0.5, cy);
+            fieldCtx.lineTo(nx, ny);
+            fieldCtx.stroke();
+
+            const ng = fieldCtx.createRadialGradient(nx - nodeR * 0.22, ny - nodeR * 0.22, 2, nx, ny, nodeR);
+            ng.addColorStop(0, '#8E8E8E');
+            ng.addColorStop(0.55, '#484848');
+            ng.addColorStop(1, 'rgba(255,255,255,0)');
+            fieldCtx.fillStyle = ng;
+            fieldCtx.beginPath();
+            fieldCtx.arc(nx, ny, nodeR, 0, Math.PI * 2);
+            fieldCtx.fill();
+          }
+          fieldCtx.restore();
+        }
+
+        fieldCtx.restore();
+      }
+
+      let heroVisible = true;
+      const heroObserver = new IntersectionObserver((entries) => {
+        heroVisible = entries[0].isIntersecting;
+      }, { threshold: 0.02 });
+      heroObserver.observe(heroSection);
+
+      const t0 = performance.now() * 0.001;
+      let frameCount = 0;
+
+      function renderHalftone(nowMs) {
+        const nowSec = nowMs * 0.001;
+        const t = prefersReducedMotion ? 1.2 : nowSec - t0;
+
+        if (!prefersReducedMotion && transitionStart < 0 && nowSec > manualHoldUntil && nowSec - lastSwitchAt >= POSE_HOLD) {
+          triggerPoseSwitch((activePose + 1) % 3, nowSec, false);
+        }
+
+        let mL = 0;
+        let mR = 0;
+        let switching = false;
+        if (transitionStart >= 0) {
+          const dt = nowSec - transitionStart;
+          mR = smooth(0, DISSOLVE_DUR * 0.85, dt);
+          mL = smooth(DISSOLVE_DUR * 0.15, DISSOLVE_DUR, dt);
+          switching = true;
+          if (dt >= DISSOLVE_DUR) {
+            activePose = targetPose;
+            transitionStart = -1;
+            switching = false;
+            mL = 0;
+            mR = 0;
+          }
+        }
+
+        drawPoseIntoField(fACtx, activePose, t);
+        const dataA = fACtx.getImageData(0, 0, cols, rows).data;
+        let dataB = null;
+        if (switching) {
+          drawPoseIntoField(fBCtx, targetPose, t);
+          dataB = fBCtx.getImageData(0, 0, cols, rows).data;
+        }
+
+        /* Prune expired ripples */
+        while (ripples.length && nowSec - ripples[0].t0 > 1.6) {
+          ripples.shift();
+        }
+
+        ctx.fillStyle = '#F7F7F5';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#111113';
+
+        const portrait = H > W;
+        const tick = prefersReducedMotion ? 0 : Math.floor(t * 7);
+        const qWidth = portrait ? 0.44 : 0.25;
+        const qCenterY = portrait ? 0.29 : 0.33;
+        const qHeight = portrait ? 0.13 : 0.145;
+
+        for (let j = 0; j < rows; j++) {
+          let shift = 0;
+          if (!prefersReducedMotion && hash(j, tick) > 0.968) {
+            shift = Math.round((hash(tick, j) - 0.5) * 8);
+          }
+
+          const py = (j + 0.5) * rowStep;
+          const ey = (py / H - qCenterY) / qHeight;
+
+          ctx.beginPath();
+          for (let i = 0; i < cols; i++) {
+            const sampleI = clamp(i - shift, 0, cols - 1);
+            const cellIdx = j * cols + sampleI;
+            const seed = seeds[cellIdx];
+            const m = i < cols * 0.5 ? mL : mR;
+
+            let red = dataA[cellIdx * 4];
+            if (switching && dataB && seed < m) {
+              red = dataB[cellIdx * 4];
+            }
+
+            const lum = red / 255;
+            let v = clamp((1 - lum - 0.15) / 0.43, 0, 1);
+
+            const px = (i + 0.5) * step;
+
+            /* Mouse ripple wave modulation */
+            if (ripples.length > 0) {
+              for (let r = 0; r < ripples.length; r++) {
+                const rp = ripples[r];
+                const age = nowSec - rp.t0;
+                const dist = Math.hypot(px - rp.x, py - rp.y);
+                const waveRadius = age * 260;
+                const band = Math.abs(dist - waveRadius);
+                if (band < 46) {
+                  const env = (1 - band / 46) * (1 - age / 1.6);
+                  v = clamp(v + env * 0.42, 0, 1);
+                }
+              }
+            }
+
+            if (v <= 0.01) continue;
+
+            if (!prefersReducedMotion) {
+              v *= 0.87 + 0.13 * Math.sin(t * 3.1 + seed * 40);
+            }
+
+            /* Fingertip center breathing gap for Pose 0 */
+            const cxDist = Math.abs((i + 0.5) / cols - 0.5);
+            const poseNow = switching && seed < m ? targetPose : activePose;
+            if (poseNow === 0) {
+              v *= smooth(0.022, 0.088, cxDist);
+            }
+
+            /* Headline & CTA Quiet Zone */
+            const ex = cxDist / qWidth;
+            v *= smooth(0.86, 1.26, Math.hypot(ex, ey));
+
+            /* Row-streak dissolve front sparkle */
+            if (switching && m > 0.001 && m < 0.999) {
+              const frontDist = Math.abs(seed - m);
+              if (frontDist < 0.12) {
+                v *= frontDist / 0.12;
+                if (hash(i + tick, j) <= 0.4) {
+                  v *= 0.3;
+                }
+              }
+            }
+
+            /* 5-Level LED Halftone Quantisation */
+            let chosenLevel = 0;
+            for (let lv = LEVELS.length - 1; lv >= 1; lv--) {
+              if (v >= LEVELS[lv] - 0.13) {
+                chosenLevel = LEVELS[lv];
+                break;
+              }
+            }
+            if (chosenLevel === 0) continue;
+
+            const dotR = chosenLevel === LEVELS[1] ? baseR * 0.38 : baseR * chosenLevel;
+            ctx.moveTo(px + dotR, py);
+            ctx.arc(px, py, dotR, 0, Math.PI * 2);
+          }
+          ctx.fill();
+        }
+
+        frameCount++;
+      }
+
+      function tickLoop(nowMs) {
+        if (heroVisible) {
+          renderHalftone(nowMs);
+        }
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(tickLoop);
+        }
+      }
+
+      renderHalftone(performance.now());
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(tickLoop);
+      }
+
+      window.__kindredState = {
+        get frameCount() { return frameCount; },
+        get activePose() { return activePose; },
+        renderAt: (sec) => renderHalftone((t0 + sec) * 1000)
+      };
+
+      /* =========================================================
+         SCREEN 2 · BLENDY 970MS MEASURED WIPE & 5-LAYER PARALLAX
+         ========================================================= */
+      const SLIDES_DATA = [
+        {
+          word: '名片',
+          name: '吉时电子名片',
+          slogan: '分享，你才能被看见',
+          device: 'iphone',
+          capsules: ['一键递出名片', '单品带码报价', '离职线索划转'],
+          states: [
+            { tab: '商务名片', metric: '企业统一认证门面', line: '单入口直通官网与商城', btn: '递出专属名片', ok: '已分享 · 访客雷达追踪中' },
+            { tab: '商品名片', metric: '单品带码极速报价', line: '勾选商品一键加价发卡', btn: '生成商品卡', ok: '带码报价卡已生成' },
+            { tab: '小牛 CRM', metric: '内置免费客户雷达', line: '离职线索一键划转继承', btn: '一键划转资产', ok: '客户资产 100% 留存企业' }
+          ]
+        },
+        {
+          word: '官网',
+          name: '吉时企业官网',
+          slogan: '真实力看官网',
+          device: 'studio',
+          capsules: ['30秒极速建站', '自有独立域名', 'AI 权威信源'],
+          states: [
+            { tab: '实力门面', metric: '三句话讲清企业实力', line: 'H5 与小程序双端自适应', btn: '一键发布官网', ok: '双端品牌门面已同步' },
+            { tab: '独立域名', metric: '绑定企业自有域名', line: '零代码后台自助增删改', btn: '核验独立域名', ok: '自有备案域名已生效' },
+            { tab: '权威信源', metric: '大模型结构化信源', line: '看完实力直跳私域商城', btn: '直通私域商城', ok: '门面访客已衔接收款店' }
+          ]
+        },
+        {
+          word: '商城',
+          name: '吉时品牌商城',
+          slogan: '自家的店自己管',
+          device: 'iphone',
+          capsules: ['货款直进公户', '平台 0% 抽佣', '会员资产私有'],
+          states: [
+            { tab: '公户直收', metric: '货款直进自家商户号', line: '平台零经手资金零截留', btn: '模拟订单收款', ok: '实付款已直达企业公户' },
+            { tab: '零抽佣金', metric: '平台交易抽佣 0%', line: '利润全额留在商家账上', btn: '查看分账路径', ok: '100% 货款归属自有账户' },
+            { tab: '私域复购', metric: '会员储值积分一体', line: '客户消费数据随时可导', btn: '派发复购礼券', ok: '自有会员复购触达完成' }
+          ]
+        },
+        {
+          word: '严选',
+          name: '吉时严选供应链',
+          slogan: '吉时自营+严选，海量货源',
+          device: 'studio',
+          capsules: ['30万+ 现货 SKU', '京杭佛三仓代发', '能买能供双身份'],
+          states: [
+            { tab: '海量货盘', metric: '30万+ 在售实物 SKU', line: '汇聚 3,000+ 源头品牌', btn: '一键选品上架', ok: '零压货同步至自家商城' },
+            { tab: '三仓代发', metric: '京杭佛三大自建云仓', line: '80%+ 自营 48h 极速发货', btn: '模拟自动发单', ok: '顺丰京东单号自动回传' },
+            { tab: '双向身份', metric: '综合客诉率低于 1‰', line: '可零售也可向全网供货', btn: '开启供货通道', ok: '能买能供双身份已激活' }
+          ]
+        },
+        {
+          word: '智能',
+          name: '吉时 AI 智能',
+          slogan: 'AI 无所不能',
+          device: 'studio',
+          capsules: ['吉时 GEO 问答', '吉时爆款数字人', '吉时获客雷达'],
+          states: [
+            { tab: 'GEO 问答', metric: '监测五大模型品牌回答', line: '真实信源补齐检索缺口', btn: '运行信源检测', ok: '缺口清单已生成待确认' },
+            { tab: '吉时爆款', metric: '爆款脚本配数字人出镜', line: '云端出母稿人工一键发', btn: '生成短视频稿', ok: '合规母稿已就绪待审核' },
+            { tab: '吉时获客', metric: '全域识别真实采购意向', line: '人工确认门合规跟进', btn: '提取潜客线索', ok: '高意向线索已入私域池' }
+          ]
+        },
+        {
+          word: '分享',
+          name: '吉时分享',
+          slogan: '分享，想你所享',
+          device: 'iphone',
+          capsules: ['最多二级裂变', '太阳码永久锁客', '过退货期结算'],
+          states: [
+            { tab: '二级裂变', metric: '严格最多两级合规上限', line: '员工老客团长四大场景', btn: '查看裂变规则', ok: '两级合规归因已锁定' },
+            { tab: '永久锁客', metric: '专属太阳码永久绑定', line: '逐商城精细审批推客', btn: '生成专属太阳码', ok: '推客专属海报已就绪' },
+            { tab: '安全结算', metric: '过退货期自动结算佣金', line: '退货自动冲回杜绝套利', btn: '核对三层账本', ok: '三层独立账本清晰留痕' }
+          ]
+        }
+      ];
+
+      const slidesViewport = document.getElementById('slidesViewport');
+      const slideEls = [];
+
+      function renderSlideVisualSvg(idx) {
+        const svgs = [
+          /* 0: Digital Business Card + Smart Sun-Code */
+          `<svg viewBox="0 0 240 52" fill="none" aria-hidden="true">
+            <rect x="4" y="6" width="146" height="40" rx="8" fill="#F5F5F7" stroke="#E5E5EA"/>
+            <circle cx="24" cy="26" r="10" fill="#1D1D1F"/>
+            <rect x="42" y="18" width="58" height="6" rx="3" fill="#1D1D1F"/>
+            <rect x="42" y="29" width="84" height="5" rx="2.5" fill="#86868B"/>
+            <circle cx="206" cy="26" r="18" fill="#FFF0F6" stroke="#DF2D7A" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle cx="206" cy="26" r="8" fill="#DF2D7A"/>
+          </svg>`,
+          /* 1: Official Enterprise Website + Dual H5/MiniApp */
+          `<svg viewBox="0 0 280 52" fill="none" aria-hidden="true">
+            <rect x="4" y="5" width="184" height="42" rx="7" fill="#F2F6FC" stroke="#D8E4F8"/>
+            <circle cx="15" cy="14" r="2.5" fill="#0071E3"/><circle cx="23" cy="14" r="2.5" fill="#86868B"/>
+            <rect x="14" y="22" width="88" height="7" rx="3.5" fill="#1D1D1F"/>
+            <rect x="14" y="33" width="128" height="5" rx="2.5" fill="#86868B"/>
+            <rect x="202" y="5" width="72" height="42" rx="9" fill="#1D1D1F"/>
+            <rect x="214" y="15" width="48" height="6" rx="3" fill="#FFFFFF"/>
+            <rect x="214" y="26" width="34" height="5" rx="2.5" fill="#5AD7FF"/>
+          </svg>`,
+          /* 2: Brand Storefront Direct-to-Merchant Account 0% Fee */
+          `<svg viewBox="0 0 240 52" fill="none" aria-hidden="true">
+            <rect x="6" y="10" width="72" height="32" rx="8" fill="#F5F5F7" stroke="#E5E5EA"/>
+            <rect x="18" y="23" width="48" height="6" rx="3" fill="#1D1D1F"/>
+            <path d="M86 26 H152" stroke="#0071E3" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M146 20 L154 26 L146 32" stroke="#0071E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="160" y="10" width="74" height="32" rx="8" fill="#EFF6F3" stroke="#34C759"/>
+            <circle cx="197" cy="26" r="9" fill="#34C759"/>
+            <path d="M193 26.2l2.6 2.6 5-5.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>`,
+          /* 3: 3-Warehouse Supply Chain Dispatch (Beijing / Hangzhou / Foshan) */
+          `<svg viewBox="0 0 280 52" fill="none" aria-hidden="true">
+            <path d="M44 26 Q140 6 236 26" stroke="#0071E3" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <circle cx="44" cy="26" r="12" fill="#EEF4FA" stroke="#0071E3" stroke-width="1.6"/>
+            <circle cx="140" cy="20" r="14" fill="#1D1D1F"/>
+            <circle cx="236" cy="26" r="12" fill="#EEF4FA" stroke="#0071E3" stroke-width="1.6"/>
+            <circle cx="44" cy="26" r="4" fill="#0071E3"/>
+            <circle cx="140" cy="20" r="5" fill="#7DFFA8"/>
+            <circle cx="236" cy="26" r="4" fill="#0071E3"/>
+          </svg>`,
+          /* 4: Jishi AI GEO 5-Model Radar & Digital Human Matrix */
+          `<svg viewBox="0 0 280 52" fill="none" aria-hidden="true">
+            <rect x="18" y="28" width="28" height="16" rx="4" fill="#D6D3EB"/>
+            <rect x="62" y="20" width="28" height="24" rx="4" fill="#B5AEE0"/>
+            <rect x="106" y="12" width="28" height="32" rx="4" fill="#0071E3"/>
+            <rect x="150" y="16" width="28" height="28" rx="4" fill="#1D1D1F"/>
+            <rect x="194" y="9" width="28" height="35" rx="4" fill="#DF2D7A"/>
+            <circle cx="250" cy="26" r="12" fill="#F3F1F8" stroke="#1D1D1F" stroke-width="1.6"/>
+            <path d="M246 26l3 3 5.5-6" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>`,
+          /* 5: Jishi Share Strict 2-Tier Compliant Referral Tree */
+          `<svg viewBox="0 0 240 52" fill="none" aria-hidden="true">
+            <circle cx="42" cy="26" r="11" fill="#1D1D1F"/>
+            <path d="M53 26 C84 26 84 14 114 14 M53 26 C84 26 84 38 114 38" stroke="#86868B" stroke-width="1.6"/>
+            <circle cx="122" cy="14" r="8" fill="#DF2D7A"/>
+            <circle cx="122" cy="38" r="8" fill="#DF2D7A"/>
+            <path d="M130 14 H186 M130 38 H186" stroke="#0071E3" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <circle cx="196" cy="14" r="7" fill="#0071E3"/>
+            <circle cx="196" cy="38" r="7" fill="#0071E3"/>
+          </svg>`
+        ];
+        return svgs[idx] || svgs[0];
+      }
+
+      function buildSlidesDOM() {
+        const capsuleSlots = ['slot-tl', 'slot-tr', 'slot-bl'];
+        const bobDurs = ['3.8s', '4.6s', '4.1s'];
+        const bobDelays = ['-0.7s', '-2.3s', '-1.5s'];
+
+        SLIDES_DATA.forEach((item, idx) => {
+          const slide = document.createElement('article');
+          slide.className = `gallery-slide slide-bg-${idx}${idx === 0 ? ' is-current' : ''}`;
+          slide.dataset.index = String(idx);
+
+          const tabsHtml = item.states.map((st, sIdx) => (
+            `<button type="button" class="mock-tab${sIdx === 0 ? ' is-active' : ''}" data-state="${sIdx}">${st.tab}</button>`
+          )).join('');
+
+          const screenInnerHtml = `
+            ${item.device === 'iphone' ? '<div class="dynamic-island" aria-hidden="true"></div>' : ''}
+            <div class="mock-tabs" role="tablist">${tabsHtml}</div>
+            <div class="mock-stage">
+              <div class="mock-visual">${renderSlideVisualSvg(idx)}</div>
+              <div class="mock-metric">
+                <span class="js-mock-metric">${item.states[0].metric}</span>
+                <span class="mock-accent-dot" aria-hidden="true"></span>
+              </div>
+              <p class="mock-line js-mock-line">${item.states[0].line}</p>
+            </div>
+            <div class="mock-action-row">
+              <button type="button" class="mock-btn js-mock-btn">${item.states[0].btn}</button>
+              <span class="mock-feedback js-mock-feedback">点击体验交互</span>
+            </div>
+          `;
+
+          const deviceHtml = item.device === 'iphone'
+            ? `<div class="hw-iphone"><div class="hw-iphone-screen">${screenInnerHtml}</div></div>`
+            : `<div class="hw-studio">
+                 <div class="hw-studio-bezel"><div class="hw-studio-screen">${screenInnerHtml}</div></div>
+                 <div class="hw-studio-chin" aria-hidden="true"></div>
+                 <div class="hw-studio-stand" aria-hidden="true"></div>
+                 <div class="hw-studio-foot" aria-hidden="true"></div>
+               </div>`;
+
+          const capsulesHtml = item.capsules.map((cap, cIdx) => `
+            <div class="float-capsule-slot ${capsuleSlots[cIdx]}">
+              <button type="button" class="float-capsule${cIdx === 0 ? ' is-active' : ''}" data-cap="${cIdx}" style="--bob-dur:${bobDurs[cIdx]};--bob-delay:${bobDelays[cIdx]}">
+                <svg class="cap-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7"/><path d="M7.2 10.2l1.9 1.9 3.8-4"/>
+                </svg>
+                <span>${cap}</span>
+              </button>
+            </div>
+          `).join('');
+
+          slide.innerHTML = `
+            <div class="parallax-layer layer-word" data-factor="0.40">
+              <span class="giant-word" aria-hidden="true">${item.word}</span>
+            </div>
+            <div class="parallax-layer layer-shadow" data-factor="0.30" aria-hidden="true">
+              <div class="floor-shadow left"></div>
+              <div class="floor-shadow main"></div>
+              <div class="floor-shadow right"></div>
+            </div>
+            <div class="parallax-layer layer-device" data-factor="0.15">
+              <div class="slide-headline-block">
+                <h2 class="slide-module-name">${item.name}</h2>
+                <p class="slide-module-slogan">${item.slogan}</p>
+              </div>
+              ${deviceHtml}
+            </div>
+            <div class="parallax-layer layer-capsules" data-factor="0.55">
+              ${capsulesHtml}
+            </div>
+            <div class="parallax-layer layer-corner" data-factor="0.75" aria-hidden="true">
+              <div class="corner-orb bl"></div>
+              <div class="corner-orb tr"></div>
+            </div>
+          `;
+
+          /* Wire interactive device screen & synchronized floating capsules */
+          let activeStateIdx = 0;
+          const mockTabs = Array.from(slide.querySelectorAll('.mock-tab'));
+          const capBtns = Array.from(slide.querySelectorAll('.float-capsule'));
+          const metricEl = slide.querySelector('.js-mock-metric');
+          const lineEl = slide.querySelector('.js-mock-line');
+          const actionBtn = slide.querySelector('.js-mock-btn');
+          const feedbackEl = slide.querySelector('.js-mock-feedback');
+
+          function setDeviceState(sIdx, showTriggered) {
+            activeStateIdx = sIdx;
+            const st = item.states[sIdx];
+            mockTabs.forEach((b, i) => b.classList.toggle('is-active', i === sIdx));
+            capBtns.forEach((b, i) => b.classList.toggle('is-active', i === sIdx));
+            metricEl.textContent = st.metric;
+            lineEl.textContent = st.line;
+            actionBtn.textContent = st.btn;
+            feedbackEl.textContent = showTriggered ? st.ok : '点击按钮实时验证';
+          }
+
+          mockTabs.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              pauseGalleryAuto();
+              setDeviceState(Number(btn.dataset.state || 0), false);
+            });
+          });
+
+          capBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              pauseGalleryAuto();
+              setDeviceState(Number(btn.dataset.cap || 0), true);
+            });
+          });
+
+          actionBtn.addEventListener('click', () => {
+            pauseGalleryAuto();
+            feedbackEl.textContent = item.states[activeStateIdx].ok;
+          });
+
+          slidesViewport.appendChild(slide);
+          slideEls.push({
+            el: slide,
+            layers: Array.from(slide.querySelectorAll('.parallax-layer')).map((layer) => ({
+              el: layer,
+              factor: Number(layer.dataset.factor || 0.3)
+            }))
+          });
+        });
+      }
+
+      buildSlidesDOM();
+
+      /* Blendy 16-point measured wipe curve table (970ms) */
+      const COVER_T = [0, 0.031, 0.134, 0.206, 0.278, 0.34, 0.412, 0.485, 0.546, 0.583, 0.62, 0.69, 0.79, 0.85, 0.93, 1];
+      const COVER_C = [0, 0.006, 0.012, 0.023, 0.047, 0.07, 0.105, 0.158, 0.246, 0.55, 0.825, 0.9, 0.94, 0.956, 0.975, 1];
+
+      function coverCurve(t) {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        for (let i = 0; i < COVER_T.length - 1; i++) {
+          if (t <= COVER_T[i + 1]) {
+            const k = (t - COVER_T[i]) / (COVER_T[i + 1] - COVER_T[i]);
+            const s = k * k * (3 - 2 * k);
+            return COVER_C[i] + (COVER_C[i + 1] - COVER_C[i]) * s;
+          }
+        }
+        return 1;
+      }
+
+      function easeOutQuad(x) {
+        const c = clamp(x, 0, 1);
+        return 1 - (1 - c) * (1 - c);
+      }
+
+      const galleryTabs = Array.from(document.querySelectorAll('.gallery-tab'));
+      const underlineEl = document.getElementById('galleryUnderline');
+      let currentSlideIdx = 0;
+      let wipeRafId = 0;
+      let activeTransition = null;
+
+      function updateUnderline(idx) {
+        const tab = galleryTabs[idx];
+        if (!tab) return;
+        galleryTabs.forEach((btn, i) => {
+          if (i === idx) {
+            btn.setAttribute('aria-current', 'true');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+        const x = tab.offsetLeft;
+        const y = tab.offsetTop + tab.offsetHeight;
+        underlineEl.style.width = `${tab.offsetWidth}px`;
+        underlineEl.style.transform = `translate(${x}px, ${y}px)`;
+      }
+
+      window.addEventListener('resize', () => updateUnderline(currentSlideIdx));
+      requestAnimationFrame(() => updateUnderline(currentSlideIdx));
+
+      function clearSlideTransforms(slideObj) {
+        slideObj.el.style.clipPath = '';
+        slideObj.layers.forEach((l) => {
+          l.el.style.transform = '';
+        });
+      }
+
+      function finalizeTransition() {
+        if (!activeTransition) return;
+        cancelAnimationFrame(wipeRafId);
+        const { fromIdx, toIdx } = activeTransition;
+        const slideA = slideEls[fromIdx];
+        const slideB = slideEls[toIdx];
+
+        slideA.el.classList.remove('is-current', 'is-incoming');
+        clearSlideTransforms(slideA);
+
+        slideB.el.classList.remove('is-incoming');
+        slideB.el.classList.add('is-current');
+        clearSlideTransforms(slideB);
+
+        currentSlideIdx = toIdx;
+        activeTransition = null;
+      }
+
+      function goToSlide(nextIdx, explicitDir) {
+        if (activeTransition) {
+          finalizeTransition();
+        }
+        const total = SLIDES_DATA.length;
+        const targetIdx = ((nextIdx % total) + total) % total;
+        if (targetIdx === currentSlideIdx) return;
+
+        const dir = explicitDir !== undefined
+          ? explicitDir
+          : (targetIdx > currentSlideIdx ? 1 : -1);
+
+        updateUnderline(targetIdx);
+
+        if (prefersReducedMotion) {
+          slideEls[currentSlideIdx].el.classList.remove('is-current');
+          slideEls[targetIdx].el.classList.add('is-current');
+          currentSlideIdx = targetIdx;
+          return;
+        }
+
+        const slideA = slideEls[currentSlideIdx];
+        const slideB = slideEls[targetIdx];
+        const stageW = slidesViewport.clientWidth || window.innerWidth;
+
+        slideB.el.classList.add('is-incoming');
+        slideB.layers.forEach((l) => {
+          l.el.style.transform = `translate3d(${(dir * l.factor * stageW).toFixed(1)}px, 0, 0)`;
+        });
+
+        const startMs = performance.now();
+        activeTransition = { fromIdx: currentSlideIdx, toIdx: targetIdx };
+
+        function stepWipe(nowMs) {
+          const t = (nowMs - startMs) / 970;
+          const c = coverCurve(Math.min(1, t));
+          const k = easeOutQuad((t - 0.5) / 0.42);
+
+          if (dir > 0) {
+            slideA.el.style.clipPath = `inset(0 ${(c * 100).toFixed(3)}% 0 0)`;
+          } else {
+            slideA.el.style.clipPath = `inset(0 0 0 ${(c * 100).toFixed(3)}%)`;
+          }
+
+          const driftA = -dir * c * 0.14 * stageW;
+          slideA.layers.forEach((l) => {
+            l.el.style.transform = `translate3d(${driftA.toFixed(1)}px, 0, 0)`;
+          });
+
+          slideB.layers.forEach((l) => {
+            const offsetB = dir * (1 - k) * l.factor * stageW;
+            l.el.style.transform = `translate3d(${offsetB.toFixed(1)}px, 0, 0)`;
+          });
+
+          if (t < 1 || k < 1) {
+            wipeRafId = requestAnimationFrame(stepWipe);
+          } else {
+            finalizeTransition();
+          }
+        }
+
+        wipeRafId = requestAnimationFrame(stepWipe);
+      }
+
+      /* Controls: Tabs, Arrows, Keyboard, Swipe & Gentle Autoplay */
+      let lastGalleryInteraction = performance.now();
+      function pauseGalleryAuto() {
+        lastGalleryInteraction = performance.now();
+      }
+
+      galleryTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          pauseGalleryAuto();
+          const idx = Number(tab.dataset.slide || 0);
+          if (idx === currentSlideIdx && !activeTransition) return;
+          const baseIdx = activeTransition ? activeTransition.toIdx : currentSlideIdx;
+          goToSlide(idx, idx >= baseIdx ? 1 : -1);
+        });
+      });
+
+      document.getElementById('prevSlideBtn').addEventListener('click', () => {
+        pauseGalleryAuto();
+        const baseIdx = activeTransition ? activeTransition.toIdx : currentSlideIdx;
+        goToSlide(baseIdx - 1, -1);
+      });
+
+      document.getElementById('nextSlideBtn').addEventListener('click', () => {
+        pauseGalleryAuto();
+        const baseIdx = activeTransition ? activeTransition.toIdx : currentSlideIdx;
+        goToSlide(baseIdx + 1, 1);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') {
+          pauseGalleryAuto();
+          const baseIdx = activeTransition ? activeTransition.toIdx : currentSlideIdx;
+          goToSlide(baseIdx + 1, 1);
+        } else if (e.key === 'ArrowLeft') {
+          pauseGalleryAuto();
+          const baseIdx = activeTransition ? activeTransition.toIdx : currentSlideIdx;
+          goToSlide(baseIdx - 1, -1);
+        } else if (e.key === 'Escape') {
+          closeAdvisorModal();
+        }
+      });
+
+      const gallerySection = document.getElementById('gallery');
+      let dragStartX = null;
+      let dragStartY = null;
+
+      gallerySection.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, a')) return;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener('pointerup', (e) => {
+        if (dragStartX === null || dragStartY === null) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        dragStartX = null;
+        dragStartY = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          pauseGalleryAuto();
+          const baseIdx = activeTransition ? activeTransition.toIdx : currentSlideIdx;
+          if (dx < 0) {
+            goToSlide(baseIdx + 1, 1);
+          } else {
+            goToSlide(baseIdx - 1, -1);
+          }
+        }
+      }, { passive: true });
+
+      let galleryInView = false;
+      const galleryObserver = new IntersectionObserver((entries) => {
+        galleryInView = entries[0].isIntersecting;
+      }, { threshold: 0.35 });
+      galleryObserver.observe(gallerySection);
+
+      /* Frame-rate-independent damped pointer depth parallax on resting active slide */
+      let targetTiltX = 0;
+      let targetTiltY = 0;
+      let curTiltX = 0;
+      let curTiltY = 0;
+      let lastTiltMs = performance.now();
+
+      gallerySection.addEventListener('pointermove', (e) => {
+        if (prefersReducedMotion || e.pointerType === 'touch') return;
+        const rect = gallerySection.getBoundingClientRect();
+        targetTiltX = clamp(((e.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
+        targetTiltY = clamp(((e.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
+      }, { passive: true });
+
+      gallerySection.addEventListener('pointerleave', () => {
+        targetTiltX = 0;
+        targetTiltY = 0;
+      });
+
+      function tickGalleryDepth(nowMs) {
+        const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastTiltMs) * 0.001));
+        lastTiltMs = nowMs;
+
+        if (!prefersReducedMotion && galleryInView && !activeTransition) {
+          const alpha = 1 - Math.exp(-dt * 9);
+          curTiltX += (targetTiltX - curTiltX) * alpha;
+          curTiltY += (targetTiltY - curTiltY) * alpha;
+
+          if (Math.abs(curTiltX) > 0.002 || Math.abs(curTiltY) > 0.002) {
+            const curSlide = slideEls[currentSlideIdx];
+            curSlide.layers.forEach((l) => {
+              const depthShift = (l.factor - 0.25) * 34;
+              const tx = (curTiltX * depthShift).toFixed(2);
+              const ty = (curTiltY * depthShift * 0.55).toFixed(2);
+              l.el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+            });
+          }
+        }
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(tickGalleryDepth);
+        }
+      }
+
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(tickGalleryDepth);
+      }
+
+      setInterval(() => {
+        if (document.hidden || !galleryInView || activeTransition) return;
+        if (performance.now() - lastGalleryInteraction < 6500) return;
+        goToSlide(currentSlideIdx + 1, 1);
+      }, 3600);
+
+      /* =========================================================
+         SCREEN 3 · APPLE COMPARE SEGMENTED SWITCH
+         ========================================================= */
+      const COMPARE_MODES = [
+        [
+          { label: '客户归属', val: '100% 自有', note: '会员与订单沉淀自家账户' },
+          { label: '交易抽佣', val: '0%', note: '货款直进企业自有商户号' },
+          { label: '上线周期', val: '15 日', note: '最快 3 天跑通标准交付' }
+        ],
+        [
+          { label: '客户归属', val: '平台留存', note: '停投即停单，私域难沉淀' },
+          { label: '交易抽佣', val: '5%–25%', note: '平台扣点叠加热门竞价费' },
+          { label: '上线周期', val: '持续买量', note: '流量难转化为自有客户池' }
+        ],
+        [
+          { label: '客户归属', val: '散装孤岛', note: '多工具割裂，缺实物货盘' },
+          { label: '年均拼凑', val: '¥6.58万+', note: '五套散装软件年支出高昂' },
+          { label: '上线周期', val: '60–90 日', note: '定制排期漫长，改栏靠人' }
+        ]
+      ];
+
+      const segBtns = Array.from(document.querySelectorAll('.ios-seg-btn'));
+      const compareThumb = document.getElementById('compareThumb');
+      const compareCards = Array.from(document.querySelectorAll('.compare-card'));
+
+      segBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = Number(btn.dataset.mode || 0);
+          segBtns.forEach((b, i) => b.setAttribute('aria-selected', i === mode ? 'true' : 'false'));
+          compareThumb.style.transform = `translateX(${mode * 100}%)`;
+
+          const rows = COMPARE_MODES[mode];
+          rows.forEach((r, idx) => {
+            document.getElementById(`cmpLabel${idx}`).textContent = r.label;
+            document.getElementById(`cmpVal${idx}`).textContent = r.val;
+            document.getElementById(`cmpNote${idx}`).textContent = r.note;
+          });
+          compareCards.forEach((card) => {
+            card.classList.toggle('is-muted-mode', mode !== 0);
+          });
+        });
+      });
+
+      /* =========================================================
+         SCREEN 4 · APPLE BUY STRIP & ADVISOR MODAL
+         ========================================================= */
+      const TIERS = [
+        {
+          title: '标准版 · 1–49 人团队',
+          price: '¥19,800 / 年',
+          meta: '人均约 ¥404/年 · 含 1 次线上标准培训',
+          badge: '已选方案：标准版（1–49 人）· ¥19,800/年'
+        },
+        {
+          title: '专业版 · 50–99 人团队',
+          price: '¥29,800 / 年',
+          meta: '省下散装年费 54.7% · 含 4 次线上培训',
+          badge: '已选方案：专业版（50–99 人）· ¥29,800/年'
+        },
+        {
+          title: '旗舰版 · 100–200 人团队',
+          price: '¥39,800 / 年',
+          meta: '支持多门店连锁 · 不限次线上标准培训',
+          badge: '已选方案：旗舰版（100–200 人）· ¥39,800/年'
+        },
+        {
+          title: '专项档 · 201–299 人区间',
+          price: '专项报批（暂未定价）',
+          meta: '严守全国价盘 · 提交业务方专项报批',
+          badge: '已选方案：201–299 人区间 · 业务专项报批'
+        },
+        {
+          title: '集团版 · 300 人以上规模',
+          price: '集团定制报价',
+          meta: '按行业深度、门店数与部署方式单独核定',
+          badge: '已选方案：集团定制版（300 人以上）'
+        }
+      ];
+
+      let selectedTierIdx = 0;
+      const tierCards = Array.from(document.querySelectorAll('.tier-card'));
+      const sumTitle = document.getElementById('sumTitle');
+      const sumPrice = document.getElementById('sumPrice');
+      const sumMeta = document.getElementById('sumMeta');
+      const modalPlanBadge = document.getElementById('modalPlanBadge');
+
+      tierCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          selectedTierIdx = Number(card.dataset.tier || 0);
+          tierCards.forEach((c, i) => c.setAttribute('aria-checked', i === selectedTierIdx ? 'true' : 'false'));
+          const t = TIERS[selectedTierIdx];
+          sumTitle.textContent = t.title;
+          sumPrice.textContent = t.price;
+          sumMeta.textContent = t.meta;
+          modalPlanBadge.textContent = t.badge;
+        });
+      });
+
+      const advisorModal = document.getElementById('advisorModal');
+      const advisorForm = document.getElementById('advisorForm');
+      const modalSuccess = document.getElementById('modalSuccess');
+      const modalSuccessText = document.getElementById('modalSuccessText');
+
+      function openAdvisorModal() {
+        modalPlanBadge.textContent = TIERS[selectedTierIdx].badge;
+        modalSuccess.classList.remove('is-visible');
+        advisorModal.classList.remove('is-hidden');
+      }
+
+      function closeAdvisorModal() {
+        advisorModal.classList.add('is-hidden');
+      }
+
+      document.getElementById('openAdvisorBtn').addEventListener('click', openAdvisorModal);
+      document.getElementById('headerBookBtn').addEventListener('click', openAdvisorModal);
+      document.getElementById('closeAdvisorBtn').addEventListener('click', closeAdvisorModal);
+      advisorModal.addEventListener('click', (e) => {
+        if (e.target === advisorModal) closeAdvisorModal();
+      });
+
+      advisorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('companyInput').value.trim();
+        modalSuccessText.textContent = `${name} 已登记，架构顾问将尽快回电。`;
+        modalSuccess.classList.add('is-visible');
+        advisorForm.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

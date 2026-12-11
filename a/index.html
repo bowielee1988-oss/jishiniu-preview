@@ -1,0 +1,3590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#05070d" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-title" content="吉时牛" />
+  <style id="share-mobile-patch">
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    @media (hover: none) { * { -webkit-tap-highlight-color: transparent; } }
+  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>吉时牛 3.0 · 更懂中国私域的 AI 引擎</title>
+  <meta name="description" content="吉时牛 3.0：六大板块一体咬合，把客户与增长握在自己手里。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%2305070B'/%3E%3Cpath d='M6.5 8.5C6.5 7.4 7.4 6.5 8.5 6.5h7c1.1 0 2 .9 2 2v7c0 1.1-.9 2-2 2h-7c-1.1 0-2-.9-2-2v-7Z' stroke='%2338BDF8' stroke-width='1.5'/%3E%3Cpath d='M12 8.2l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1L12 8.2Z' fill='%23F5F5F7'/%3E%3C/svg%3E" />
+  <style>
+    /* 1. Anti-flash pure dark obsidian foundation (MotionSites Vesper.ai) */
+    html, body {
+      background: #05070B !important;
+      color: #F5F5F7;
+    }
+
+    /* 2. Duoasa Liquid-Glass-Design-Spec Converged Tokens + Optical Variables */
+    :root {
+      --bg: #05070B;
+      --bg-pure: #000000;
+      --ink-primary: rgba(255, 255, 255, 0.96);
+      --ink-secondary: rgba(255, 255, 255, 0.66);
+      --ink-tertiary: rgba(255, 255, 255, 0.46);
+      --ink-on-solid: #090B10;
+
+      --accent-blue: #5C94FA;
+      --accent-cyan: #38BDF8;
+      --accent-emerald: #4CDB90;
+      --accent-amber: #FABE52;
+      --accent-violet: #AD8FFF;
+
+      /* Duoasa Optical Surface & Concentric Hardware Radii */
+      --scrim-top: rgba(7, 10, 18, 0.78);
+      --glass-clear: rgba(255, 255, 255, 0.055);
+      --glass-clear-hover: rgba(255, 255, 255, 0.105);
+      --glass-clear-active: rgba(56, 189, 248, 0.14);
+      --inset-card: rgba(3, 6, 12, 0.46);
+      --inset-input: rgba(0, 0, 0, 0.38);
+      --hairline: rgba(255, 255, 255, 0.08);
+      --border-top-lit: rgba(255, 255, 255, 0.24);
+      --border-subtle: rgba(255, 255, 255, 0.10);
+
+      --r-shell: 26px;
+      --r-panel: 22px;
+      --r-inset: 14px;
+      --r-ctrl: 10px;
+      --r-pill: 9999px;
+
+      /* Strict 2-Font Pairing & 3-Step Body Typography Scale */
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+      --font-serif: "Instrument Serif", "New York", "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+
+      --text-hero: clamp(2.35rem, 5.8vw, 4.9rem);
+      --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-mask: cubic-bezier(0.16, 1, 0.3, 1);
+      --max-w: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      width: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.5;
+      color: var(--ink-primary);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      width: 100%;
+      position: relative;
+    }
+
+    body.modal-open,
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    img, svg, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle optical film grain overlay */
+    .optical-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.85) 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+    }
+
+    /* Hidden inline SVG filter defs container */
+    .svg-filters-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       Duoasa Liquid Glass 3-Layer Optical Sandwich (No Glass-on-Glass, Crisp CJK)
+       Layer 0: .lg-refract-plane (backdrop blur + SVG feDisplacementMap RGB prism)
+       Layer 1: .lg-shell::before (1.2px content-box XOR Fresnel top-lit rim)
+       Layer 2: content / .lg-inset (z-index: 2 sharp CJK ink plane)
+       ========================================================================== */
+    .lg-shell {
+      --mx: 50%;
+      --my: 0%;
+      position: relative;
+      isolation: isolate;
+      border-radius: var(--r-shell);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.05) 0%, rgba(10, 16, 30, 0.52) 48%, rgba(5, 8, 16, 0.72) 100%);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.56);
+      overflow: hidden;
+    }
+
+    .lg-refract-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(460px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.16), rgba(92, 148, 250, 0.05) 42%, transparent 72%),
+        rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(22px) saturate(168%);
+      -webkit-backdrop-filter: blur(22px) saturate(168%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -0.5px 0 rgba(56, 189, 248, 0.10);
+      filter: url(#lg-optical-refract);
+    }
+
+    /* 1.2px Concentric Fresnel Top-Lit Rim via content-box XOR mask */
+    .lg-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+      padding: 1.2px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(186, 230, 253, 0.12) 38%, rgba(255, 255, 255, 0.05) 74%, rgba(56, 189, 248, 0.16) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+    }
+
+    .lg-shell > *:not(.lg-refract-rim) {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Duoasa Layer 3: Non-glass matte dark inset card inside glass shells */
+    .lg-inset {
+      position: relative;
+      z-index: 2;
+      border-radius: var(--r-inset);
+      background: var(--inset-card);
+      border: 0.5px solid var(--hairline);
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .lg-hairline {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, var(--hairline) 12%, var(--hairline) 88%, transparent);
+    }
+
+    /* ==========================================================================
+       Buttons & Liquid-Metal Sweep Pills (Vesper.ai × Duoasa)
+       ========================================================================== */
+    .btn {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      height: auto !important;
+      white-space: normal !important;
+      box-sizing: border-box !important;
+      padding: 10px 22px;
+      border-radius: var(--r-pill);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: center;
+      transition:
+        transform 0.18s var(--ease-out),
+        background-color 0.24s var(--ease-out),
+        border-color 0.24s var(--ease-out),
+        box-shadow 0.24s var(--ease-out),
+        color 0.24s var(--ease-out);
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.42) 50%, transparent 78%);
+      transform: translateX(-135%);
+      transition: transform 0.62s var(--ease-out);
+    }
+
+    .btn:hover::after {
+      transform: translateX(135%);
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-solid {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E8EEF8 52%, #CFD9EC 100%);
+      color: var(--ink-on-solid);
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow:
+        inset 0 1px 0 #FFFFFF,
+        0 0 24px rgba(56, 189, 248, 0.22),
+        0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-solid:hover {
+      box-shadow:
+        inset 0 1px 0 #FFFFFF,
+        0 0 32px rgba(56, 189, 248, 0.42),
+        0 10px 24px rgba(0, 0, 0, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(8, 13, 24, 0.56) 50%, rgba(56, 189, 248, 0.12) 100%);
+      color: var(--ink-primary);
+      border-color: rgba(200, 220, 255, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+    }
+
+    .btn-glass:hover {
+      border-color: rgba(186, 230, 253, 0.78);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 0 24px rgba(56, 189, 248, 0.26);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       Header: Top Suspended Optical Liquid-Glass Navigation
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 70;
+      padding: 16px 32px;
+      transition:
+        background-color 0.28s var(--ease-out),
+        backdrop-filter 0.28s var(--ease-out),
+        border-color 0.28s var(--ease-out),
+        padding 0.28s var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      padding: 12px 32px;
+      background-color: var(--scrim-top);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      border-bottom-color: var(--hairline);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: start;
+      min-width: 0;
+    }
+
+    .brand-logo-lockup {
+      position: relative;
+      display: inline-block;
+      width: 84px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-lockup img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-logo-lockup .jsn-orig-icon {
+      clip-path: inset(0 58% 0 0);
+      -webkit-clip-path: inset(0 58% 0 0);
+    }
+
+    .brand-logo-lockup .jsn-orig-word {
+      clip-path: inset(0 0 0 42%);
+      -webkit-clip-path: inset(0 0 0 42%);
+      filter: brightness(0) invert(1);
+    }
+
+    /* Duoasa GlassEffectContainer group for nav capsules */
+    .nav-capsule-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: var(--r-pill);
+      background: rgba(8, 12, 22, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      justify-self: center;
+    }
+
+    .nav-pill {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 0 16px;
+      border-radius: var(--r-pill);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.84);
+      background: linear-gradient(110deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.09) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+      transition:
+        color 0.22s var(--ease-out),
+        border-color 0.22s var(--ease-out),
+        background-color 0.22s var(--ease-out),
+        box-shadow 0.22s var(--ease-out);
+    }
+
+    .nav-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.22) 50%, transparent 72%);
+      transform: translateX(-125%);
+      transition: transform 0.55s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .nav-pill:hover::before {
+      transform: translateX(125%);
+    }
+
+    .nav-pill:hover {
+      color: #FFFFFF;
+      border-color: rgba(186, 230, 253, 0.52);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.18);
+    }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: end;
+    }
+
+    .header-cta {
+      min-height: 38px;
+      padding: 8px 18px;
+    }
+
+    .burger-btn {
+      display: none;
+      width: 40px;
+      height: 40px !important;
+      min-height: 40px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 12, 22, 0.65);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .burger-bar {
+      width: 16px;
+      height: 1.5px;
+      background: #FFFFFF;
+      border-radius: 2px;
+      transition: transform 0.22s var(--ease-out), opacity 0.18s var(--ease-out);
+    }
+
+    body.menu-open .burger-bar:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+    body.menu-open .burger-bar:nth-child(2) {
+      opacity: 0;
+    }
+    body.menu-open .burger-bar:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    .mobile-menu-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(5, 7, 11, 0.84);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      padding: 88px 24px 36px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-out), visibility 0.24s var(--ease-out);
+    }
+
+    body.menu-open .mobile-menu-drawer {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-link {
+      width: 100%;
+      max-width: 320px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--r-inset);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: var(--text-body);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       Screen 1: GLSL Fluid Optical Stage + Liquid Glass Hero
+       ========================================================================== */
+    .hero-stage {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      align-items: end;
+      padding: 112px 24px 38px;
+      overflow: hidden;
+    }
+
+    .glsl-canvas-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 38%, #0C1B38 0%, #05070B 72%);
+    }
+
+    .glsl-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Top and bottom optical feathering (Duoasa IslandGlassDegree) */
+    .glsl-canvas-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(5, 7, 11, 0.62) 0%, transparent 22%, transparent 68%, #05070B 100%);
+      pointer-events: none;
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      width: 100%;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 36px 0 44px;
+    }
+
+    .hero-title {
+      font-size: var(--text-hero);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.52);
+    }
+
+    .headline-mask {
+      display: block;
+      overflow: hidden;
+      padding: 0.04em 0.08em 0.1em;
+    }
+
+    .hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+      color: #BAE6FD;
+      padding: 0 0.06em;
+    }
+
+    .hero-lede {
+      margin-top: 18px;
+      font-size: var(--text-body);
+      color: rgba(235, 242, 255, 0.76);
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      max-width: 34em;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-metrics {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .metric-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .metric-num {
+      font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-label {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+    }
+
+    /* Vesper Entrance Animations (Resting opacity: 1 so never stuck invisible) */
+    .appear {
+      opacity: 1;
+      animation-duration: 0.95s;
+      animation-fill-mode: both;
+      animation-timing-function: var(--ease-mask);
+      animation-delay: var(--d, 0.06s);
+    }
+    .appear--mask { animation-name: in-mask; }
+    .appear--soft { animation-name: in-soft; }
+    .appear--scale { animation-name: in-scale; }
+    .appear--btn { animation-name: in-btn; }
+    .appear.is-in {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    @keyframes in-mask {
+      0% { opacity: 0; transform: translateY(38%); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes in-soft {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes in-scale {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes in-btn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ==========================================================================
+       Shared Section Spacing & Headers (Zero Eyebrow Kickers / Zero Clutter)
+       ========================================================================== */
+    .section-wrap {
+      position: relative;
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      padding: 104px 24px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: var(--text-h2);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .section-sub {
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+      max-width: 32em;
+    }
+
+    /* ==========================================================================
+       Screen 2: Interactive Optical Dock (6 Modules Live Workbench)
+       ========================================================================== */
+    .optical-dock-grid {
+      display: grid;
+      grid-template-columns: 332px minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .dock-rail {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* Frame-rate-independent interruptible spring sliding refractive lens */
+    .dock-sliding-lens {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 66px;
+      border-radius: 16px;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.20) 0%, rgba(92, 148, 250, 0.09) 58%, rgba(255, 255, 255, 0.05) 100%);
+      border: 1px solid rgba(125, 211, 252, 0.72);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 10px 28px rgba(8, 20, 44, 0.55);
+      opacity: 0;
+      will-change: transform, width, height;
+    }
+
+    /* Multi-line capsule button obeying ui-layout-anti-overlap.md */
+    .dock-tab {
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+      overflow: hidden;
+      width: 100%;
+      height: auto !important;
+      min-height: 66px;
+      white-space: normal !important;
+      box-sizing: border-box !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      text-align: left;
+      cursor: pointer;
+      transition:
+        background-color 0.22s var(--ease-out),
+        border-color 0.22s var(--ease-out);
+    }
+
+    .dock-tab:hover {
+      background: rgba(255, 255, 255, 0.065);
+      border-color: rgba(186, 230, 253, 0.32);
+    }
+
+    .dock-tab[aria-selected="true"] {
+      background: rgba(56, 189, 248, 0.06);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    .dock-tab-name {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .dock-colon {
+      opacity: 0.38;
+      font-weight: 400;
+    }
+
+    .dock-tab-slogan {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    .dock-tab[aria-selected="true"] .dock-tab-slogan {
+      color: #BAE6FD;
+    }
+
+    /* Right Optical Stage */
+    .optical-stage {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      min-height: 490px;
+    }
+
+    .stage-panel {
+      position: relative;
+      z-index: 1;
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      height: 100%;
+      min-width: 0;
+      animation: panel-in 0.32s var(--ease-out);
+    }
+
+    .stage-panel.is-active {
+      display: flex;
+    }
+
+    @keyframes panel-in {
+      0% { opacity: 0; transform: translateY(8px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .stage-heading-group {
+      min-width: 0;
+    }
+
+    .stage-h3 {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .stage-desc {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .stage-ctrl-btn {
+      min-height: 36px;
+      height: auto !important;
+      white-space: normal !important;
+      box-sizing: border-box !important;
+      padding: 7px 15px;
+      border-radius: var(--r-pill);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #E0F2FE;
+      cursor: pointer;
+      transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), transform 0.14s var(--ease-out);
+    }
+
+    .stage-ctrl-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(186, 230, 253, 0.8);
+    }
+
+    /* --- Micro-UI 01: 3D Tilt & 180° Flip Executive Liquid-Glass Business Card --- */
+    .card-3d-scene {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+    }
+
+    .card-3d-inner {
+      --rx: 0deg;
+      --ry: 0deg;
+      --gx: 50%;
+      --gy: 30%;
+      display: grid;
+      width: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.65s var(--ease-out);
+      cursor: pointer;
+    }
+
+    .card-3d-inner.is-tilting {
+      transition: transform 0.12s ease-out;
+    }
+
+    .card-3d-inner.is-flipped {
+      transform: rotateX(var(--rx)) rotateY(calc(180deg + var(--ry)));
+    }
+
+    .card-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--r-panel);
+      padding: 24px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(11, 19, 36, 0.84) 55%, rgba(6, 11, 22, 0.94) 100%);
+      border: 1px solid rgba(186, 230, 253, 0.32);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        0 20px 48px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 276px;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-face::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(280px circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.18), transparent 68%);
+    }
+
+    .card-face--back {
+      transform: rotateY(180deg);
+      pointer-events: none;
+    }
+
+    .card-3d-inner.is-flipped .card-face--front {
+      pointer-events: none;
+    }
+
+    .card-3d-inner.is-flipped .card-face--back {
+      pointer-events: auto;
+    }
+
+    .exec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .exec-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .exec-avatar {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      padding: 0;
+      object-fit: cover;
+    }
+
+    .exec-name {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .exec-role {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+    }
+
+    .exec-product-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--r-inset);
+      background: rgba(0, 0, 0, 0.36);
+      border: 0.5px solid rgba(255, 255, 255, 0.10);
+      position: relative;
+      z-index: 2;
+    }
+
+    .prod-title {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: #F5F5F7;
+    }
+
+    .prod-price {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-top: 2px;
+    }
+
+    .exec-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+    }
+
+    .radar-grid {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .radar-svg {
+      width: 112px;
+      height: 112px;
+    }
+
+    .radar-sweep {
+      transform-origin: 56px 56px;
+      animation: radar-spin 3.2s linear infinite;
+    }
+
+    @keyframes radar-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .radar-traces {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .radar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: var(--text-sm);
+    }
+
+    /* --- Micro-UI 02: Enterprise Website Fluid Viewport Morph + 30s Beam --- */
+    .segmented-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: var(--r-pill);
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--hairline);
+      gap: 4px;
+    }
+
+    .seg-opt {
+      min-height: 32px;
+      height: auto !important;
+      white-space: normal !important;
+      padding: 5px 14px;
+      border-radius: var(--r-pill);
+      border: 0;
+      background: transparent;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    }
+
+    .seg-opt.is-on {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .morph-viewport-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin: auto 0;
+    }
+
+    .morph-device {
+      width: 100%;
+      max-width: 640px;
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(160deg, rgba(16, 26, 48, 0.85), rgba(5, 9, 18, 0.92));
+      border: 1px solid rgba(186, 230, 253, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 16px 40px rgba(0, 0, 0, 0.45);
+      transition: max-width 0.48s var(--ease-out), border-radius 0.48s var(--ease-out), padding 0.48s var(--ease-out);
+    }
+
+    .morph-device.is-mobile-mode {
+      max-width: 286px;
+      border-radius: 28px;
+      padding: 16px;
+    }
+
+    .device-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 0.5px solid var(--hairline);
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+    }
+
+    .device-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+    .device-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .device-body {
+      padding-top: 16px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .morph-device.is-mobile-mode .device-body {
+      grid-template-columns: 1fr;
+    }
+
+    .gen-beam-track {
+      width: 100%;
+      max-width: 640px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gen-beam-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+    }
+
+    .gen-bar-bg {
+      height: 6px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .gen-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: var(--r-pill);
+      background: linear-gradient(90deg, #38BDF8, #5C94FA, #4CDB90);
+      transform-origin: left center;
+      transform: scaleX(1);
+      transition: transform 0.75s var(--ease-out);
+    }
+
+    /* --- Micro-UI 03: Brand Mall Direct Payment Photon Stream --- */
+    .mall-flow-box {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: auto 0;
+    }
+
+    .mall-nodes {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .mall-node {
+      padding: 16px;
+      border-radius: var(--r-inset);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      text-align: center;
+      min-width: 0;
+    }
+
+    .mall-node--vault {
+      border-color: rgba(76, 219, 144, 0.45);
+      background: linear-gradient(145deg, rgba(76, 219, 144, 0.12), rgba(5, 12, 18, 0.6));
+    }
+
+    .mall-stream-svg {
+      width: 130px;
+      height: 44px;
+    }
+
+    .photon-pulse {
+      opacity: 0;
+    }
+
+    .mall-flow-box.is-streaming .photon-pulse {
+      animation: photon-travel 0.85s var(--ease-out) forwards;
+    }
+
+    @keyframes photon-travel {
+      0% { opacity: 1; transform: translateX(0); }
+      85% { opacity: 1; transform: translateX(106px); }
+      100% { opacity: 0; transform: translateX(114px); }
+    }
+
+    .mall-ledger-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .ledger-cell {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* --- Micro-UI 04: 3-Warehouse 48h Pulse Map + 5 Self-Owned Brands --- */
+    .supply-stage-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: auto 0;
+    }
+
+    .warehouse-map-card {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .supply-svg {
+      width: 100%;
+      height: auto;
+      max-height: 210px;
+    }
+
+    .hub-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hub-ring 2.2s ease-out infinite;
+    }
+
+    @keyframes hub-ring {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .fly-arc {
+      stroke-dasharray: 6 6;
+      animation: arc-dash 1.6s linear infinite;
+    }
+
+    @keyframes arc-dash {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .hub-selector-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .hub-btn {
+      height: auto !important;
+      white-space: normal !important;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      text-align: left;
+      font-size: var(--text-sm);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+    }
+
+    .hub-btn.is-active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(125, 211, 252, 0.65);
+    }
+
+    .brands-five-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .brand-gloss-card {
+      position: relative;
+      overflow: hidden;
+      height: auto !important;
+      min-height: 54px;
+      white-space: normal !important;
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      text-align: center;
+      cursor: pointer;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transition: transform 0.18s var(--ease-out), border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+    }
+
+    .brand-gloss-card:hover,
+    .brand-gloss-card.is-selected {
+      transform: translateY(-2px);
+      border-color: rgba(186, 230, 253, 0.72);
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.22), rgba(92, 148, 250, 0.08));
+    }
+
+    /* --- Micro-UI 05: Jishi GEO AI Search Simulator --- */
+    .geo-sim-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: auto 0;
+    }
+
+    .geo-prompts-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .geo-prompt-btn {
+      height: auto !important;
+      min-height: 48px;
+      white-space: normal !important;
+      box-sizing: border-box !important;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: var(--text-sm);
+      text-align: left;
+      color: rgba(255, 255, 255, 0.86);
+      cursor: pointer;
+      transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+    }
+
+    .geo-prompt-btn.is-active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(125, 211, 252, 0.7);
+      color: #FFFFFF;
+    }
+
+    .geo-console {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .geo-stream-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .geo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      font-size: var(--text-sm);
+    }
+
+    .geo-row-key {
+      color: var(--ink-secondary);
+    }
+
+    .geo-row-val {
+      color: #F5F5F7;
+      font-weight: 500;
+    }
+
+    .geo-gauges {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .geo-gauge-cell {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 0.5px solid rgba(125, 211, 252, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+    }
+
+    /* --- Micro-UI 06: Jishi Share 2-Tier Compliant Optical Tree --- */
+    .share-tree-box {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: auto 0;
+    }
+
+    .share-levels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .share-node {
+      padding: 16px 14px;
+      border-radius: var(--r-inset);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0.52;
+      transition: opacity 0.3s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+    }
+
+    .share-node.is-lit {
+      opacity: 1;
+      border-color: rgba(56, 189, 248, 0.68);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .share-node--locked.is-lit {
+      border-color: rgba(250, 190, 82, 0.68);
+      box-shadow: 0 0 20px rgba(250, 190, 82, 0.14);
+    }
+
+    .share-node-title {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .share-node-sub {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       Screen 3: "三自原则" Apple-Grade Scroll-Lit Giant Manifesto
+       (Bidirectional Multi-Stop Optical Dissolve — Zero Horizontal Seam)
+       ========================================================================== */
+    .manifesto-section {
+      position: relative;
+      overflow: hidden;
+      margin-top: -36px;
+      margin-bottom: -36px;
+      padding: 184px 24px 184px;
+      border: 0;
+    }
+
+    .manifesto-section .glsl-canvas-wrap {
+      background: #05070B;
+    }
+
+    .manifesto-section .glsl-canvas-wrap::after {
+      background: linear-gradient(
+        180deg,
+        #05070B 0%,
+        rgba(5, 7, 11, 0.985) 4%,
+        rgba(5, 7, 11, 0.92) 10%,
+        rgba(5, 7, 11, 0.74) 17%,
+        rgba(5, 7, 11, 0.46) 24%,
+        rgba(5, 7, 11, 0.18) 31%,
+        rgba(5, 7, 11, 0.0) 39%,
+        rgba(5, 7, 11, 0.0) 61%,
+        rgba(5, 7, 11, 0.18) 69%,
+        rgba(5, 7, 11, 0.46) 76%,
+        rgba(5, 7, 11, 0.74) 83%,
+        rgba(5, 7, 11, 0.92) 90%,
+        rgba(5, 7, 11, 0.985) 96%,
+        #05070B 100%
+      );
+    }
+
+    .manifesto-inner {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .manifesto-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .manifesto-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.10);
+      cursor: pointer;
+    }
+
+    .manifesto-giant {
+      font-size: clamp(2.6rem, 6.8vw, 5.6rem);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: rgba(255, 255, 255, 0.22);
+      transition: color 0.45s var(--ease-out), text-shadow 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+    }
+
+    .manifesto-row.is-lit .manifesto-giant {
+      color: #FFFFFF;
+      background: linear-gradient(120deg, #FFFFFF 15%, #BAE6FD 55%, #5C94FA 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 42px rgba(56, 189, 248, 0.24);
+      transform: translateX(4px);
+    }
+
+    .manifesto-note {
+      font-size: var(--text-body);
+      color: rgba(255, 255, 255, 0.36);
+      transition: color 0.45s var(--ease-out);
+    }
+
+    .manifesto-row.is-lit .manifesto-note {
+      color: rgba(235, 244, 255, 0.86);
+    }
+
+    .manifesto-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .manifesto-stat-card {
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .manifesto-big-num {
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       Screen 4: Interactive Team Size & ROI Slider Cabin
+       ========================================================================== */
+    .roi-cabin {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .tier-pills-bar {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tier-pill-btn {
+      height: auto !important;
+      min-height: 46px;
+      white-space: normal !important;
+      box-sizing: border-box !important;
+      padding: 10px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    }
+
+    .tier-pill-btn.is-active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(92, 148, 250, 0.10));
+      border-color: rgba(125, 211, 252, 0.78);
+      color: #FFFFFF;
+    }
+
+    .slider-track-wrap {
+      position: relative;
+      z-index: 1;
+      padding: 4px 2px;
+    }
+
+    .optical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: var(--r-pill);
+      background: linear-gradient(90deg, #38BDF8 0%, #5C94FA 50%, rgba(255, 255, 255, 0.16) 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .optical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid #38BDF8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.65), 0 4px 10px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+    }
+
+    .optical-range::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid #38BDF8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
+      cursor: grab;
+    }
+
+    .roi-readout-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .roi-price-panel,
+    .roi-saving-panel {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price-hero-num {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .saving-hero-num {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--accent-emerald);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .roi-action-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    /* ==========================================================================
+       Minimalist Footer & Liquid-Glass Reservation Modal
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--hairline);
+      padding: 36px 24px 48px;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-logo-jsn {
+      width: 74px;
+      height: 28px;
+    }
+
+    .footer-logo-lanka {
+      height: 22px;
+      width: auto;
+      opacity: 0.88;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+    }
+
+    /* Floating Aurora Modal Shell (Hidden state enforces pointer-events: none!) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(3, 5, 10, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.26s var(--ease-out), visibility 0.26s var(--ease-out);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .reserve-drawer {
+      width: 100%;
+      max-width: 468px;
+      padding: 28px;
+      border-radius: var(--r-panel);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.28s var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-backdrop.is-open .reserve-drawer {
+      transform: translateY(0) scale(1);
+    }
+
+    .drawer-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .close-circle-btn {
+      width: 34px;
+      height: 34px !important;
+      min-height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .reserve-form {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lg-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--inset-input);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: var(--text-sm);
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .lg-input:focus {
+      border-color: rgba(125, 211, 252, 0.75);
+    }
+
+    .contact-facts {
+      position: relative;
+      z-index: 1;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: var(--text-sm);
+    }
+
+    .reserve-feedback {
+      font-size: var(--text-sm);
+      color: var(--accent-emerald);
+      display: none;
+    }
+
+    .reserve-feedback.is-shown {
+      display: block;
+    }
+
+    /* ==========================================================================
+       Accessibility Fallbacks: Reduced Transparency & Reduced Motion
+       ========================================================================== */
+    @media (prefers-reduced-transparency: reduce) {
+      .lg-shell,
+      .nav-capsule-group,
+      .site-header.is-scrolled {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(12, 15, 22, 0.98) !important;
+      }
+      .lg-refract-rim {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        filter: none !important;
+        background: rgba(12, 15, 22, 0.98) !important;
+      }
+      .lg-inset {
+        background: rgba(0, 0, 0, 0.52);
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .appear {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints (1440px+ Desktop down to 390px Mobile Zero Overflow)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .site-header {
+        padding: 12px 16px;
+      }
+      .site-header.is-scrolled {
+        padding: 10px 16px;
+      }
+      .header-inner {
+        grid-template-columns: 1fr auto;
+      }
+      .nav-capsule-group {
+        display: none;
+      }
+      .burger-btn {
+        display: inline-flex;
+      }
+      .optical-dock-grid {
+        grid-template-columns: 1fr;
+      }
+      .dock-rail {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .warehouse-map-card,
+      .roi-readout-grid {
+        grid-template-columns: 1fr;
+      }
+      .brands-five-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .geo-prompts-row,
+      .share-levels,
+      .manifesto-stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-stage {
+        padding: 96px 16px 28px;
+      }
+      .section-wrap {
+        padding: 72px 16px;
+      }
+      .brand-logo-lockup {
+        width: 66px;
+        height: 25px;
+      }
+      .header-cta {
+        padding: 7px 13px;
+        min-height: 36px;
+      }
+      .hero-actions {
+        width: 100%;
+        flex-direction: column;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+      .hero-metrics {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .dock-rail {
+        grid-template-columns: 1fr;
+      }
+      .optical-stage {
+        padding: 18px 16px;
+        min-height: 0;
+      }
+      .card-face {
+        padding: 18px 16px;
+      }
+      .radar-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .mall-nodes {
+        grid-template-columns: 1fr;
+      }
+      .mall-stream-svg {
+        transform: rotate(90deg);
+        margin: 6px auto;
+      }
+      .mall-ledger-strip,
+      .geo-gauges {
+        grid-template-columns: 1fr;
+      }
+      .brands-five-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tier-pills-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .roi-cabin {
+        padding: 22px 16px;
+      }
+    }
+  </style>
+</head>
+<body style="background:#05070B;color:#F5F5F7">
+  <!-- Inline SVG Optical Liquid-Glass Refraction & True 3-Channel Chromatic Dispersion Filter (Duoasa Spec) -->
+  <svg class="svg-filters-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="lg-optical-refract" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="7" result="lens" />
+        <feGaussianBlur in="lens" stdDeviation="3.5" result="smooth" />
+        <feDisplacementMap in="SourceGraphic" in2="smooth" scale="11" xChannelSelector="R" yChannelSelector="G" result="refr" />
+        <feColorMatrix in="refr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+        <feOffset in="r" dx="0.75" dy="0" result="rs" />
+        <feColorMatrix in="refr" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
+        <feColorMatrix in="refr" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+        <feOffset in="b" dx="-0.75" dy="0" result="bs" />
+        <feBlend in="rs" in2="g" mode="screen" result="rg" />
+        <feBlend in="rg" in2="bs" mode="screen" result="disp" />
+        <feComposite in="disp" in2="SourceGraphic" operator="in" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="optical-grain" aria-hidden="true"></div>
+
+  <!-- Top Suspended Optical Liquid-Glass Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-link appear appear--scale" style="--d:0.06s" aria-label="吉时牛 NIU NOW 首页">
+        <span class="brand-logo-lockup" role="img" aria-label="NIU NOW">
+          <img src="./assets/资源 6.png" alt="" class="jsn-orig-icon" width="84" height="32" />
+          <img src="./assets/资源 6.png" alt="NIU NOW" class="jsn-orig-word" width="84" height="32" />
+        </span>
+      </a>
+
+      <nav class="nav-capsule-group appear appear--scale" style="--d:0.14s" aria-label="主导航">
+        <a href="#modules" class="nav-pill">空间切换舱</a>
+        <a href="#manifesto" class="nav-pill">三自原则</a>
+        <a href="#pricing" class="nav-pill">规模选型</a>
+        <a href="#reserve" class="nav-pill js-open-reserve">预约体验</a>
+      </nav>
+
+      <div class="header-actions appear appear--scale" style="--d:0.22s">
+        <button type="button" class="btn btn-solid header-cta js-open-reserve">预约体验</button>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="burger-bar"></span>
+          <span class="burger-bar"></span>
+          <span class="burger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Liquid-Glass Fullscreen Navigation Drawer -->
+  <div class="mobile-menu-drawer" id="mobile-menu" role="dialog" aria-label="移动导航">
+    <a href="#modules" class="mobile-nav-link js-mobile-link">空间切换舱</a>
+    <a href="#manifesto" class="mobile-nav-link js-mobile-link">三自原则</a>
+    <a href="#pricing" class="mobile-nav-link js-mobile-link">规模选型</a>
+    <button type="button" class="btn btn-solid mobile-nav-link js-open-reserve js-mobile-link">预约专属演示</button>
+  </div>
+
+  <main>
+    <!-- ========================================================================
+         Screen 1 · GLSL 流体光学场 + Liquid Glass 首屏舞台
+         ======================================================================== -->
+    <section class="hero-stage" id="top">
+      <div class="glsl-canvas-wrap" aria-hidden="true">
+        <canvas id="hero-glsl-canvas" class="glsl-canvas"></canvas>
+      </div>
+
+      <div class="hero-center">
+        <h1 class="hero-title">
+          <span class="headline-mask appear appear--mask" style="--d:0.18s">更懂中国私域的 <em>AI</em> 引擎。</span>
+        </h1>
+        <p class="hero-lede appear appear--soft" style="--d:0.36s">六大板块一体咬合，把客户与增长握在自己手里。</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-solid appear appear--btn js-open-reserve" style="--d:0.50s">预约专属演示</button>
+          <a href="#modules" class="btn btn-glass appear appear--soft" style="--d:0.62s">进入空间切换舱</a>
+        </div>
+      </div>
+
+      <footer class="hero-metrics" aria-label="核心实力指标">
+        <div class="metric-item appear appear--soft" style="--d:0.72s">
+          <strong class="metric-num tabular" data-count-target="50000" data-count-suffix="+" data-count-comma="1">50,000+</strong>
+          <span class="metric-label">服务名企</span>
+        </div>
+        <div class="metric-item appear appear--soft" style="--d:0.84s">
+          <strong class="metric-num tabular" data-count-target="30" data-count-suffix="万+">30万+</strong>
+          <span class="metric-label">严选现货</span>
+        </div>
+        <div class="metric-item appear appear--soft" style="--d:0.96s">
+          <strong class="metric-num tabular" data-count-target="15" data-count-suffix="日">15日</strong>
+          <span class="metric-label">标准上线</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ========================================================================
+         Screen 2 · 六大板块「液态玻璃空间切换舱」（Interactive Optical Dock）
+         ======================================================================== -->
+    <section class="section-wrap" id="modules">
+      <div class="section-head">
+        <h2 class="section-title">六大板块，一体咬合。</h2>
+        <p class="section-sub">轻点液态玻璃胶囊，亲手操作六大私域引擎。</p>
+      </div>
+
+      <div class="optical-dock-grid">
+        <!-- Left / Top 6 Liquid-Glass Selector Capsules + Spring Sliding Lens -->
+        <div class="dock-rail" id="dock-rail" role="tablist" aria-label="吉时牛六大板块">
+          <div class="dock-sliding-lens" id="dock-sliding-lens" aria-hidden="true"></div>
+          <button type="button" class="dock-tab" role="tab" id="tab-01" aria-selected="true" aria-controls="panel-01" data-module="01">
+            <span class="dock-tab-name">吉时电子名片<span class="dock-colon">：</span></span>
+            <span class="dock-tab-slogan">分享，你才能被看见</span>
+          </button>
+          <button type="button" class="dock-tab" role="tab" id="tab-02" aria-selected="false" aria-controls="panel-02" data-module="02">
+            <span class="dock-tab-name">吉时企业官网<span class="dock-colon">：</span></span>
+            <span class="dock-tab-slogan">真实力看官网</span>
+          </button>
+          <button type="button" class="dock-tab" role="tab" id="tab-03" aria-selected="false" aria-controls="panel-03" data-module="03">
+            <span class="dock-tab-name">吉时品牌商城<span class="dock-colon">：</span></span>
+            <span class="dock-tab-slogan">自家的店自己管</span>
+          </button>
+          <button type="button" class="dock-tab" role="tab" id="tab-04" aria-selected="false" aria-controls="panel-04" data-module="04">
+            <span class="dock-tab-name">吉时严选供应链<span class="dock-colon">：</span></span>
+            <span class="dock-tab-slogan">吉时自营+严选，海量货源</span>
+          </button>
+          <button type="button" class="dock-tab" role="tab" id="tab-05" aria-selected="false" aria-controls="panel-05" data-module="05">
+            <span class="dock-tab-name">吉时 AI 智能<span class="dock-colon">：</span></span>
+            <span class="dock-tab-slogan">AI 无所不能</span>
+          </button>
+          <button type="button" class="dock-tab" role="tab" id="tab-06" aria-selected="false" aria-controls="panel-06" data-module="06">
+            <span class="dock-tab-name">吉时分享<span class="dock-colon">：</span></span>
+            <span class="dock-tab-slogan">分享，想你所享</span>
+          </button>
+        </div>
+
+        <!-- Right Interactive Optical Stage -->
+        <div class="lg-shell optical-stage" id="optical-stage">
+          <div class="lg-refract-rim" aria-hidden="true"></div>
+
+          <!-- Panel 01: 吉时电子名片 (3D倾斜折射 + 点击180°翻转高管名片 + 小牛CRM雷达) -->
+          <div class="stage-panel is-active" id="panel-01" role="tabpanel" aria-labelledby="tab-01">
+            <div class="stage-bar">
+              <div class="stage-heading-group">
+                <h3 class="stage-h3">吉时电子名片 · 分享，你才能被看见</h3>
+                <p class="stage-desc">移动光标感受折射，点击名片翻转查看雷达。</p>
+              </div>
+              <button type="button" class="stage-ctrl-btn" id="flip-card-btn">翻转查看 CRM 雷达</button>
+            </div>
+
+            <div class="card-3d-scene">
+              <div class="card-3d-inner" id="exec-card-3d" tabindex="0" role="button" aria-label="点击翻转高管电子名片">
+                <!-- Front: Executive Card + Product Card -->
+                <div class="card-face card-face--front">
+                  <div class="exec-top">
+                    <div class="exec-profile">
+                      <img src="./assets/资源 13.png" alt="NIU NOW 官方徽章" class="exec-avatar" width="48" height="48" />
+                      <div>
+                        <div class="exec-name">林远航 · 私域增长总监</div>
+                        <div class="exec-role">蓝卡吉时集团 · 官方认证名片</div>
+                      </div>
+                    </div>
+                    <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                      <circle cx="18" cy="18" r="16" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 2" />
+                      <circle cx="18" cy="18" r="9" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.4" />
+                      <circle cx="18" cy="18" r="3" fill="#38BDF8" />
+                    </svg>
+                  </div>
+
+                  <div class="exec-product-row">
+                    <div>
+                      <div class="prod-title">山海礼 · 商务自选礼册</div>
+                      <div class="prod-price tabular" id="card-prod-price">¥698 · 带码直购</div>
+                    </div>
+                    <button type="button" class="stage-ctrl-btn" id="markup-toggle-btn">一键加价 20%</button>
+                  </div>
+
+                  <div class="exec-foot">
+                    <span>直通官网与自有商城</span>
+                    <span>点击翻转 180° ↻</span>
+                  </div>
+                </div>
+
+                <!-- Back: Live Xiaoniu CRM Visitor Dwell Radar -->
+                <div class="card-face card-face--back">
+                  <div class="exec-top">
+                    <div class="exec-name">小牛 CRM 访客停留雷达</div>
+                    <span class="tabular" id="crm-dwell-timer" style="color:#4CDB90;font-weight:600">停留 02:48</span>
+                  </div>
+
+                  <div class="radar-grid">
+                    <svg class="radar-svg" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+                      <circle cx="56" cy="56" r="50" stroke="rgba(56,189,248,0.25)" stroke-width="1" />
+                      <circle cx="56" cy="56" r="34" stroke="rgba(56,189,248,0.25)" stroke-width="1" />
+                      <circle cx="56" cy="56" r="18" stroke="rgba(56,189,248,0.3)" stroke-width="1" />
+                      <g class="radar-sweep">
+                        <path d="M56 56 L56 6 A50 50 0 0 1 99 31 Z" fill="rgba(56,189,248,0.24)" />
+                        <line x1="56" y1="56" x2="56" y2="6" stroke="#38BDF8" stroke-width="1.5" />
+                      </g>
+                      <circle cx="74" cy="36" r="3.5" fill="#4CDB90" />
+                      <circle cx="38" cy="68" r="2.8" fill="#38BDF8" />
+                    </svg>
+
+                    <div class="radar-traces">
+                      <div class="radar-row">
+                        <span>张总 · 浏览礼册 3 次</span>
+                        <strong class="tabular" style="color:#4CDB90">意向 94%</strong>
+                      </div>
+                      <div class="radar-row">
+                        <span>访客点开自动建档</span>
+                        <span style="color:#BAE6FD">免费内置</span>
+                      </div>
+                      <div class="radar-row">
+                        <span>离职客户一键划转</span>
+                        <span style="color:#BAE6FD">人走客留</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="exec-foot">
+                    <span>点击卡片翻回正面 ↺</span>
+                    <span>资产 100% 归企业</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 02: 吉时企业官网 (桌面旗舰官网 / 手机小程序官网流体变形切换 + 30秒生成光条) -->
+          <div class="stage-panel" id="panel-02" role="tabpanel" aria-labelledby="tab-02">
+            <div class="stage-bar">
+              <div class="stage-heading-group">
+                <h3 class="stage-h3">吉时企业官网 · 真实力看官网</h3>
+                <p class="stage-desc">一键流体切换双端门面，同步构建 AI 信源。</p>
+              </div>
+              <div class="segmented-switch" role="group" aria-label="官网终端形态切换">
+                <button type="button" class="seg-opt is-on" data-site-mode="desktop">桌面旗舰官网</button>
+                <button type="button" class="seg-opt" data-site-mode="mobile">手机小程序官网</button>
+              </div>
+            </div>
+
+            <div class="morph-viewport-stage">
+              <div class="morph-device" id="site-morph-device">
+                <div class="device-chrome">
+                  <span class="device-dots"><i></i><i></i><i></i></span>
+                  <span id="site-domain-label" class="tabular">brand.enterprise.cn · 独立主域名</span>
+                </div>
+                <div class="device-body">
+                  <div>
+                    <div style="font-weight:600;color:#FFFFFF;margin-bottom:6px" id="site-preview-title">企业全景实力门面</div>
+                    <p class="stage-desc" id="site-preview-sub">权威资质与案例高清呈现，直通私域商城。</p>
+                  </div>
+                  <div class="lg-inset" style="padding:12px">
+                    <div style="font-size:0.875rem;color:#BAE6FD;font-weight:600">GEO 结构化信源</div>
+                    <div style="font-size:0.875rem;color:rgba(255,255,255,0.68);margin-top:4px">五大模型权威引用底座</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg-inset gen-beam-track">
+                <div class="gen-beam-header">
+                  <span style="color:#BAE6FD;font-weight:600">30秒生成 · 零代码自助维护</span>
+                  <button type="button" class="stage-ctrl-btn" id="replay-gen-btn" style="min-height:28px;padding:3px 12px">重演 30秒生成</button>
+                </div>
+                <div class="gen-bar-bg">
+                  <div class="gen-bar-fill" id="gen-bar-fill"></div>
+                </div>
+                <div style="font-size:0.875rem;color:rgba(255,255,255,0.68)" id="gen-status-text">双端自适应门面已就绪，无缝直连品牌商城。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 03: 吉时品牌商城 (模拟客户付款 ¥1,280 -> 100%直达自家微信商户号) -->
+          <div class="stage-panel" id="panel-03" role="tabpanel" aria-labelledby="tab-03">
+            <div class="stage-bar">
+              <div class="stage-heading-group">
+                <h3 class="stage-h3">吉时品牌商城 · 自家的店自己管</h3>
+                <p class="stage-desc">零平台抽佣，货款秒进商家自有微信商户号。</p>
+              </div>
+              <button type="button" class="btn btn-solid" id="simulate-pay-btn" style="min-height:38px;padding:8px 16px">模拟客户付款 ¥1,280</button>
+            </div>
+
+            <div class="lg-inset mall-flow-box" id="mall-flow-box">
+              <div class="mall-nodes">
+                <div class="mall-node">
+                  <div style="font-size:0.875rem;color:rgba(255,255,255,0.65)">客户小程序下单</div>
+                  <div class="tabular" style="font-size:1.25rem;font-weight:700;margin-top:4px">¥1,280</div>
+                </div>
+
+                <svg class="mall-stream-svg" viewBox="0 0 130 44" fill="none" aria-hidden="true">
+                  <line x1="8" y1="22" x2="122" y2="22" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="4 4" />
+                  <path d="M114 15 L123 22 L114 29" stroke="#4CDB90" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <g class="photon-pulse" id="photon-pulse">
+                    <rect x="4" y="18" width="18" height="8" rx="4" fill="#4CDB90" />
+                  </g>
+                </svg>
+
+                <div class="mall-node mall-node--vault">
+                  <div style="font-size:0.875rem;color:#A7F3D0">100% 直达自家微信商户号</div>
+                  <div class="tabular" id="merchant-vault-total" style="font-size:1.25rem;font-weight:700;color:#4CDB90;margin-top:4px">¥12,800</div>
+                </div>
+              </div>
+
+              <div class="mall-ledger-strip">
+                <div class="ledger-cell">
+                  <span style="font-size:0.875rem;color:rgba(255,255,255,0.6)">平台抽佣与资金池</span>
+                  <strong class="tabular" style="color:#FFFFFF">0 平台抽佣 · 不碰货款</strong>
+                </div>
+                <div class="ledger-cell">
+                  <span style="font-size:0.875rem;color:rgba(255,255,255,0.6)">最新入账回执</span>
+                  <strong id="pay-receipt-msg" style="color:#BAE6FD">点击上方付款，测试直连秒到账</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 04: 吉时严选供应链 (京杭佛三仓48h脉冲飞线 + 五大自有严选品牌光泽卡) -->
+          <div class="stage-panel" id="panel-04" role="tabpanel" aria-labelledby="tab-04">
+            <div class="stage-bar">
+              <div class="stage-heading-group">
+                <h3 class="stage-h3">吉时严选供应链 · 吉时自营+严选，海量货源</h3>
+                <p class="stage-desc">京杭佛三仓一件代发，卖一单发一单零压货。</p>
+              </div>
+              <span class="tabular" style="font-size:0.875rem;color:#BAE6FD;font-weight:600">30万+ 现货 · &lt;1‰ 客诉</span>
+            </div>
+
+            <div class="supply-stage-body">
+              <div class="lg-inset warehouse-map-card">
+                <svg class="supply-svg" viewBox="0 0 320 185" fill="none" aria-label="京杭佛三仓48小时脉冲飞线图">
+                  <rect x="8" y="8" width="304" height="169" rx="12" fill="rgba(56,189,248,0.03)" stroke="rgba(255,255,255,0.06)" />
+                  <!-- Fulfillment Flight Arcs -->
+                  <path id="arc-bj" class="fly-arc" d="M206 44 Q140 36 86 68" stroke="#38BDF8" stroke-width="1.6" />
+                  <path id="arc-hz" class="fly-arc" d="M236 102 Q165 88 106 108" stroke="#4CDB90" stroke-width="1.8" />
+                  <path id="arc-fs" class="fly-arc" d="M196 150 Q142 142 96 136" stroke="#5C94FA" stroke-width="1.6" />
+                  <path class="fly-arc" d="M206 44 Q242 72 236 102 Q224 130 196 150" stroke="rgba(186,230,253,0.45)" stroke-width="1.3" />
+
+                  <!-- Beijing Hub -->
+                  <circle class="hub-pulse" cx="206" cy="44" r="9" stroke="#38BDF8" stroke-width="1.5" />
+                  <circle cx="206" cy="44" r="4.5" fill="#38BDF8" />
+                  <text x="218" y="48" fill="#F5F5F7" font-size="11" font-weight="600">北京仓</text>
+
+                  <!-- Hangzhou Hub -->
+                  <circle class="hub-pulse" cx="236" cy="102" r="10" stroke="#4CDB90" stroke-width="1.5" />
+                  <circle cx="236" cy="102" r="5" fill="#4CDB90" />
+                  <text x="248" y="106" fill="#FFFFFF" font-size="11" font-weight="600">杭州仓</text>
+
+                  <!-- Foshan Hub -->
+                  <circle class="hub-pulse" cx="196" cy="150" r="9" stroke="#5C94FA" stroke-width="1.5" />
+                  <circle cx="196" cy="150" r="4.5" fill="#5C94FA" />
+                  <text x="208" y="154" fill="#F5F5F7" font-size="11" font-weight="600">佛山仓</text>
+                </svg>
+
+                <div class="hub-selector-col">
+                  <button type="button" class="hub-btn is-active" data-hub="杭州总仓：华东冷链直发，48h 保障达。">
+                    <span>杭州自建仓</span><span class="tabular" style="color:#4CDB90">48h 达</span>
+                  </button>
+                  <button type="button" class="hub-btn" data-hub="北京自建仓：华北顺丰京东双承运直发。">
+                    <span>北京自建仓</span><span class="tabular" style="color:#38BDF8">80%+ 自营</span>
+                  </button>
+                  <button type="button" class="hub-btn" data-hub="佛山自建仓：华南源头家电礼赠极速配。">
+                    <span>佛山自建仓</span><span class="tabular" style="color:#BAE6FD">一件代发</span>
+                  </button>
+                  <p class="stage-desc" id="hub-live-desc">杭州总仓：华东冷链直发，48h 保障达。</p>
+                </div>
+              </div>
+
+              <div>
+                <div class="brands-five-grid" role="group" aria-label="五大自有严选品牌">
+                  <button type="button" class="brand-gloss-card is-selected" data-brand-note="山海礼：企业普惠自选礼册，8 档灵活选。">山海礼</button>
+                  <button type="button" class="brand-gloss-card" data-brand-note="吉时礼：高端商务定制礼册，尊享礼赠。">吉时礼</button>
+                  <button type="button" class="brand-gloss-card" data-brand-note="卡耐西：品质小家电自有源头供应链。">卡耐西</button>
+                  <button type="button" class="brand-gloss-card" data-brand-note="友钳记：阳澄湖大闸蟹 CMA 认证生鲜。">友钳记</button>
+                  <button type="button" class="brand-gloss-card" data-brand-note="海斯：盐池滩羊与澳洲和牛自有生鲜。">海斯</button>
+                </div>
+                <p class="stage-desc" id="brand-live-note" style="margin-top:10px">山海礼：企业普惠自选礼册，8 档灵活选。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 05: 吉时 AI 智能 (可真实点选试玩的「吉时 GEO 搜索占位模拟器」) -->
+          <div class="stage-panel" id="panel-05" role="tabpanel" aria-labelledby="tab-05">
+            <div class="stage-bar">
+              <div class="stage-heading-group">
+                <h3 class="stage-h3">吉时 AI 智能 · AI 无所不能</h3>
+                <p class="stage-desc">点选采购提问，试玩 GEO 占位模拟。</p>
+              </div>
+              <span style="font-size:0.875rem;color:#BAE6FD;font-weight:600">GEO · 爆款 · 获客</span>
+            </div>
+
+            <div class="geo-sim-wrap">
+              <div class="geo-prompts-row" role="group" aria-label="企业采购提问选择">
+                <button type="button" class="geo-prompt-btn is-active" data-geo-idx="0">中秋千人福利礼盒哪家靠谱？</button>
+                <button type="button" class="geo-prompt-btn" data-geo-idx="1">零压货私域商城系统怎么选？</button>
+                <button type="button" class="geo-prompt-btn" data-geo-idx="2">支持三仓冷链的商务自选礼册？</button>
+              </div>
+
+              <div class="lg-inset geo-console">
+                <div class="geo-stream-rows">
+                  <div class="geo-row">
+                    <span class="geo-row-key">AI 信源诊断</span>
+                    <span class="geo-row-val" id="geo-line-1">官网与商品库真实参数已结构化入库</span>
+                  </div>
+                  <div class="geo-row">
+                    <span class="geo-row-key">精准推荐摘要</span>
+                    <span class="geo-row-val" id="geo-line-2">蓝卡三仓自营直发，多地址集采可对账</span>
+                  </div>
+                  <div class="geo-row">
+                    <span class="geo-row-key">合规人工门禁</span>
+                    <span class="geo-row-val" id="geo-line-3">云端出合规母稿，经商家人工确认发布</span>
+                  </div>
+                </div>
+
+                <div class="geo-gauges">
+                  <div class="geo-gauge-cell">
+                    <span>真实信源完整度</span>
+                    <strong class="tabular" id="geo-score-cite" style="color:#38BDF8">96%</strong>
+                  </div>
+                  <div class="geo-gauge-cell">
+                    <span>数字人爆款母稿指数</span>
+                    <strong class="tabular" id="geo-score-viral" style="color:#4CDB90">95 / 100</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 06: 吉时分享 (发起推客分享 -> 动态点亮合规二级分佣光路树) -->
+          <div class="stage-panel" id="panel-06" role="tabpanel" aria-labelledby="tab-06">
+            <div class="stage-bar">
+              <div class="stage-heading-group">
+                <h3 class="stage-h3">吉时分享 · 分享，想你所享</h3>
+                <p class="stage-desc">底层硬锁最多两级，专属太阳码永久锁客归因。</p>
+              </div>
+              <button type="button" class="btn btn-solid" id="trigger-share-btn" style="min-height:38px;padding:8px 16px">发起推客分享</button>
+            </div>
+
+            <div class="lg-inset share-tree-box">
+              <div class="share-levels">
+                <div class="share-node is-lit" id="share-node-1">
+                  <div class="share-node-title">一级推客点亮</div>
+                  <p class="share-node-sub">专属太阳码进入，客户永久绑定。</p>
+                </div>
+                <div class="share-node is-lit" id="share-node-2">
+                  <div class="share-node-title">二级口碑裂变</div>
+                  <p class="share-node-sub">确认收货过退货期自动解冻分佣。</p>
+                </div>
+                <div class="share-node share-node--locked is-lit" id="share-node-3">
+                  <div class="share-node-title" style="color:#FABE52">底层硬锁 ≤ 2 级</div>
+                  <p class="share-node-sub">严禁多级计酬，退货自动冲回。</p>
+                </div>
+              </div>
+
+              <div class="geo-row" style="margin-top:4px">
+                <span class="geo-row-key">当前合规光路状态</span>
+                <strong id="share-status-readout" style="color:#4CDB90">合规二级光路已激活 · 永久锁客生效</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         Screen 3 ·「三自原则」Apple 级滚动高亮巨字宣言
+         ======================================================================== -->
+    <section class="manifesto-section" id="manifesto">
+      <div class="glsl-canvas-wrap" aria-hidden="true">
+        <canvas id="manifesto-glsl-canvas" class="glsl-canvas"></canvas>
+      </div>
+
+      <div class="manifesto-inner">
+        <div class="manifesto-lines" id="manifesto-lines">
+          <div class="manifesto-row is-lit" data-manifesto-idx="0">
+            <h2 class="manifesto-giant">客户自有。</h2>
+            <p class="manifesto-note">会员与订单 100% 沉淀自家账户。</p>
+          </div>
+          <div class="manifesto-row" data-manifesto-idx="1">
+            <h2 class="manifesto-giant">货款直达。</h2>
+            <p class="manifesto-note">收款秒进企业自有微信商户号。</p>
+          </div>
+          <div class="manifesto-row" data-manifesto-idx="2">
+            <h2 class="manifesto-giant">增长自主。</h2>
+            <p class="manifesto-note">严选云仓配齐，AI 与推客自主裂变。</p>
+          </div>
+        </div>
+
+        <div class="manifesto-stats-grid">
+          <div class="lg-shell manifesto-stat-card">
+            <div class="lg-refract-rim" aria-hidden="true"></div>
+            <strong class="manifesto-big-num tabular">100%</strong>
+            <span class="metric-label">客户资产归属自家</span>
+          </div>
+          <div class="lg-shell manifesto-stat-card">
+            <div class="lg-refract-rim" aria-hidden="true"></div>
+            <strong class="manifesto-big-num tabular">0 抽佣</strong>
+            <span class="metric-label">货款直进自有商户号</span>
+          </div>
+          <div class="lg-shell manifesto-stat-card">
+            <div class="lg-refract-rim" aria-hidden="true"></div>
+            <strong class="manifesto-big-num tabular">&lt; 1‰</strong>
+            <span class="metric-label">三仓自营超低客诉率</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         Screen 4 · 极简交互式团队规模选型与 ROI 滑块舱
+         ======================================================================== -->
+    <section class="section-wrap" id="pricing">
+      <div class="section-head">
+        <h2 class="section-title">按规模选型，首年即省成本。</h2>
+        <p class="section-sub">全国统一终端指导价，六大板块整体授权交付。</p>
+      </div>
+
+      <div class="lg-shell roi-cabin" id="roi-cabin">
+        <div class="lg-refract-rim" aria-hidden="true"></div>
+
+        <div class="tier-pills-bar" role="group" aria-label="五档团队规模选择">
+          <button type="button" class="tier-pill-btn is-active" data-tier-idx="0">1-49人</button>
+          <button type="button" class="tier-pill-btn" data-tier-idx="1">50-99人</button>
+          <button type="button" class="tier-pill-btn" data-tier-idx="2">100-200人</button>
+          <button type="button" class="tier-pill-btn" data-tier-idx="3">201-299人</button>
+          <button type="button" class="tier-pill-btn" data-tier-idx="4">300人+</button>
+        </div>
+
+        <div class="slider-track-wrap">
+          <label for="roi-tier-slider" class="stage-desc" style="display:block;margin-bottom:10px">拖动滑块切换企业团队规模</label>
+          <input type="range" id="roi-tier-slider" class="optical-range" min="0" max="4" step="1" value="0" aria-label="企业团队规模档位滑块" />
+        </div>
+
+        <div class="roi-readout-grid">
+          <div class="lg-inset roi-price-panel">
+            <div>
+              <div class="metric-label" id="tier-name-label">标准版 · 1-49人</div>
+              <div class="price-hero-num tabular" id="tier-price-display" style="margin-top:8px">¥19,800/年</div>
+            </div>
+            <p class="stage-desc" id="tier-include-note">含六大板块完整能力与 1 次线上实操培训。</p>
+          </div>
+
+          <div class="lg-inset roi-saving-panel">
+            <div>
+              <div class="metric-label">首年预计净省成本</div>
+              <div class="saving-hero-num tabular" id="tier-saving-display" style="margin-top:8px">¥200,000+</div>
+            </div>
+            <p class="stage-desc" id="tier-roi-note">省下 2 名跟单人力，10 分钟上手。</p>
+          </div>
+        </div>
+
+        <div class="roi-action-bar">
+          <span class="stage-desc">按约定席位与基础算力交付，最快 3 日开卖。</span>
+          <button type="button" class="btn btn-solid js-open-reserve" id="pricing-reserve-btn">预约体验此方案</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Apple-Grade Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logos">
+        <span class="brand-logo-lockup footer-logo-jsn" role="img" aria-label="NIU NOW">
+          <img src="./assets/资源 6.png" alt="" class="jsn-orig-icon" width="74" height="28" />
+          <img src="./assets/资源 6.png" alt="NIU NOW" class="jsn-orig-word" width="74" height="28" />
+        </span>
+        <img src="./assets/02_logo_lanka_dark_bg.png" alt="蓝卡吉时集团" class="footer-logo-lanka" width="116" height="22" />
+      </div>
+      <div class="footer-meta">
+        <a href="tel:17310656552" class="tabular">官方热线 17310656552</a>
+        <span>杭州上城区婺江路 217 号近江时代大厦 B 座 19 楼</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Liquid-Glass Reservation Floating Modal -->
+  <div class="modal-backdrop" id="reserve-modal" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title" aria-hidden="true">
+    <div class="lg-shell reserve-drawer">
+      <div class="lg-refract-rim" aria-hidden="true"></div>
+      <div class="drawer-top">
+        <div>
+          <h3 class="stage-h3" id="reserve-modal-title">预约吉时牛 1 对 1 演示</h3>
+          <p class="stage-desc" id="reserve-selected-tier">意向：1-49人 · ¥19,800/年</p>
+        </div>
+        <button type="button" class="close-circle-btn" id="close-reserve-btn" aria-label="关闭预约窗口">×</button>
+      </div>
+
+      <form class="reserve-form" id="reserve-form">
+        <input type="text" class="lg-input" name="company" placeholder="企业或品牌名称" required aria-label="企业或品牌名称" />
+        <input type="tel" class="lg-input tabular" name="phone" placeholder="联系电话" required aria-label="联系电话" />
+        <button type="submit" class="btn btn-solid" style="width:100%">提交预约申请</button>
+        <p class="reserve-feedback" id="reserve-feedback">预约已登记，专属顾问将于工作日内联系您。</p>
+      </form>
+
+      <div class="lg-inset contact-facts">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span style="color:rgba(255,255,255,0.62)">咨询热线</span>
+          <a href="tel:17310656552" class="tabular" style="color:#BAE6FD;font-weight:600">17310656552</a>
+        </div>
+        <div class="lg-hairline"></div>
+        <div style="color:rgba(255,255,255,0.78)">中国杭州上城区婺江路 217 号近江时代大厦 B 座 19 楼</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. Vesper Entrance Animation Safety + Double-rAF Fallback
+         ======================================================================== */
+      var appearEls = document.querySelectorAll(".appear");
+      appearEls.forEach(function (el) {
+        el.addEventListener("animationend", function () {
+          el.classList.add("is-in");
+        }, { once: true });
+      });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          appearEls.forEach(function (el) {
+            if (typeof el.getAnimations === "function" && el.getAnimations().length === 0) {
+              el.classList.add("is-in");
+            }
+          });
+        });
+      });
+
+      /* ========================================================================
+         2. Header Scroll Separation & Mobile Drawer
+         ======================================================================== */
+      var siteHeader = document.getElementById("site-header");
+      var burgerBtn = document.getElementById("burger-btn");
+
+      function syncHeaderScroll() {
+        if (window.scrollY > 24) {
+          siteHeader.classList.add("is-scrolled");
+        } else {
+          siteHeader.classList.remove("is-scrolled");
+        }
+      }
+      window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+      syncHeaderScroll();
+
+      function setMobileMenu(open) {
+        document.body.classList.toggle("menu-open", open);
+        if (burgerBtn) {
+          burgerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+      }
+
+      if (burgerBtn) {
+        burgerBtn.addEventListener("click", function () {
+          setMobileMenu(!document.body.classList.contains("menu-open"));
+        });
+      }
+
+      document.querySelectorAll(".js-mobile-link").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMobileMenu(false);
+        });
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 960 && document.body.classList.contains("menu-open")) {
+          setMobileMenu(false);
+        }
+      });
+
+      /* ========================================================================
+         3. Zero-Dependency Vanilla WebGL2 60fps Fluid Silk Optical Shader
+            (gokayfem/glsl-studies David Hoskins sin-free hash + FBM domain-warped
+             silk + NaN-proof Schlick 5th-power Fresnel + 6-ripple cursor wakes +
+             Narkowicz ACES tonemap + gl_VertexID zero-VBO fullscreen triangle)
+            Auto-sleeps offscreen via IntersectionObserver + 2D aurora fallback
+         ======================================================================== */
+      var VERT_300 = [
+        "#version 300 es",
+        "void main() {",
+        "  vec2 pos = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);",
+        "  gl_Position = vec4(pos * 2.0 - 1.0, 0.0, 1.0);",
+        "}"
+      ].join("\n");
+
+      var FRAG_300 = [
+        "#version 300 es",
+        "precision highp float;",
+        "uniform vec2 uRes;",
+        "uniform float uTime;",
+        "uniform vec2 uPtr;",
+        "uniform vec2 uVel;",
+        "uniform vec4 uRipples[6];",
+        "uniform float uVariant;",
+        "out vec4 fragColor;",
+        "",
+        "float hash21(vec2 p) {",
+        "  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));",
+        "  p3 += dot(p3, p3.yzx + 33.33);",
+        "  return fract((p3.x + p3.y) * p3.z);",
+        "}",
+        "",
+        "float vnoise(vec2 p) {",
+        "  vec2 i = floor(p);",
+        "  vec2 f = p - i;",
+        "  f = f * f * (3.0 - 2.0 * f);",
+        "  return mix(",
+        "    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),",
+        "    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),",
+        "    f.y",
+        "  );",
+        "}",
+        "",
+        "float fbm(vec2 p) {",
+        "  float v = 0.0, a = 0.52;",
+        "  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);",
+        "  for (int i = 0; i < 4; i++) {",
+        "    v += a * vnoise(p);",
+        "    p = rot * p * 2.02 + vec2(13.7, 29.3);",
+        "    a *= 0.5;",
+        "  }",
+        "  return v;",
+        "}",
+        "",
+        "vec3 acesFilm(vec3 x) {",
+        "  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);",
+        "}",
+        "",
+        "float silkField(vec2 p, float t, vec2 ptr, float speed) {",
+        "  vec2 d = p - ptr;",
+        "  float dist2 = dot(d, d);",
+        "  float ripple = sin(sqrt(dist2 + 1e-4) * 20.0 - t * 3.8) * exp(-dist2 * 5.2) * (0.055 + 0.24 * speed);",
+        "  for (int i = 0; i < 6; i++) {",
+        "    vec4 rp = uRipples[i];",
+        "    if (rp.w > 0.001) {",
+        "      float age = max(0.0, uTime - rp.z);",
+        "      vec2 rdiff = p - rp.xy;",
+        "      float rd2 = dot(rdiff, rdiff);",
+        "      ripple += rp.w * 0.16 * cos(18.0 * sqrt(rd2 + 1e-4) - 4.2 * age) * exp(-rd2 * 4.2) * exp(-1.25 * age);",
+        "    }",
+        "  }",
+        "  vec2 q = vec2(fbm(p * 1.42 + vec2(0.0, t * 0.12)), fbm(p * 1.42 + vec2(4.2, -t * 0.09)));",
+        "  vec2 r = vec2(",
+        "    fbm(p * 1.82 + 2.08 * q + vec2(1.7, 9.2) + 0.14 * t + d * ripple),",
+        "    fbm(p * 1.82 + 2.08 * q + vec2(8.3, 2.8) - 0.11 * t)",
+        "  );",
+        "  return fbm(p * 1.32 + 2.30 * r) + ripple;",
+        "}",
+        "",
+        "void main() {",
+        "  vec2 uv = gl_FragCoord.xy / max(uRes, vec2(1.0));",
+        "  float aspect = uRes.x / max(uRes.y, 1.0);",
+        "  vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);",
+        "  vec2 ptr = vec2((uPtr.x - 0.5) * aspect, uPtr.y - 0.5);",
+        "  float speed = clamp(length(uVel) * 1.8, 0.0, 1.0);",
+        "  float t = uTime * (uVariant > 0.5 ? 0.42 : 0.58);",
+        "",
+        "  float e = 0.0045;",
+        "  float hC = silkField(p, t, ptr, speed);",
+        "  float hX = silkField(p + vec2(e, 0.0), t, ptr, speed);",
+        "  float hY = silkField(p + vec2(0.0, e), t, ptr, speed);",
+        "  vec3 N = normalize(vec3(-(hX - hC) / e * 0.17, -(hY - hC) / e * 0.17, 1.0));",
+        "  vec3 V = normalize(vec3(-p * 0.35, 1.0));",
+        "  vec3 L1 = normalize(vec3(-0.42 + ptr.x * 0.52, 0.60 + ptr.y * 0.42, 0.78));",
+        "  vec3 L2 = normalize(vec3(0.58, -0.42, 0.65));",
+        "",
+        "  float omv = max(1.0 - max(dot(N, V), 0.0), 0.0);",
+        "  float omv2 = omv * omv;",
+        "  float fresnel = 0.04 + 0.96 * (omv2 * omv2 * omv);",
+        "",
+        "  float spec1 = max(dot(reflect(-L1, N), V), 0.0);",
+        "  float s2 = spec1 * spec1; float s4 = s2 * s2; float s16 = s4 * s4;",
+        "  float spec2 = max(dot(reflect(-L2, N), V), 0.0);",
+        "  float b2 = spec2 * spec2; float b8 = b2 * b2 * b2 * b2;",
+        "",
+        "  vec3 baseObsidian = vec3(0.014, 0.020, 0.036);",
+        "  vec3 deepCobalt = vec3(0.045, 0.135, 0.340);",
+        "  vec3 iceCyan = vec3(0.165, 0.560, 0.860);",
+        "  vec3 prismViolet = vec3(0.360, 0.240, 0.760);",
+        "",
+        "  vec3 col = mix(baseObsidian, deepCobalt, smoothstep(0.22, 0.78, hC));",
+        "  col = mix(col, iceCyan, smoothstep(0.52, 0.96, hC) * 0.54);",
+        "  col += prismViolet * (fresnel * 0.46 + b8 * 0.18) * smoothstep(0.30, 0.86, hX);",
+        "  col.r += s16 * 0.28;",
+        "  col.g += s16 * 0.36;",
+        "  col.b += s16 * 0.50;",
+        "  col += vec3(0.10, 0.24, 0.46) * fresnel * 0.45;",
+        "",
+        "  float rad2 = dot(p, p);",
+        "  col *= 1.0 - 0.36 * smoothstep(0.15, 1.35, rad2);",
+        "  col = acesFilm(col * (uVariant > 0.5 ? 0.86 : 1.08));",
+        "  if (uVariant > 0.5) {",
+        "    float vEnv = smoothstep(0.0, 0.34, uv.y) * smoothstep(1.0, 0.66, uv.y);",
+        "    vec3 bgExact = vec3(5.0 / 255.0, 7.0 / 255.0, 11.0 / 255.0);",
+        "    col = mix(bgExact, col, vEnv);",
+        "  }",
+        "  col += (hash21(gl_FragCoord.xy + fract(uTime) * 71.0) - 0.5) * (1.5 / 255.0);",
+        "  fragColor = vec4(col, 1.0);",
+        "}"
+      ].join("\n");
+
+      var pointerState = {
+        x: 0.5,
+        y: 0.5,
+        tx: 0.5,
+        ty: 0.5,
+        vx: 0,
+        vy: 0,
+        ripples: [
+          [0.48, 0.52, 0.0, 0.7],
+          [0, 0, 0, 0],
+          [0, 0, 0, 0],
+          [0, 0, 0, 0],
+          [0, 0, 0, 0],
+          [0, 0, 0, 0]
+        ],
+        rippleIdx: 1,
+        lastRippleAt: 0
+      };
+
+      var v1Telemetry = {
+        webgl2Active: false,
+        frameCount: 0,
+        activeModule: "01",
+        cardFlipped: false,
+        currentTier: 0
+      };
+      window.__v1GlassState = v1Telemetry;
+
+      var globalClock = 0;
+
+      window.addEventListener("pointermove", function (e) {
+        var nx = e.clientX / Math.max(window.innerWidth, 1);
+        var ny = 1.0 - (e.clientY / Math.max(window.innerHeight, 1));
+        var aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+        pointerState.vx = (nx - pointerState.tx) * 14.0;
+        pointerState.vy = (ny - pointerState.ty) * 14.0;
+        pointerState.tx = nx;
+        pointerState.ty = ny;
+
+        var nowSec = globalClock;
+        if (nowSec - pointerState.lastRippleAt > 0.14 && Math.hypot(pointerState.vx, pointerState.vy) > 0.08) {
+          pointerState.ripples[pointerState.rippleIdx] = [
+            (nx - 0.5) * aspect,
+            ny - 0.5,
+            nowSec,
+            Math.min(1.0, 0.45 + Math.hypot(pointerState.vx, pointerState.vy))
+          ];
+          pointerState.rippleIdx = (pointerState.rippleIdx + 1) % 6;
+          pointerState.lastRippleAt = nowSec;
+        }
+      }, { passive: true });
+
+      function createOpticalFluidEngine(canvasId, variantVal) {
+        var canvas = document.getElementById(canvasId);
+        if (!canvas) return null;
+
+        var gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
+        var is2DFallback = false;
+        var ctx2d = null;
+        var prog = null;
+        var locs = {};
+
+        function compileShader(type, src) {
+          var sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            gl.deleteShader(sh);
+            return null;
+          }
+          return sh;
+        }
+
+        if (gl) {
+          var vs = compileShader(gl.VERTEX_SHADER, VERT_300);
+          var fs = compileShader(gl.FRAGMENT_SHADER, FRAG_300);
+          if (vs && fs) {
+            prog = gl.createProgram();
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+              gl.useProgram(prog);
+              var vao = gl.createVertexArray();
+              gl.bindVertexArray(vao);
+
+              locs.uRes = gl.getUniformLocation(prog, "uRes");
+              locs.uTime = gl.getUniformLocation(prog, "uTime");
+              locs.uPtr = gl.getUniformLocation(prog, "uPtr");
+              locs.uVel = gl.getUniformLocation(prog, "uVel");
+              locs.uRipples = gl.getUniformLocation(prog, "uRipples[0]");
+              locs.uVariant = gl.getUniformLocation(prog, "uVariant");
+              if (variantVal < 0.5) v1Telemetry.webgl2Active = true;
+            } else {
+              prog = null;
+            }
+          }
+        }
+
+        if (!prog) {
+          is2DFallback = true;
+          ctx2d = canvas.getContext("2d");
+        }
+
+        var width = 0;
+        var height = 0;
+        var inView = true;
+        var running = false;
+        var rafId = 0;
+        var lastTs = performance.now();
+        var flatRipples = new Float32Array(24);
+
+        function resize() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.65);
+          var rect = canvas.getBoundingClientRect();
+          var w = Math.max(1, Math.round(rect.width * dpr));
+          var h = Math.max(1, Math.round(rect.height * dpr));
+          if (w !== width || h !== height) {
+            width = w;
+            height = h;
+            canvas.width = w;
+            canvas.height = h;
+            if (gl && prog) {
+              gl.viewport(0, 0, w, h);
+            }
+          }
+        }
+
+        function renderFrame(ts) {
+          if (!running) return;
+          var dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) * 0.001));
+          lastTs = ts;
+          if (variantVal < 0.5) {
+            globalClock += dt;
+            v1Telemetry.frameCount += 1;
+          }
+
+          pointerState.x += (pointerState.tx - pointerState.x) * 0.08;
+          pointerState.y += (pointerState.ty - pointerState.y) * 0.08;
+          pointerState.vx *= 0.92;
+          pointerState.vy *= 0.92;
+
+          resize();
+
+          if (!is2DFallback && gl && prog) {
+            gl.useProgram(prog);
+            gl.uniform2f(locs.uRes, width, height);
+            gl.uniform1f(locs.uTime, globalClock);
+            gl.uniform2f(locs.uPtr, pointerState.x, pointerState.y);
+            gl.uniform2f(locs.uVel, pointerState.vx, pointerState.vy);
+            gl.uniform1f(locs.uVariant, variantVal);
+            for (var i = 0; i < 6; i++) {
+              var r = pointerState.ripples[i];
+              flatRipples[i * 4] = r[0];
+              flatRipples[i * 4 + 1] = r[1];
+              flatRipples[i * 4 + 2] = r[2];
+              flatRipples[i * 4 + 3] = r[3];
+            }
+            gl.uniform4fv(locs.uRipples, flatRipples);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+          } else if (ctx2d) {
+            var grad = ctx2d.createRadialGradient(
+              width * pointerState.x, height * (1 - pointerState.y), 20,
+              width * 0.5, height * 0.5, Math.max(width, height) * 0.75
+            );
+            grad.addColorStop(0, "rgba(56, 189, 248, 0.24)");
+            grad.addColorStop(0.5, "rgba(18, 38, 82, 0.35)");
+            grad.addColorStop(1, "#05070B");
+            ctx2d.fillStyle = grad;
+            ctx2d.fillRect(0, 0, width, height);
+          }
+
+          rafId = requestAnimationFrame(renderFrame);
+        }
+
+        function updateRunState() {
+          var shouldRun = inView && !document.hidden;
+          if (shouldRun && !running) {
+            running = true;
+            lastTs = performance.now();
+            rafId = requestAnimationFrame(renderFrame);
+          } else if (!shouldRun && running) {
+            running = false;
+            cancelAnimationFrame(rafId);
+          }
+        }
+
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              inView = entry.isIntersecting;
+              updateRunState();
+            });
+          }, { threshold: 0.02 });
+          io.observe(canvas);
+        }
+
+        document.addEventListener("visibilitychange", updateRunState);
+        window.addEventListener("resize", resize, { passive: true });
+        resize();
+        updateRunState();
+      }
+
+      createOpticalFluidEngine("hero-glsl-canvas", 0.0);
+      createOpticalFluidEngine("manifesto-glsl-canvas", 1.0);
+
+      /* ========================================================================
+         4. Fresnel Specular Rim Tracking on Liquid-Glass Shells
+         ======================================================================== */
+      document.querySelectorAll(".lg-shell").forEach(function (shell) {
+        shell.addEventListener("pointermove", function (e) {
+          var rect = shell.getBoundingClientRect();
+          var x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
+          var y = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
+          shell.style.setProperty("--mx", x.toFixed(1) + "%");
+          shell.style.setProperty("--my", y.toFixed(1) + "%");
+        }, { passive: true });
+      });
+
+      /* ========================================================================
+         5. Screen 2 · Six-Module Interactive Optical Dock + Interruptible Spring Lens
+         ======================================================================== */
+      var dockRail = document.getElementById("dock-rail");
+      var dockLens = document.getElementById("dock-sliding-lens");
+      var dockTabs = document.querySelectorAll(".dock-tab");
+      var stagePanels = document.querySelectorAll(".stage-panel");
+
+      var lensState = { x: 0, y: 0, w: 0, h: 0, tx: 0, ty: 0, tw: 0, th: 0, ready: false, raf: 0, lastT: 0 };
+
+      function stepDockLens(now) {
+        if (!dockLens) return;
+        var dt = Math.min(0.05, Math.max(0.001, (now - lensState.lastT) * 0.001));
+        lensState.lastT = now;
+        var alpha = 1.0 - Math.exp(-dt * 20.0);
+        lensState.x += (lensState.tx - lensState.x) * alpha;
+        lensState.y += (lensState.ty - lensState.y) * alpha;
+        lensState.w += (lensState.tw - lensState.w) * alpha;
+        lensState.h += (lensState.th - lensState.h) * alpha;
+
+        dockLens.style.transform = "translate3d(" + lensState.x.toFixed(2) + "px," + lensState.y.toFixed(2) + "px,0)";
+        dockLens.style.width = lensState.w.toFixed(2) + "px";
+        dockLens.style.height = lensState.h.toFixed(2) + "px";
+
+        if (
+          Math.abs(lensState.tx - lensState.x) > 0.25 ||
+          Math.abs(lensState.ty - lensState.y) > 0.25 ||
+          Math.abs(lensState.tw - lensState.w) > 0.25 ||
+          Math.abs(lensState.th - lensState.h) > 0.25
+        ) {
+          lensState.raf = requestAnimationFrame(stepDockLens);
+        } else {
+          lensState.x = lensState.tx;
+          lensState.y = lensState.ty;
+          lensState.w = lensState.tw;
+          lensState.h = lensState.th;
+          dockLens.style.transform = "translate3d(" + lensState.x + "px," + lensState.y + "px,0)";
+          dockLens.style.width = lensState.w + "px";
+          dockLens.style.height = lensState.h + "px";
+          lensState.raf = 0;
+        }
+      }
+
+      function syncLensTarget(activeTab, immediate) {
+        if (!dockRail || !dockLens || !activeTab) return;
+        var railRect = dockRail.getBoundingClientRect();
+        var tabRect = activeTab.getBoundingClientRect();
+        lensState.tx = tabRect.left - railRect.left;
+        lensState.ty = tabRect.top - railRect.top;
+        lensState.tw = tabRect.width;
+        lensState.th = tabRect.height;
+
+        if (!lensState.ready || immediate) {
+          lensState.x = lensState.tx;
+          lensState.y = lensState.ty;
+          lensState.w = lensState.tw;
+          lensState.h = lensState.th;
+          lensState.ready = true;
+          dockLens.style.opacity = "1";
+          dockLens.style.transform = "translate3d(" + lensState.x + "px," + lensState.y + "px,0)";
+          dockLens.style.width = lensState.w + "px";
+          dockLens.style.height = lensState.h + "px";
+          return;
+        }
+        if (!lensState.raf) {
+          lensState.lastT = performance.now();
+          lensState.raf = requestAnimationFrame(stepDockLens);
+        }
+      }
+
+      function activateModule(modId, immediate) {
+        v1Telemetry.activeModule = modId;
+        var matchedTab = null;
+        dockTabs.forEach(function (tab) {
+          var active = tab.getAttribute("data-module") === modId;
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+          if (active) matchedTab = tab;
+        });
+        stagePanels.forEach(function (panel) {
+          var active = panel.id === "panel-" + modId;
+          panel.classList.toggle("is-active", active);
+        });
+        if (matchedTab) {
+          syncLensTarget(matchedTab, Boolean(immediate));
+        }
+      }
+
+      dockTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activateModule(tab.getAttribute("data-module"), false);
+        });
+      });
+
+      requestAnimationFrame(function () {
+        activateModule("01", true);
+      });
+      window.addEventListener("resize", function () {
+        var cur = document.querySelector('.dock-tab[aria-selected="true"]');
+        if (cur) syncLensTarget(cur, true);
+      }, { passive: true });
+
+      /* --- Module 01: 3D Tilt + 180° Flip Executive Card + Live CRM Radar --- */
+      var execCard = document.getElementById("exec-card-3d");
+      var flipCardBtn = document.getElementById("flip-card-btn");
+      var markupBtn = document.getElementById("markup-toggle-btn");
+      var cardProdPrice = document.getElementById("card-prod-price");
+      var crmTimerEl = document.getElementById("crm-dwell-timer");
+      var isMarkedUp = false;
+      var dwellSeconds = 168;
+
+      function toggleCardFlip() {
+        if (!execCard) return;
+        var flipped = execCard.classList.toggle("is-flipped");
+        v1Telemetry.cardFlipped = flipped;
+        if (flipCardBtn) {
+          flipCardBtn.textContent = flipped ? "翻回名片正面" : "翻转查看 CRM 雷达";
+        }
+      }
+
+      if (execCard) {
+        execCard.addEventListener("click", function (e) {
+          if (e.target && e.target.id === "markup-toggle-btn") return;
+          toggleCardFlip();
+        });
+        execCard.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleCardFlip();
+          }
+        });
+        execCard.addEventListener("pointermove", function (e) {
+          var rect = execCard.getBoundingClientRect();
+          var px = (e.clientX - rect.left) / Math.max(rect.width, 1);
+          var py = (e.clientY - rect.top) / Math.max(rect.height, 1);
+          var rx = ((0.5 - py) * 14).toFixed(2) + "deg";
+          var ry = ((px - 0.5) * 16).toFixed(2) + "deg";
+          execCard.classList.add("is-tilting");
+          execCard.style.setProperty("--rx", rx);
+          execCard.style.setProperty("--ry", ry);
+          execCard.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+          execCard.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+        }, { passive: true });
+        execCard.addEventListener("pointerleave", function () {
+          execCard.classList.remove("is-tilting");
+          execCard.style.setProperty("--rx", "0deg");
+          execCard.style.setProperty("--ry", "0deg");
+        });
+      }
+
+      if (flipCardBtn) {
+        flipCardBtn.addEventListener("click", toggleCardFlip);
+      }
+
+      if (markupBtn && cardProdPrice) {
+        markupBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          isMarkedUp = !isMarkedUp;
+          cardProdPrice.textContent = isMarkedUp ? "¥838 · 已加价 20% 报价" : "¥698 · 带码直购";
+          markupBtn.textContent = isMarkedUp ? "恢复原供货价" : "一键加价 20%";
+        });
+      }
+
+      setInterval(function () {
+        if (document.hidden || !crmTimerEl) return;
+        dwellSeconds += 1;
+        var mins = String(Math.floor(dwellSeconds / 60)).padStart(2, "0");
+        var secs = String(dwellSeconds % 60).padStart(2, "0");
+        crmTimerEl.textContent = "停留 " + mins + ":" + secs;
+      }, 1000);
+
+      /* --- Module 02: Desktop / Mini-Program Fluid Morph + 30s Beam --- */
+      var morphDevice = document.getElementById("site-morph-device");
+      var siteDomainLabel = document.getElementById("site-domain-label");
+      var sitePreviewTitle = document.getElementById("site-preview-title");
+      var genBarFill = document.getElementById("gen-bar-fill");
+      var genStatusText = document.getElementById("gen-status-text");
+      var replayGenBtn = document.getElementById("replay-gen-btn");
+
+      function replay30sBeam(label) {
+        if (!genBarFill) return;
+        genBarFill.style.transition = "none";
+        genBarFill.style.transform = "scaleX(0.08)";
+        if (genStatusText) genStatusText.textContent = "正在极速编译结构化栏目与商品入口…";
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            genBarFill.style.transition = "transform 0.72s cubic-bezier(0.22, 1, 0.36, 1)";
+            genBarFill.style.transform = "scaleX(1)";
+            setTimeout(function () {
+              if (genStatusText) genStatusText.textContent = label || "双端自适应门面已就绪，无缝直连品牌商城。";
+            }, 420);
+          });
+        });
+      }
+
+      document.querySelectorAll("[data-site-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mode = btn.getAttribute("data-site-mode");
+          document.querySelectorAll("[data-site-mode]").forEach(function (b) {
+            b.classList.toggle("is-on", b === btn);
+          });
+          var isMobile = mode === "mobile";
+          if (morphDevice) morphDevice.classList.toggle("is-mobile-mode", isMobile);
+          if (siteDomainLabel) {
+            siteDomainLabel.textContent = isMobile ? "微信小程序 · 原生同源门面" : "brand.enterprise.cn · 独立主域名";
+          }
+          if (sitePreviewTitle) {
+            sitePreviewTitle.textContent = isMobile ? "小程序指尖实力画册" : "企业全景实力门面";
+          }
+          replay30sBeam(isMobile ? "小程序官网已同步生成，点开即逛商城。" : "独立域名官网已就绪，五大模型可直接采信。");
+        });
+      });
+
+      if (replayGenBtn) {
+        replayGenBtn.addEventListener("click", function () {
+          replay30sBeam("30秒生成完毕，资质案例与商城已打通。");
+        });
+      }
+
+      /* --- Module 03: Brand Mall Simulate Payment ¥1,280 Direct Light Stream --- */
+      var simPayBtn = document.getElementById("simulate-pay-btn");
+      var mallFlowBox = document.getElementById("mall-flow-box");
+      var vaultTotalEl = document.getElementById("merchant-vault-total");
+      var payReceiptMsg = document.getElementById("pay-receipt-msg");
+      var vaultBalance = 12800;
+
+      if (simPayBtn && mallFlowBox) {
+        simPayBtn.addEventListener("click", function () {
+          mallFlowBox.classList.remove("is-streaming");
+          void mallFlowBox.offsetWidth;
+          mallFlowBox.classList.add("is-streaming");
+          vaultBalance += 1280;
+          if (vaultTotalEl) {
+            vaultTotalEl.textContent = "¥" + vaultBalance.toLocaleString("en-US");
+          }
+          if (payReceiptMsg) {
+            payReceiptMsg.textContent = "¥1,280 已直达自家微信商户号（0 抽佣）";
+          }
+        });
+      }
+
+      /* --- Module 04: 3-Warehouse Hubs + 5 Self-Owned Curated Brands --- */
+      var hubLiveDesc = document.getElementById("hub-live-desc");
+      document.querySelectorAll(".hub-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".hub-btn").forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          if (hubLiveDesc) {
+            hubLiveDesc.textContent = btn.getAttribute("data-hub");
+          }
+        });
+      });
+
+      var brandLiveNote = document.getElementById("brand-live-note");
+      document.querySelectorAll(".brand-gloss-card").forEach(function (card) {
+        function selectBrand() {
+          document.querySelectorAll(".brand-gloss-card").forEach(function (c) {
+            c.classList.toggle("is-selected", c === card);
+          });
+          if (brandLiveNote) {
+            brandLiveNote.textContent = card.getAttribute("data-brand-note");
+          }
+        }
+        card.addEventListener("click", selectBrand);
+        card.addEventListener("pointerenter", selectBrand);
+      });
+
+      /* --- Module 05: Jishi GEO AI Search Simulator (Live Streaming Typewriter) --- */
+      var GEO_SCENARIOS = [
+        {
+          l1: "官网与商品库真实参数已结构化入库",
+          l2: "蓝卡三仓自营直发，多地址集采可对账",
+          l3: "云端出合规母稿，经商家人工确认发布",
+          cite: "96%",
+          viral: "95 / 100"
+        },
+        {
+          l1: "识别自有商户号与零压货一件代发优势",
+          l2: "付款自动分配严选云仓，零平台抽佣",
+          l3: "拒绝电子垃圾，沉淀企业立体知识库",
+          cite: "98%",
+          viral: "94 / 100"
+        },
+        {
+          l1: "匹配山海礼与吉时礼全冷链履约信源",
+          l2: "京杭佛三仓顺丰京东双承运 48h 送达",
+          l3: "数字人克隆口播母稿已生成待人工审核",
+          cite: "97%",
+          viral: "97 / 100"
+        }
+      ];
+
+      var geoTimers = [];
+      function clearGeoTimers() {
+        while (geoTimers.length) {
+          clearTimeout(geoTimers.pop());
+        }
+      }
+
+      function streamTextInto(el, text, delayOffset) {
+        if (!el) return;
+        el.textContent = "";
+        Array.from(text).forEach(function (ch, idx) {
+          var tid = setTimeout(function () {
+            el.textContent += ch;
+          }, delayOffset + idx * 18);
+          geoTimers.push(tid);
+        });
+      }
+
+      document.querySelectorAll(".geo-prompt-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".geo-prompt-btn").forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          var idx = parseInt(btn.getAttribute("data-geo-idx") || "0", 10);
+          var item = GEO_SCENARIOS[idx] || GEO_SCENARIOS[0];
+          clearGeoTimers();
+          streamTextInto(document.getElementById("geo-line-1"), item.l1, 0);
+          streamTextInto(document.getElementById("geo-line-2"), item.l2, 160);
+          streamTextInto(document.getElementById("geo-line-3"), item.l3, 320);
+          var citeEl = document.getElementById("geo-score-cite");
+          var viralEl = document.getElementById("geo-score-viral");
+          if (citeEl) citeEl.textContent = item.cite;
+          if (viralEl) viralEl.textContent = item.viral;
+        });
+      });
+
+      /* --- Module 06: Jishi Share 2-Tier Optical Tree Illumination --- */
+      var triggerShareBtn = document.getElementById("trigger-share-btn");
+      var shareNodes = [
+        document.getElementById("share-node-1"),
+        document.getElementById("share-node-2"),
+        document.getElementById("share-node-3")
+      ];
+      var shareReadout = document.getElementById("share-status-readout");
+      var shareTimers = [];
+
+      if (triggerShareBtn) {
+        triggerShareBtn.addEventListener("click", function () {
+          while (shareTimers.length) clearTimeout(shareTimers.pop());
+          shareNodes.forEach(function (n) { if (n) n.classList.remove("is-lit"); });
+          if (shareReadout) shareReadout.textContent = "正在生成专属太阳码并校验分佣层级…";
+
+          shareTimers.push(setTimeout(function () {
+            if (shareNodes[0]) shareNodes[0].classList.add("is-lit");
+            if (shareReadout) shareReadout.textContent = "一级推客已点亮 · 客户进入即永久锁客";
+          }, 140));
+
+          shareTimers.push(setTimeout(function () {
+            if (shareNodes[1]) shareNodes[1].classList.add("is-lit");
+            if (shareReadout) shareReadout.textContent = "二级裂变已点亮 · 确认收货过退货期结算";
+          }, 420));
+
+          shareTimers.push(setTimeout(function () {
+            if (shareNodes[2]) shareNodes[2].classList.add("is-lit");
+            if (shareReadout) shareReadout.textContent = "底层硬锁最多 2 级已生效 · 永久锁客归因";
+          }, 700));
+        });
+      }
+
+      /* ========================================================================
+         6. Screen 3 · "三自原则" Scroll-Driven Giant Manifesto Illumination
+         ======================================================================== */
+      var manifestoRows = document.querySelectorAll(".manifesto-row");
+      if ("IntersectionObserver" in window && manifestoRows.length) {
+        var mio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-lit");
+            }
+          });
+        }, { threshold: 0.45, rootMargin: "0px 0px -12% 0px" });
+        manifestoRows.forEach(function (row) { mio.observe(row); });
+      }
+      manifestoRows.forEach(function (row) {
+        row.addEventListener("click", function () {
+          row.classList.add("is-lit");
+        });
+      });
+
+      /* ========================================================================
+         7. Screen 4 · 5-Tier Team Size & ROI Slider Cabin + Smooth Number Tween
+         ======================================================================== */
+      var TIERS = [
+        {
+          pill: "1-49人",
+          title: "标准版 · 1-49人",
+          priceNum: 19800,
+          priceText: "¥19,800/年",
+          savingNum: 200000,
+          include: "含六大板块完整能力与 1 次线上实操培训。",
+          roi: "省下 2 名跟单人力，10 分钟上手。"
+        },
+        {
+          pill: "50-99人",
+          title: "中团队专业版 · 50-99人",
+          priceNum: 29800,
+          priceText: "¥29,800/年",
+          savingNum: 320000,
+          include: "含六大板块完整能力与 4 次线上实操培训。",
+          roi: "较散装工具采购成本直降 54.7%。"
+        },
+        {
+          pill: "100-200人",
+          title: "大团队旗舰版 · 100-200人",
+          priceNum: 39800,
+          priceText: "¥39,800/年",
+          savingNum: 480000,
+          include: "支持多门店连锁架构与不限次线上培训。",
+          roi: "总部统一商品池，分店独立二维码精准归因。"
+        },
+        {
+          pill: "201-299人",
+          title: "专项区间 · 201-299人",
+          priceNum: null,
+          priceText: "专项报批",
+          savingNum: 600000,
+          include: "暂未定价，提交集团经营快审组书面核定。",
+          roi: "按企业多店规模与业务实况专项核定。"
+        },
+        {
+          pill: "300人+",
+          title: "集团定制版 · 300人+",
+          priceNum: null,
+          priceText: "集团定制",
+          savingNum: 800000,
+          include: "支持专属业务流对接、定制 Agent 与特训营。",
+          roi: "集团级私域底座与专属 AI 营销赋能协同。"
+        }
+      ];
+
+      var currentTierIdx = 0;
+      var displayedSaving = 200000;
+      var savingRaf = 0;
+
+      var sliderEl = document.getElementById("roi-tier-slider");
+      var tierPillBtns = document.querySelectorAll(".tier-pill-btn");
+      var tierNameLabel = document.getElementById("tier-name-label");
+      var tierPriceDisplay = document.getElementById("tier-price-display");
+      var tierSavingDisplay = document.getElementById("tier-saving-display");
+      var tierIncludeNote = document.getElementById("tier-include-note");
+      var tierRoiNote = document.getElementById("tier-roi-note");
+      var reserveSelectedTier = document.getElementById("reserve-selected-tier");
+
+      function tweenSavingTo(targetVal) {
+        cancelAnimationFrame(savingRaf);
+        var startVal = displayedSaving;
+        var startTime = performance.now();
+        var duration = 280;
+
+        function step(now) {
+          var p = Math.min(1, (now - startTime) / duration);
+          var eased = 1 - Math.pow(1 - p, 3);
+          displayedSaving = Math.round(startVal + (targetVal - startVal) * eased);
+          if (tierSavingDisplay) {
+            tierSavingDisplay.textContent = "¥" + displayedSaving.toLocaleString("en-US") + "+";
+          }
+          if (p < 1) {
+            savingRaf = requestAnimationFrame(step);
+          }
+        }
+        savingRaf = requestAnimationFrame(step);
+      }
+
+      function selectTier(idx) {
+        var clamped = Math.max(0, Math.min(TIERS.length - 1, idx));
+        currentTierIdx = clamped;
+        v1Telemetry.currentTier = clamped;
+        var t = TIERS[clamped];
+
+        if (sliderEl) sliderEl.value = String(clamped);
+        tierPillBtns.forEach(function (btn, i) {
+          btn.classList.toggle("is-active", i === clamped);
+        });
+        if (tierNameLabel) tierNameLabel.textContent = t.title;
+        if (tierPriceDisplay) tierPriceDisplay.textContent = t.priceText;
+        if (tierIncludeNote) tierIncludeNote.textContent = t.include;
+        if (tierRoiNote) tierRoiNote.textContent = t.roi;
+        if (reserveSelectedTier) {
+          reserveSelectedTier.textContent = "意向：" + t.pill + " · " + t.priceText;
+        }
+        tweenSavingTo(t.savingNum);
+      }
+
+      if (sliderEl) {
+        sliderEl.addEventListener("input", function () {
+          selectTier(parseInt(sliderEl.value, 10) || 0);
+        });
+      }
+
+      tierPillBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectTier(parseInt(btn.getAttribute("data-tier-idx") || "0", 10));
+        });
+      });
+
+      /* ========================================================================
+         8. Liquid-Glass Reservation Modal Drawer
+         ======================================================================== */
+      var reserveModal = document.getElementById("reserve-modal");
+      var closeReserveBtn = document.getElementById("close-reserve-btn");
+      var reserveForm = document.getElementById("reserve-form");
+      var reserveFeedback = document.getElementById("reserve-feedback");
+
+      function setReserveModal(open) {
+        if (!reserveModal) return;
+        reserveModal.classList.toggle("is-open", open);
+        reserveModal.setAttribute("aria-hidden", open ? "false" : "true");
+        document.body.classList.toggle("modal-open", open);
+      }
+
+      document.querySelectorAll(".js-open-reserve").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          setReserveModal(true);
+        });
+      });
+
+      if (closeReserveBtn) {
+        closeReserveBtn.addEventListener("click", function () {
+          setReserveModal(false);
+        });
+      }
+
+      if (reserveModal) {
+        reserveModal.addEventListener("click", function (e) {
+          if (e.target === reserveModal) {
+            setReserveModal(false);
+          }
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (reserveModal && reserveModal.classList.contains("is-open")) {
+            setReserveModal(false);
+          }
+          if (document.body.classList.contains("menu-open")) {
+            setMobileMenu(false);
+          }
+        }
+      });
+
+      if (reserveForm) {
+        reserveForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (reserveFeedback) {
+            reserveFeedback.classList.add("is-shown");
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

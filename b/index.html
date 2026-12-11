@@ -1,0 +1,3604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b0b10" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-title" content="吉时牛" />
+  <style id="share-mobile-patch">
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    @media (hover: none) { * { -webkit-tap-highlight-color: transparent; } }
+  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>吉时牛 · AI 无所不能</title>
+  <meta name="description" content="吉时牛，更懂中国私域商业的智能增长引擎。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23df2d7a'/%3E%3Cpath d='M18 24c-4-7 0-12 6-10M46 24c4-7 0-12-6-10' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='36' r='14' fill='%23fff'/%3E%3Ccircle cx='27' cy='35' r='2.6' fill='%23df2d7a'/%3E%3Ccircle cx='37' cy='35' r='2.6' fill='%23df2d7a'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-base: #090a0f;
+      --bg-elevated: #11131c;
+      --bg-surface: rgba(20, 23, 34, 0.72);
+      --bg-surface-hover: rgba(28, 32, 46, 0.88);
+      --line-subtle: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f5f6fa;
+      --text-muted: #9ca3b8;
+      --accent-rose: #df2d7a;
+      --accent-rose-2: #ff579a;
+      --accent-amber: #f59e0b;
+      --accent-cyan: #0ea5e9;
+      --nav-h: 64px;
+      --max-w: 1320px;
+      /* Strict 3-step body type scale below hero H1 */
+      --fs-lg: clamp(1.9rem, 3.5vw, 3.1rem);
+      --fs-md: clamp(1.0625rem, 1.35vw, 1.25rem);
+      --fs-sm: 0.9375rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+      font-size: var(--fs-sm);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Host button anti-overlap & unlock isolation */
+    button,
+    .btn-primary,
+    .seg-item,
+    .orbit-tab {
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      height: auto !important;
+      white-space: normal !important;
+      box-shadow: none !important;
+      box-sizing: border-box !important;
+      border: none;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ================= NAVBAR ================= */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      min-height: var(--nav-h);
+      background-color: rgba(9, 10, 15, 0.01);
+      border-bottom: 1px solid transparent;
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+    }
+
+    .site-nav.is-scrolled,
+    .site-nav.is-open {
+      background-color: rgba(9, 10, 15, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: var(--line-subtle);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      min-height: var(--nav-h);
+      margin: 0 auto;
+      padding: 10px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      min-width: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 180ms var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background-color: var(--text-primary);
+      color: #090a0f;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      background-color: #ffffff;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      min-height: 40px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .menu-bars {
+      position: relative;
+      width: 18px;
+      height: 2px;
+      background-color: var(--text-primary);
+      transition: background-color 180ms ease;
+    }
+
+    .menu-bars::before,
+    .menu-bars::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 2px;
+      background-color: var(--text-primary);
+      transition: transform 200ms var(--ease-out), top 200ms var(--ease-out);
+    }
+
+    .menu-bars::before { top: -5px; }
+    .menu-bars::after { top: 5px; }
+
+    .site-nav.is-open .menu-bars {
+      background-color: transparent;
+    }
+
+    .site-nav.is-open .menu-bars::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    .site-nav.is-open .menu-bars::after {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      margin: 0 16px 14px;
+      padding: 10px;
+      border-radius: 16px;
+      background-color: rgba(17, 19, 28, 0.96);
+      border: 1px solid var(--line-subtle);
+      pointer-events: none;
+    }
+
+    .site-nav.is-open .mobile-drawer {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer a {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .mobile-drawer a:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+
+    /* ================= SECTION 1: HERO (3D JISHI BULL BOT + GPU PARTICLES) ================= */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      touch-action: pan-y;
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(95% 85% at 70% 50%, transparent 45%, rgba(9, 10, 15, 0.62) 100%),
+        linear-gradient(180deg, rgba(9, 10, 15, 0.25) 0%, transparent 22%, transparent 82%, var(--bg-base) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+      max-width: var(--max-w);
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: calc(var(--nav-h) + 44px) 48px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-copy {
+      max-width: 520px;
+      min-width: 0;
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 6.2vw, 5.35rem);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .hero-sub {
+      margin-top: 18px;
+      font-size: var(--fs-md);
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 32em;
+      overflow-wrap: anywhere;
+    }
+
+    .btn-primary {
+      margin-top: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 14px 34px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent-rose-2) 0%, var(--accent-rose) 100%);
+      color: #ffffff;
+      font-size: var(--fs-md);
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      transform: translateY(-2px) scale(1.015);
+    }
+
+    .btn-arrow {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .btn-primary:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Segmented mode control for 3D Bull Bot */
+    .mode-dock {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      max-width: 430px;
+      min-width: 0;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 16px;
+      background-color: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line-subtle);
+      max-width: 100%;
+    }
+
+    .seg-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .seg-item:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-item[aria-selected="true"] {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .swatch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .mode-caption {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      min-height: 24px;
+      overflow-wrap: anywhere;
+    }
+
+    /* ================= SHARED SECTION SHELL ================= */
+    .spatial-section {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 96px 48px;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .section-head {
+      max-width: 680px;
+      min-width: 0;
+    }
+
+    .section-title {
+      font-size: var(--fs-lg);
+      line-height: 1.18;
+      letter-spacing: -0.018em;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .section-sub {
+      margin-top: 12px;
+      font-size: var(--fs-md);
+      line-height: 1.5;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* ================= SECTION 2: 3D FLIP BUSINESS CARD & SUN-CODE STAGE ================= */
+    .card-showcase-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .stage-panel {
+      position: relative;
+      width: 100%;
+      min-height: 460px;
+      border-radius: 28px;
+      background:
+        radial-gradient(80% 80% at 50% 48%, rgba(223, 45, 122, 0.12) 0%, rgba(17, 19, 28, 0.92) 72%),
+        var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .stage-canvas:active {
+      cursor: grabbing;
+    }
+
+    .stage-bar {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .stage-bar > * {
+      pointer-events: auto;
+    }
+
+    .flip-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      background-color: var(--text-primary);
+      color: #090a0f;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .flip-trigger:hover {
+      transform: translateY(-1px);
+      background-color: #ffffff;
+    }
+
+    .flip-icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .card-specs-list {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .spec-row {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .spec-row h3 {
+      font-size: var(--fs-md);
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .spec-row p {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* ================= SECTION 3: 6 MODULES 3D HOLOGRAPHIC ORBIT MATRIX ================= */
+    .orbit-layout {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .orbit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-content: stretch;
+      min-width: 0;
+    }
+
+    .orbit-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 118px;
+      padding: 20px;
+      border-radius: 20px;
+      text-align: left;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      min-width: 0;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .orbit-tab:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+
+    .orbit-tab[aria-selected="true"] {
+      background-color: rgba(223, 45, 122, 0.12);
+      border-color: var(--accent-rose);
+    }
+
+    .orbit-tab-name {
+      font-size: var(--fs-md);
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+      width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .orbit-tab-slogan {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.4;
+      width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .orbit-tab[aria-selected="true"] .orbit-tab-slogan {
+      color: #ffd3e6;
+    }
+
+    .holo-stage-wrap {
+      position: relative;
+      min-height: 440px;
+      border-radius: 28px;
+      background:
+        radial-gradient(75% 75% at 50% 44%, rgba(56, 189, 248, 0.11) 0%, rgba(17, 19, 28, 0.94) 75%),
+        var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+
+    .holo-readout {
+      position: relative;
+      z-index: 3;
+      margin: 20px;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background-color: rgba(9, 10, 15, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 20px;
+      pointer-events: none;
+    }
+
+    .holo-metric {
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .holo-note {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* ================= SECTION 4: APPLE BENTO WALL & 5-TIER PRICING CABIN ================= */
+    .bento-wall {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .bento-cell {
+      padding: 28px 24px;
+      border-radius: 24px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .bento-num {
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .bento-label {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .pricing-cabin {
+      margin-top: 24px;
+      padding: 36px;
+      border-radius: 28px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    .tier-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .tier-display {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 24px 0;
+      border-top: 1px solid var(--line-subtle);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .tier-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .tier-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .tier-name {
+      font-size: var(--fs-md);
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .tier-price {
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .tier-desc {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .pricing-cabin .btn-primary {
+      margin-top: 0;
+    }
+
+    .milestone-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .milestone-step {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .milestone-day {
+      font-size: var(--fs-md);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .milestone-text {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-brands {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .footer-logo-main {
+      height: 30px;
+      width: auto;
+    }
+
+    .footer-logo-group {
+      height: 22px;
+      width: auto;
+      opacity: 0.86;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: var(--fs-sm);
+      min-width: 0;
+    }
+
+    /* ================= BOOKING MODAL (STRICT POINTER-EVENTS ISOLATION) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: rgba(5, 6, 10, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none !important;
+      transition: opacity 200ms var(--ease-out), visibility 200ms var(--ease-out);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto !important;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 440px;
+      max-height: min(620px, 90vh);
+      overflow-y: auto;
+      padding: 30px;
+      border-radius: 24px;
+      background-color: #131621;
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transform: translateY(12px) scale(0.98);
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h3 {
+      font-size: var(--fs-md);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      width: 36px;
+      min-height: 36px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fs-md);
+      color: var(--text-muted);
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .modal-close:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background-color: rgba(9, 10, 15, 0.75);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: var(--fs-sm);
+      line-height: normal;
+      box-sizing: border-box;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--accent-rose);
+    }
+
+    .modal-submit {
+      margin-top: 6px;
+      width: 100%;
+    }
+
+    .form-feedback {
+      font-size: var(--fs-sm);
+      color: #6ee7b7;
+      display: none;
+    }
+
+    .form-feedback.is-visible {
+      display: block;
+    }
+
+    /* ================= RESPONSIVE BREAKPOINTS (ZERO HORIZONTAL OVERFLOW) ================= */
+    @media (max-width: 1080px) {
+      .nav-inner,
+      .hero-inner,
+      .spatial-section,
+      .site-footer {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+
+      .card-showcase-grid,
+      .orbit-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bento-wall {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-right {
+        gap: 10px;
+      }
+
+      .hero-inner {
+        justify-content: flex-end;
+        align-items: center;
+        text-align: center;
+        padding-top: calc(var(--nav-h) + 280px);
+        padding-bottom: 44px;
+      }
+
+      .hero-copy {
+        align-items: center;
+        max-width: 500px;
+      }
+
+      .mode-dock {
+        align-items: center;
+      }
+
+      .seg-group {
+        justify-content: center;
+      }
+
+      .tier-display {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .milestone-track {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-inner {
+        padding: 10px 16px;
+      }
+
+      .brand-logo {
+        height: 28px;
+      }
+
+      .nav-cta {
+        padding: 7px 13px;
+      }
+
+      .hero-inner {
+        padding: calc(var(--nav-h) + 250px) 16px 36px;
+      }
+
+      .spatial-section {
+        padding: 64px 16px;
+      }
+
+      .stage-panel {
+        min-height: 370px;
+        border-radius: 22px;
+      }
+
+      .stage-bar {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        justify-content: center;
+      }
+
+      .orbit-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .orbit-tab {
+        min-height: 92px;
+        padding: 16px;
+      }
+
+      .holo-stage-wrap {
+        min-height: 360px;
+        border-radius: 22px;
+      }
+
+      .bento-wall {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pricing-cabin {
+        padding: 22px 18px;
+        border-radius: 22px;
+      }
+
+      .site-footer {
+        padding: 36px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <style>
+    .jsn-orig-lockup { position: relative; display: inline-block; width: 84px; height: 32px; flex-shrink: 0; }
+    .jsn-orig-lockup--sm { width: 74px; height: 28px; }
+    .jsn-orig-lockup img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+    .jsn-orig-icon { clip-path: inset(0 58% 0 0); -webkit-clip-path: inset(0 58% 0 0); }
+    .jsn-orig-word { clip-path: inset(0 0 0 42%); -webkit-clip-path: inset(0 0 0 42%); filter: brightness(0) invert(1); }
+  </style>
+  <!-- ================= TOP NAVIGATION ================= -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand-link" href="#hero" aria-label="吉时牛 NIU NOW 首页">
+        <span class="jsn-orig-lockup">
+          <img src="./assets/资源 6.png" alt="NIU NOW" class="jsn-orig-icon" width="84" height="32" />
+          <img src="./assets/资源 6.png" alt="" aria-hidden="true" class="jsn-orig-word" width="84" height="32" />
+        </span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#hero">智能小牛</a>
+          <a href="#cardShowcase">立体名片</a>
+          <a href="#holoMatrix">六大板块</a>
+          <a href="#pricingCabin">透明报价</a>
+        </nav>
+        <button type="button" class="nav-cta" data-open-modal="booking">预约演示</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">
+          <span class="menu-bars"></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
+      <a href="#hero">智能小牛</a>
+      <a href="#cardShowcase">立体名片</a>
+      <a href="#holoMatrix">六大板块</a>
+      <a href="#pricingCabin">透明报价</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= SECTION 1: 3D BULL BOT & PARTICLE FLYWHEEL HERO ================= -->
+    <section class="hero-section" id="hero" data-bull-mode="geo" data-dispersed="false">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-title">AI 无所不能。</h1>
+          <p class="hero-sub">更懂中国私域商业的智能增长引擎。</p>
+          <button type="button" class="btn-primary" id="heroCtaBtn" data-open-modal="booking">
+            <span>开启私域增长</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="mode-dock">
+            <div class="seg-group" role="tablist" aria-label="吉时小牛守护模式">
+              <button type="button" class="seg-item" role="tab" aria-selected="true" data-bull-mode="geo">
+                <span class="swatch-dot" style="background-color:#df2d7a"></span>
+                <span>GEO 寻客态</span>
+              </button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-bull-mode="viral">
+                <span class="swatch-dot" style="background-color:#f59e0b"></span>
+                <span>爆款创作态</span>
+              </button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-bull-mode="service">
+                <span class="swatch-dot" style="background-color:#0ea5e9"></span>
+                <span>24h 客服态</span>
+              </button>
+            </div>
+            <p class="mode-caption" id="modeCaption">五大模型答案监测，构建真实品牌信源。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: 3D FLIP BUSINESS CARD & SUN-CODE SHOWCASE ================= -->
+    <section class="spatial-section" id="cardShowcase">
+      <div class="section-head">
+        <h2 class="section-title">一卡递出真专业。</h2>
+        <p class="section-sub">拖拽检视金属倒角，翻转体验立体太阳码。</p>
+      </div>
+
+      <div class="card-showcase-grid">
+        <div class="stage-panel" id="cardStageWrap" data-flipped="false" data-skin="titanium">
+          <canvas class="stage-canvas" id="cardCanvas" aria-label="3D 电子名片与立体太阳码交互舞台"></canvas>
+          <div class="stage-bar">
+            <div class="seg-group" role="tablist" aria-label="阳极氧化材质换肤">
+              <button type="button" class="seg-item" role="tab" aria-selected="true" data-card-skin="titanium">
+                <span class="swatch-dot" style="background-color:#52586a"></span>
+                <span>曜石钛黑</span>
+              </button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-card-skin="rose">
+                <span class="swatch-dot" style="background-color:#df2d7a"></span>
+                <span>吉时玫红</span>
+              </button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-card-skin="ocean">
+                <span class="swatch-dot" style="background-color:#008cd6"></span>
+                <span>蓝卡深海蓝</span>
+              </button>
+            </div>
+            <button type="button" class="flip-trigger" id="flipCardBtn" aria-pressed="false">
+              <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>翻转扫码</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-specs-list">
+          <div class="spec-row">
+            <h3>企业统一门面</h3>
+            <p>单入口直通官网、商城与一键拨号。</p>
+          </div>
+          <div class="spec-row">
+            <h3>单品带码报价</h3>
+            <p>任意商品一键生成带码卡，点开即买。</p>
+          </div>
+          <div class="spec-row">
+            <h3>人走客常留</h3>
+            <p>访客自动建档，离职线索一键划转。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: 6 MODULES 3D HOLOGRAPHIC ORBIT MATRIX ================= -->
+    <section class="spatial-section" id="holoMatrix">
+      <div class="section-head">
+        <h2 class="section-title">六大板块，一套底座。</h2>
+        <p class="section-sub">点击板块切换全息符号，客户货源握在手里。</p>
+      </div>
+
+      <div class="orbit-layout">
+        <div class="orbit-grid" role="tablist" aria-label="吉时牛官方六大板块">
+          <button type="button" class="orbit-tab" role="tab" aria-selected="true" data-holo-index="0">
+            <span class="orbit-tab-name">吉时电子名片</span>
+            <span class="orbit-tab-slogan">分享，你才能被看见</span>
+          </button>
+          <button type="button" class="orbit-tab" role="tab" aria-selected="false" data-holo-index="1">
+            <span class="orbit-tab-name">吉时企业官网</span>
+            <span class="orbit-tab-slogan">真实力看官网</span>
+          </button>
+          <button type="button" class="orbit-tab" role="tab" aria-selected="false" data-holo-index="2">
+            <span class="orbit-tab-name">吉时品牌商城</span>
+            <span class="orbit-tab-slogan">自家的店自己管</span>
+          </button>
+          <button type="button" class="orbit-tab" role="tab" aria-selected="false" data-holo-index="3">
+            <span class="orbit-tab-name">吉时严选供应链</span>
+            <span class="orbit-tab-slogan">吉时自营+严选，海量货源</span>
+          </button>
+          <button type="button" class="orbit-tab" role="tab" aria-selected="false" data-holo-index="4">
+            <span class="orbit-tab-name">吉时 AI 智能</span>
+            <span class="orbit-tab-slogan">AI 无所不能</span>
+          </button>
+          <button type="button" class="orbit-tab" role="tab" aria-selected="false" data-holo-index="5">
+            <span class="orbit-tab-name">吉时分享</span>
+            <span class="orbit-tab-slogan">分享，想你所享</span>
+          </button>
+        </div>
+
+        <div class="holo-stage-wrap" id="holoStageWrap" data-module-index="0">
+          <canvas class="stage-canvas" id="holoCanvas" aria-label="六大板块 3D 全息几何舞台"></canvas>
+          <div class="holo-readout">
+            <span class="holo-metric" id="holoMetric">人走客留</span>
+            <span class="holo-note" id="holoNote">访客自动建档，单品带码一键报价。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 4: APPLE BENTO WALL & 5-TIER PRICING CABIN ================= -->
+    <section class="spatial-section" id="pricingCabin">
+      <div class="section-head">
+        <h2 class="section-title">实力可量，报价透明。</h2>
+        <p class="section-sub">全国统一终端指导价，六大板块整机交付。</p>
+      </div>
+
+      <div class="bento-wall">
+        <div class="bento-cell">
+          <div class="bento-num">50,000+</div>
+          <div class="bento-label">累计服务企业客户</div>
+        </div>
+        <div class="bento-cell">
+          <div class="bento-num">30万+</div>
+          <div class="bento-label">严选在售实物商品</div>
+        </div>
+        <div class="bento-cell">
+          <div class="bento-num">48h</div>
+          <div class="bento-label">京杭佛三仓极速直发</div>
+        </div>
+        <div class="bento-cell">
+          <div class="bento-num">¥19,800/年起</div>
+          <div class="bento-label">六大板块整机授权</div>
+        </div>
+      </div>
+
+      <div class="pricing-cabin">
+        <div class="tier-toolbar">
+          <div class="seg-group" role="tablist" aria-label="五档团队规模方案">
+            <button type="button" class="seg-item" role="tab" aria-selected="true" data-tier-index="0">1-49 人</button>
+            <button type="button" class="seg-item" role="tab" aria-selected="false" data-tier-index="1">50-99 人</button>
+            <button type="button" class="seg-item" role="tab" aria-selected="false" data-tier-index="2">100-200 人</button>
+            <button type="button" class="seg-item" role="tab" aria-selected="false" data-tier-index="3">201-299 人</button>
+            <button type="button" class="seg-item" role="tab" aria-selected="false" data-tier-index="4">300 人+</button>
+          </div>
+        </div>
+
+        <div class="tier-display">
+          <div class="tier-info">
+            <div class="tier-head-row">
+              <span class="tier-price" id="tierPrice">¥19,800/年</span>
+              <span class="tier-name" id="tierName">标准版</span>
+            </div>
+            <p class="tier-desc" id="tierDesc">六大板块整机授权，含 1 次线上标准培训。</p>
+          </div>
+          <button type="button" class="btn-primary" id="bookDemoBtn" data-open-modal="booking">
+            <span>预约专属演示</span>
+          </button>
+        </div>
+
+        <div class="milestone-track">
+          <div class="milestone-step">
+            <span class="milestone-day">第 1-3 日</span>
+            <span class="milestone-text">开通账号，最快 3 天跑通开卖</span>
+          </div>
+          <div class="milestone-step">
+            <span class="milestone-day">第 4-10 日</span>
+            <span class="milestone-text">名片官网商城配置与技术对接</span>
+          </div>
+          <div class="milestone-step">
+            <span class="milestone-day">第 11-15 日</span>
+            <span class="milestone-text">团队实操培训与私域正式运营</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-brands">
+      <span class="jsn-orig-lockup jsn-orig-lockup--sm">
+        <img src="./assets/资源 6.png" alt="NIU NOW" class="jsn-orig-icon" width="74" height="28" />
+        <img src="./assets/资源 6.png" alt="" aria-hidden="true" class="jsn-orig-word" width="74" height="28" />
+      </span>
+      <img class="footer-logo-group" src="./assets/02_logo_lanka_dark_bg.png" alt="蓝卡吉时集团" width="116" height="22" />
+    </div>
+    <div class="footer-meta">
+      <span>杭州吉时牛科技有限公司 · 商务专线 17310656552</span>
+      <span>杭州上城区婺江路 217 号近江时代大厦 B 座 19 楼</span>
+    </div>
+  </footer>
+
+  <!-- ================= MINIMAL BOOKING MODAL ================= -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modalTitle">预约吉时牛专属演示</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="关闭弹窗">×</button>
+      </div>
+      <form class="form-grid" id="bookingForm">
+        <div class="form-field">
+          <label for="companyInput">企业名称</label>
+          <input id="companyInput" name="company" type="text" required placeholder="请输入企业或品牌名称" />
+        </div>
+        <div class="form-field">
+          <label for="phoneInput">联系电话</label>
+          <input id="phoneInput" name="phone" type="tel" required placeholder="请输入手机号码" />
+        </div>
+        <div class="form-field">
+          <label for="scaleSelect">团队规模</label>
+          <select id="scaleSelect" name="scale">
+            <option value="1-49">1-49 人（标准版 ¥19,800/年）</option>
+            <option value="50-99">50-99 人（专业版 ¥29,800/年）</option>
+            <option value="100-200">100-200 人（旗舰版 ¥39,800/年）</option>
+            <option value="201-299">201-299 人（专项报批核定）</option>
+            <option value="300+">300 人+（集团定制报价）</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary modal-submit">提交预约申请</button>
+        <p class="form-feedback" id="formFeedback">预约已登记，顾问将回电；急询请拨 17310656552。</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- 100% Offline Local Three.js r170 Bundle (compatible with both http:// and file://) -->
+  <script src="./vendor/three.global.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const motionScale = prefersReducedMotion ? 0.2 : 1.0;
+
+      // Telemetry & deterministic state inspection registry
+      const telemetry = {
+        engine: typeof THREE !== "undefined" ? "three.js r" + THREE.REVISION : "unavailable",
+        bullMode: "geo",
+        particleDisperse: 0,
+        bullLook: { x: 0, y: 0 },
+        cardFlipped: false,
+        cardSkin: "titanium",
+        holoIndex: 0,
+        tierIndex: 0,
+        drawCalls: { hero: 0, card: 0, holo: 0 }
+      };
+      window.__JISHINIU_V2__ = telemetry;
+
+      /* =====================================================================
+         1. UI CONTROLS: NAV, MODAL, 5-TIER PRICING CABIN
+      ===================================================================== */
+      const siteNav = document.getElementById("siteNav");
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+
+      function updateNavScroll() {
+        if (window.scrollY > 12) {
+          siteNav.classList.add("is-scrolled");
+        } else {
+          siteNav.classList.remove("is-scrolled");
+        }
+      }
+      window.addEventListener("scroll", updateNavScroll, { passive: true });
+      updateNavScroll();
+
+      menuToggle.addEventListener("click", function () {
+        const open = siteNav.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(open));
+      });
+
+      mobileDrawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          siteNav.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Modal management
+      const bookingModal = document.getElementById("bookingModal");
+      const modalCloseBtn = document.getElementById("modalCloseBtn");
+      const bookingForm = document.getElementById("bookingForm");
+      const formFeedback = document.getElementById("formFeedback");
+      const scaleSelect = document.getElementById("scaleSelect");
+
+      function openModal() {
+        bookingModal.classList.add("is-open");
+        bookingModal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeModal() {
+        bookingModal.classList.remove("is-open");
+        bookingModal.setAttribute("aria-hidden", "true");
+      }
+
+      document.querySelectorAll("[data-open-modal='booking']").forEach(function (btn) {
+        btn.addEventListener("click", openModal);
+      });
+      modalCloseBtn.addEventListener("click", closeModal);
+      bookingModal.addEventListener("click", function (e) {
+        if (e.target === bookingModal) closeModal();
+      });
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && bookingModal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      bookingForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        formFeedback.classList.add("is-visible");
+      });
+
+      // 5-tier pricing cabin data (strictly verified against jishiniu-facts.md)
+      const TIERS = [
+        {
+          price: "¥19,800/年",
+          name: "标准版",
+          desc: "六大板块整机授权，含 1 次线上标准培训。",
+          selectVal: "1-49"
+        },
+        {
+          price: "¥29,800/年",
+          name: "专业版",
+          desc: "成长团队主力配置，含 4 次线上标准培训。",
+          selectVal: "50-99"
+        },
+        {
+          price: "¥39,800/年",
+          name: "旗舰版",
+          desc: "支持多门店协同，不限次线上标准培训。",
+          selectVal: "100-200"
+        },
+        {
+          price: "暂未定价",
+          name: "专项核定区间",
+          desc: "须提交业务方专项报批核定，严禁自行报价。",
+          selectVal: "201-299"
+        },
+        {
+          price: "定制报价",
+          name: "集团定制版",
+          desc: "按行业深度、门店规模与部署单独核定。",
+          selectVal: "300+"
+        }
+      ];
+
+      const tierTabs = document.querySelectorAll("[data-tier-index]");
+      const tierPriceEl = document.getElementById("tierPrice");
+      const tierNameEl = document.getElementById("tierName");
+      const tierDescEl = document.getElementById("tierDesc");
+
+      tierTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const idx = Number(tab.getAttribute("data-tier-index")) || 0;
+          telemetry.tierIndex = idx;
+          tierTabs.forEach(function (t) {
+            t.setAttribute("aria-selected", String(t === tab));
+          });
+          const info = TIERS[idx];
+          tierPriceEl.textContent = info.price;
+          tierNameEl.textContent = info.name;
+          tierDescEl.textContent = info.desc;
+          scaleSelect.value = info.selectVal;
+        });
+      });
+
+      if (typeof THREE === "undefined") return;
+
+      /* =====================================================================
+         2. SHARED 3D UTILITIES (PER-CONTEXT SAFE, MANIFOLD GEOMETRY & SHADERS)
+      ===================================================================== */
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      // Spherical softbox dark-studio PMREM environment (Iris paradigm: zero square bloom artifacts)
+      function buildStudioEnvironment(renderer, accentHexA, accentHexB) {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color("#040508");
+
+        const sphereGeo = new THREE.SphereGeometry(0.5, 32, 16);
+        function addSoftbox(colorHex, intensity, sx, sy, sz, px, py, pz) {
+          const c = new THREE.Color(colorHex).multiplyScalar(intensity);
+          const mat = new THREE.MeshBasicMaterial({ color: c });
+          const m = new THREE.Mesh(sphereGeo, mat);
+          m.scale.set(sx, sy, sz);
+          m.position.set(px, py, pz);
+          m.lookAt(0, 0, 0);
+          envScene.add(m);
+        }
+
+        addSoftbox(0xf8faff, 3.1, 5.0, 3.2, 0.35, -3.2, 4.6, 4.2);
+        addSoftbox(0xffffff, 1.15, 1.3, 6.0, 0.35, 5.8, 0.6, 2.2);
+        addSoftbox(0xeef2ff, 0.85, 3.2, 1.2, 0.35, 1.4, 5.2, -1.0);
+        addSoftbox(accentHexA, 1.25, 4.2, 5.0, 0.35, -5.0, 0.2, -3.8);
+        addSoftbox(accentHexB, 1.1, 4.2, 5.0, 0.35, 5.0, -0.2, -3.8);
+        addSoftbox(accentHexA, 0.42, 6.0, 3.0, 0.35, 0.0, -5.0, 1.2);
+
+        const rt = pmrem.fromScene(envScene, 0.025);
+        sphereGeo.dispose();
+        envScene.traverse(function (o) {
+          if (o.material) o.material.dispose();
+        });
+        pmrem.dispose();
+        return rt.texture;
+      }
+
+      // Custom 5th-order Schlick Fresnel Rim ShaderMaterial with subtle chromatic dispersion
+      // (glsl-studies NaN-proof polynomial omv2*omv2*omv, zero pow() dark-ring artifacts)
+      function createFresnelRimMaterial(hexColor, power, strength) {
+        return new THREE.ShaderMaterial({
+          uniforms: {
+            uColor: { value: new THREE.Color(hexColor) },
+            uPower: { value: power },
+            uStrength: { value: strength }
+          },
+          vertexShader: [
+            "varying vec3 vNormalView;",
+            "varying vec3 vViewDir;",
+            "void main() {",
+            "  vec4 mvPos = modelViewMatrix * vec4(position, 1.0);",
+            "  vNormalView = normalize(normalMatrix * normal);",
+            "  vViewDir = normalize(-mvPos.xyz);",
+            "  gl_Position = projectionMatrix * mvPos;",
+            "}"
+          ].join("\n"),
+          fragmentShader: [
+            "uniform vec3 uColor;",
+            "uniform float uPower;",
+            "uniform float uStrength;",
+            "varying vec3 vNormalView;",
+            "varying vec3 vViewDir;",
+            "void main() {",
+            "  float ndotv = clamp(dot(normalize(vNormalView), normalize(vViewDir)), 0.0, 1.0);",
+            "  float omv = 1.0 - ndotv;",
+            "  float omv2 = omv * omv;",
+            "  float schlick5 = omv2 * omv2 * omv;",
+            "  float f = mix(omv2 * omv, schlick5, clamp((uPower - 3.0) * 0.5, 0.0, 1.0));",
+            "  vec3 dispCol = vec3(uColor.r * (1.0 + omv * 0.14), uColor.g, uColor.b * (1.0 + (1.0 - omv) * 0.12));",
+            "  gl_FragColor = vec4(dispCol * f * uStrength, clamp(f * 0.96, 0.0, 1.0));",
+            "}"
+          ].join("\n"),
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+      }
+
+      // Procedural radial gradient CanvasTexture
+      function makeRadialTexture(stops, size) {
+        const s = size || 256;
+        const c = document.createElement("canvas");
+        c.width = s;
+        c.height = s;
+        const ctx = c.getContext("2d");
+        const g = ctx.createRadialGradient(s * 0.5, s * 0.5, 0, s * 0.5, s * 0.5, s * 0.5);
+        for (let i = 0; i < stops.length; i++) {
+          g.addColorStop(stops[i][0], stops[i][1]);
+        }
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, s, s);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      // Rounded rectangle Shape helper
+      function makeRoundedRectShape(w, h, r, cy) {
+        const x = -w * 0.5;
+        const y = (cy || 0) - h * 0.5;
+        const rad = Math.min(r, w * 0.49, h * 0.49);
+        const shape = new THREE.Shape();
+        shape.moveTo(x + rad, y);
+        shape.lineTo(x + w - rad, y);
+        shape.quadraticCurveTo(x + w, y, x + w, y + rad);
+        shape.lineTo(x + w, y + h - rad);
+        shape.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        shape.lineTo(x + rad, y + h);
+        shape.quadraticCurveTo(x, y + h, x, y + h - rad);
+        shape.lineTo(x, y + rad);
+        shape.quadraticCurveTo(x, y, x + rad, y);
+        return shape;
+      }
+
+      // Subdivide non-indexed triangle geometry 4-way for smooth ellipsoid visor wrapping
+      function subdivideTriangles(geo, rounds) {
+        let current = geo.index ? geo.toNonIndexed() : geo.clone();
+        for (let r = 0; r < rounds; r++) {
+          const pos = current.attributes.position.array;
+          const triCount = pos.length / 9;
+          const next = new Float32Array(triCount * 4 * 9);
+          let ptr = 0;
+          function pushTri(ax, ay, az, bx, by, bz, cx, cy, cz) {
+            next[ptr++] = ax; next[ptr++] = ay; next[ptr++] = az;
+            next[ptr++] = bx; next[ptr++] = by; next[ptr++] = bz;
+            next[ptr++] = cx; next[ptr++] = cy; next[ptr++] = cz;
+          }
+          for (let i = 0; i < pos.length; i += 9) {
+            const ax = pos[i], ay = pos[i + 1], az = pos[i + 2];
+            const bx = pos[i + 3], by = pos[i + 4], bz = pos[i + 5];
+            const cx = pos[i + 6], cy = pos[i + 7], cz = pos[i + 8];
+            const abx = (ax + bx) * 0.5, aby = (ay + by) * 0.5, abz = (az + bz) * 0.5;
+            const bcx = (bx + cx) * 0.5, bcy = (by + cy) * 0.5, bcz = (bz + cz) * 0.5;
+            const cax = (cx + ax) * 0.5, cay = (cy + ay) * 0.5, caz = (cz + az) * 0.5;
+            pushTri(ax, ay, az, abx, aby, abz, cax, cay, caz);
+            pushTri(abx, aby, abz, bx, by, bz, bcx, bcy, bcz);
+            pushTri(cax, cay, caz, bcx, bcy, bcz, cx, cy, cz);
+            pushTri(abx, aby, abz, bcx, bcy, bcz, cax, cay, caz);
+          }
+          current.dispose();
+          current = new THREE.BufferGeometry();
+          current.setAttribute("position", new THREE.BufferAttribute(next, 3));
+        }
+        return current;
+      }
+
+      // Wrap subdivided rounded rect smoothly onto ellipsoid surface (rx, ry, rz)
+      function buildCurvedVisorGeometry(w, h, corner, cy, rx, ry, rz) {
+        const shape = makeRoundedRectShape(w, h, corner, cy);
+        const flat = new THREE.ShapeGeometry(shape, 28);
+        const sub = subdivideTriangles(flat, 3);
+        flat.dispose();
+        const pos = sub.attributes.position;
+        const norm = new Float32Array(pos.count * 3);
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const y = pos.getY(i);
+          const term = Math.max(0.015, 1.0 - (x * x) / (rx * rx) - (y * y) / (ry * ry));
+          const z = rz * Math.sqrt(term);
+          pos.setXYZ(i, x, y, z);
+          const nx = x / (rx * rx);
+          const ny = y / (ry * ry);
+          const nz = z / (rz * rz);
+          const len = Math.hypot(nx, ny, nz) || 1;
+          norm[i * 3] = nx / len;
+          norm[i * 3 + 1] = ny / len;
+          norm[i * 3 + 2] = nz / len;
+        }
+        sub.setAttribute("normal", new THREE.BufferAttribute(norm, 3));
+        return sub;
+      }
+
+      // Closed manifold tapered curved bull horn geometry along a 3D CatmullRomCurve3
+      function buildTaperedHornGeometry(curve, tubularSegs, radialSegs, rStart, rEnd) {
+        const frames = curve.computeFrenetFrames(tubularSegs, false);
+        const positions = [];
+        const normals = [];
+        const uvs = [];
+        const indices = [];
+
+        for (let i = 0; i <= tubularSegs; i++) {
+          const u = i / tubularSegs;
+          const pt = curve.getPointAt(u);
+          const N = frames.normals[i];
+          const B = frames.binormals[i];
+          // Smooth bull horn taper with rounded tip easing
+          const taper = 1.0 - Math.pow(u, 0.85);
+          const rad = rEnd + (rStart - rEnd) * taper;
+
+          for (let j = 0; j <= radialSegs; j++) {
+            const v = (j / radialSegs) * Math.PI * 2;
+            const sin = Math.sin(v);
+            const cos = -Math.cos(v);
+            const nx = cos * N.x + sin * B.x;
+            const ny = cos * N.y + sin * B.y;
+            const nz = cos * N.z + sin * B.z;
+            positions.push(pt.x + rad * nx, pt.y + rad * ny, pt.z + rad * nz);
+            normals.push(nx, ny, nz);
+            uvs.push(u, j / radialSegs);
+          }
+        }
+
+        const stride = radialSegs + 1;
+        for (let i = 0; i < tubularSegs; i++) {
+          for (let j = 0; j < radialSegs; j++) {
+            const a = i * stride + j;
+            const b = (i + 1) * stride + j;
+            const c = (i + 1) * stride + (j + 1);
+            const d = i * stride + (j + 1);
+            indices.push(a, b, d);
+            indices.push(b, c, d);
+          }
+        }
+
+        // Manifold end caps (base center + tip rounded dome point)
+        const pStart = curve.getPointAt(0);
+        const tStart = frames.tangents[0];
+        const baseCenterIdx = positions.length / 3;
+        positions.push(pStart.x, pStart.y, pStart.z);
+        normals.push(-tStart.x, -tStart.y, -tStart.z);
+        uvs.push(0, 0.5);
+        for (let j = 0; j < radialSegs; j++) {
+          indices.push(baseCenterIdx, j + 1, j);
+        }
+
+        const pEnd = curve.getPointAt(1);
+        const tEnd = frames.tangents[tubularSegs];
+        const tipCenterIdx = positions.length / 3;
+        positions.push(
+          pEnd.x + tEnd.x * rEnd * 0.7,
+          pEnd.y + tEnd.y * rEnd * 0.7,
+          pEnd.z + tEnd.z * rEnd * 0.7
+        );
+        normals.push(tEnd.x, tEnd.y, tEnd.z);
+        uvs.push(1, 0.5);
+        const lastRing = tubularSegs * stride;
+        for (let j = 0; j < radialSegs; j++) {
+          indices.push(lastRing + j, lastRing + j + 1, tipCenterIdx);
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setIndex(indices);
+        geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+        geo.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+        geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      /* =====================================================================
+         3. STAGE 1: HERO — 3D JISHI BULL BOT & 2400-PARTICLE GPU FLYWHEEL
+      ===================================================================== */
+      function initHeroStage() {
+        const sectionEl = document.getElementById("hero");
+        const canvas = document.getElementById("heroCanvas");
+        if (!canvas || !sectionEl) return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            antialias: true,
+            alpha: false,
+            powerPreference: "high-performance"
+          });
+        } catch (err) {
+          return;
+        }
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.06;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color("#090a0f");
+        scene.environment = buildStudioEnvironment(renderer, 0xdf2d7a, 0x3b82f6);
+
+        const camera = new THREE.PerspectiveCamera(28, 1, 0.2, 80);
+        camera.position.set(0, 0, 10.5);
+
+        const hemiLight = new THREE.HemisphereLight(0xe5e9ff, 0x160f29, 2.0);
+        scene.add(hemiLight);
+        const keyLight = new THREE.DirectionalLight(0xffffff, 0.72);
+        keyLight.position.set(-3.5, 4.5, 5.5);
+        scene.add(keyLight);
+
+        // Mode palettes (GEO Rose / Viral Amber / 24h Service Cyan)
+        const BULL_MODES = {
+          geo: {
+            primary: new THREE.Color("#df2d7a"),
+            bright: new THREE.Color("#ff7eb6"),
+            orbitSpeed: 0.22,
+            caption: "五大模型答案监测，构建真实品牌信源。"
+          },
+          viral: {
+            primary: new THREE.Color("#f59e0b"),
+            bright: new THREE.Color("#fde047"),
+            orbitSpeed: 0.36,
+            caption: "热门脚本与数字人协同，人工审核发布。"
+          },
+          service: {
+            primary: new THREE.Color("#0ea5e9"),
+            bright: new THREE.Color("#7dd3fc"),
+            orbitSpeed: 0.16,
+            caption: "沉淀立体企业知识库，全天候辅助答疑。"
+          }
+        };
+
+        let activeModeKey = "geo";
+        const currentAccent = BULL_MODES.geo.primary.clone();
+        const currentBright = BULL_MODES.geo.bright.clone();
+
+        const glowTex = makeRadialTexture([
+          [0.0, "rgba(255,255,255,1.0)"],
+          [0.25, "rgba(255,130,190,0.65)"],
+          [0.62, "rgba(223,45,122,0.16)"],
+          [1.0, "rgba(223,45,122,0.0)"]
+        ], 256);
+
+        // Background ambient aura & floor hover glow
+        const backAuraMat = new THREE.SpriteMaterial({
+          map: glowTex,
+          color: 0xdf2d7a,
+          transparent: true,
+          opacity: 0.16,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          toneMapped: false
+        });
+        const backAura = new THREE.Sprite(backAuraMat);
+        backAura.scale.set(7.2, 7.2, 1);
+        backAura.position.set(0, 0.1, -2.6);
+        scene.add(backAura);
+
+        const floorGlowMat = new THREE.MeshBasicMaterial({
+          map: glowTex,
+          color: 0xdf2d7a,
+          transparent: true,
+          opacity: 0.72,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          toneMapped: false
+        });
+        const floorGlow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), floorGlowMat);
+        floorGlow.position.set(0, -1.95, -0.35);
+        floorGlow.scale.set(3.2, 0.44, 1);
+        scene.add(floorGlow);
+
+        // ---------------- BUILD JISHI BULL BOT (360° MANIFOLD, ZERO CLIPPING) ----------------
+        const bullRoot = new THREE.Group();
+        scene.add(bullRoot);
+
+        const bodyGroup = new THREE.Group();
+        bullRoot.add(bodyGroup);
+
+        const headGroup = new THREE.Group();
+        headGroup.position.set(0, 0.22, 0);
+        bullRoot.add(headGroup);
+
+        // Shared materials for Bull Bot
+        const graphiteBodyMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color("#222531"),
+          metalness: 0.18,
+          roughness: 0.25,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.14,
+          envMapIntensity: 1.05
+        });
+
+        const darkTrimMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color("#141620"),
+          metalness: 0.35,
+          roughness: 0.28,
+          clearcoat: 0.75,
+          clearcoatRoughness: 0.2,
+          envMapIntensity: 0.9
+        });
+
+        const hornMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color("#2c3040"),
+          metalness: 0.45,
+          roughness: 0.18,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.1,
+          envMapIntensity: 1.2
+        });
+
+        const energyCoreMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color("#ff4d94"),
+          emissive: new THREE.Color("#df2d7a"),
+          emissiveIntensity: 1.65,
+          roughness: 0.18,
+          metalness: 0.1,
+          clearcoat: 1.0
+        });
+
+        const titaniumGoldMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color("#e4c388"),
+          metalness: 0.9,
+          roughness: 0.2,
+          clearcoat: 0.7,
+          envMapIntensity: 1.2
+        });
+
+        const bullRimMat = createFresnelRimMaterial(0xdf2d7a, 3.8, 0.56);
+
+        // 1) Head ellipsoid shell (rx=1.06, ry=0.95, rz=0.98)
+        const RX = 1.06, RY = 0.95, RZ = 0.98;
+        const headSphereGeo = new THREE.SphereGeometry(1.0, 64, 48);
+        const headMesh = new THREE.Mesh(headSphereGeo, graphiteBodyMat);
+        headMesh.scale.set(RX, RY, RZ);
+        headGroup.add(headMesh);
+
+        const headRimMesh = new THREE.Mesh(headSphereGeo, bullRimMat);
+        headRimMesh.scale.set(RX * 1.004, RY * 1.004, RZ * 1.004);
+        headRimMesh.renderOrder = 2;
+        headGroup.add(headRimMesh);
+
+        // 2) Dual Curved Bull Horns + Anodized Collar + Glowing Tip Orbs
+        const hornTipSprites = [];
+        const earGroups = [];
+        [-1, 1].forEach(function (side) {
+          const curve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(side * 0.67, 0.63, 0.04),
+            new THREE.Vector3(side * 0.96, 0.85, 0.10),
+            new THREE.Vector3(side * 1.08, 1.13, 0.18),
+            new THREE.Vector3(side * 0.90, 1.38, 0.24)
+          ]);
+          const hornGeo = buildTaperedHornGeometry(curve, 36, 22, 0.17, 0.044);
+          const hornMesh = new THREE.Mesh(hornGeo, hornMat);
+          headGroup.add(hornMesh);
+
+          const hornRim = new THREE.Mesh(hornGeo, bullRimMat);
+          hornRim.scale.setScalar(1.005);
+          hornRim.renderOrder = 2;
+          headGroup.add(hornRim);
+
+          // Anodized collar ring sealing the horn-to-head junction cleanly
+          const collar = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.032, 16, 36), darkTrimMat);
+          collar.position.set(side * 0.69, 0.65, 0.045);
+          collar.lookAt(side * 1.05, 0.92, 0.12);
+          headGroup.add(collar);
+
+          // Glowing energy ring near horn tip
+          const tipBand = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.015, 12, 28), energyCoreMat);
+          tipBand.position.set(side * 0.97, 1.27, 0.215);
+          tipBand.lookAt(side * 0.88, 1.44, 0.25);
+          headGroup.add(tipBand);
+
+          // Floating horn tip energy orb + soft glow sprite
+          const tipOrb = new THREE.Mesh(new THREE.SphereGeometry(0.088, 24, 16), energyCoreMat);
+          tipOrb.position.set(side * 0.86, 1.46, 0.25);
+          headGroup.add(tipOrb);
+
+          const tipSpriteMat = new THREE.SpriteMaterial({
+            map: glowTex,
+            color: 0xff6aa8,
+            transparent: true,
+            opacity: 0.85,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            toneMapped: false
+          });
+          const tipSprite = new THREE.Sprite(tipSpriteMat);
+          tipSprite.scale.set(0.54, 0.54, 1);
+          tipOrb.add(tipSprite);
+          hornTipSprites.push(tipSpriteMat);
+
+          // Expressive Bull Mechanical Ears (below horns, slight spring lag)
+          const earPivot = new THREE.Group();
+          earPivot.position.set(side * 1.01, 0.22, -0.02);
+          const earOuter = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.22, 12, 24), darkTrimMat);
+          earOuter.scale.set(0.62, 1.0, 1.25);
+          earOuter.rotation.z = side * -0.95;
+          earOuter.position.x = side * 0.13;
+          earPivot.add(earOuter);
+
+          const earInner = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.14, 10, 18), energyCoreMat);
+          earInner.scale.set(0.5, 1.0, 1.1);
+          earInner.rotation.z = side * -0.95;
+          earInner.position.set(side * 0.14, -0.01, 0.055);
+          earPivot.add(earInner);
+
+          headGroup.add(earPivot);
+          earGroups.push({ group: earPivot, side: side, baseRz: 0 });
+        });
+
+        // 3) Curved Clearcoat Black Visor (Bezel + High-Gloss Sapphire Glass, explicit layer offset)
+        const bezelGeo = buildCurvedVisorGeometry(1.64, 0.88, 0.36, 0.04, RX * 1.022, RY * 1.022, RZ * 1.022);
+        const bezelMesh = new THREE.Mesh(bezelGeo, darkTrimMat);
+        headGroup.add(bezelMesh);
+
+        const visorGlassMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color("#07080d"),
+          metalness: 0.08,
+          roughness: 0.08,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.06,
+          envMapIntensity: 1.3
+        });
+        const glassGeo = buildCurvedVisorGeometry(1.52, 0.78, 0.32, 0.04, RX * 1.033, RY * 1.033, RZ * 1.033);
+        const glassMesh = new THREE.Mesh(glassGeo, visorGlassMat);
+        headGroup.add(glassMesh);
+
+        // 4) Procedural Cursor-Tracking Glowing Eyes (true physical layer offset RX*1.046 -> zero 360° clipping!)
+        const irisTex = makeRadialTexture([
+          [0.0, "#ffe4f2"],
+          [0.42, "#ff68a8"],
+          [0.78, "#df2d7a"],
+          [1.0, "#8f1449"]
+        ], 128);
+
+        const eyeRigList = [];
+        const eyeRingMats = [];
+        const eyeIrisMats = [];
+        const eyeHaloMats = [];
+
+        [-1, 1].forEach(function (side) {
+          const ex = side * 0.39;
+          const ey = 0.04;
+          const erx = RX * 1.046, ery = RY * 1.046, erz = RZ * 1.046;
+          const ez = erz * Math.sqrt(Math.max(0.05, 1 - (ex * ex) / (erx * erx) - (ey * ey) / (ery * ery)));
+
+          const eyeGroup = new THREE.Group();
+          eyeGroup.position.set(ex, ey, ez);
+          const surfNormal = new THREE.Vector3(ex / (erx * erx), ey / (ery * ery), ez / (erz * erz)).normalize();
+          eyeGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), surfNormal);
+
+          const haloMat = new THREE.MeshBasicMaterial({
+            map: glowTex,
+            color: 0xdf2d7a,
+            transparent: true,
+            opacity: 0.34,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            toneMapped: false
+          });
+          const halo = new THREE.Mesh(new THREE.CircleGeometry(0.34, 32), haloMat);
+          halo.position.z = 0.001;
+          eyeGroup.add(halo);
+          eyeHaloMats.push(haloMat);
+
+          const ringMat = new THREE.MeshBasicMaterial({
+            color: new THREE.Color("#ff85b8"),
+            toneMapped: false
+          });
+          const ring = new THREE.Mesh(new THREE.RingGeometry(0.155, 0.198, 48), ringMat);
+          ring.position.z = 0.004;
+          eyeGroup.add(ring);
+          eyeRingMats.push(ringMat);
+
+          const irisMat = new THREE.MeshBasicMaterial({
+            map: irisTex,
+            color: new THREE.Color("#ffffff"),
+            toneMapped: false
+          });
+          const iris = new THREE.Mesh(new THREE.CircleGeometry(0.156, 48), irisMat);
+          iris.position.z = 0.006;
+          eyeGroup.add(iris);
+          eyeIrisMats.push(irisMat);
+
+          const pupilWrap = new THREE.Group();
+          pupilWrap.position.z = 0.009;
+          const pupil = new THREE.Mesh(
+            new THREE.CircleGeometry(0.074, 32),
+            new THREE.MeshBasicMaterial({ color: 0x07060c, toneMapped: false })
+          );
+          pupilWrap.add(pupil);
+
+          const glintMain = new THREE.Mesh(
+            new THREE.CircleGeometry(0.025, 20),
+            new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })
+          );
+          glintMain.position.set(0.028, 0.030, 0.002);
+          pupilWrap.add(glintMain);
+
+          const glintSub = new THREE.Mesh(
+            new THREE.CircleGeometry(0.011, 16),
+            new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })
+          );
+          glintSub.position.set(-0.022, -0.020, 0.002);
+          pupilWrap.add(glintSub);
+
+          eyeGroup.add(pupilWrap);
+          headGroup.add(eyeGroup);
+          eyeRigList.push({ eyeGroup: eyeGroup, pupilWrap: pupilWrap });
+        });
+
+        // 5) Cute Bull Snout Muzzle & Titanium Nose Ring (unmistakable Bull identity!)
+        const snoutGeo = buildCurvedVisorGeometry(0.56, 0.25, 0.12, -0.50, RX * 1.032, RY * 1.032, RZ * 1.032);
+        const snoutMesh = new THREE.Mesh(snoutGeo, darkTrimMat);
+        headGroup.add(snoutMesh);
+
+        [-1, 1].forEach(function (side) {
+          const nostril = new THREE.Mesh(new THREE.SphereGeometry(0.026, 14, 12), energyCoreMat);
+          nostril.scale.set(0.85, 1.25, 0.6);
+          nostril.position.set(side * 0.13, -0.49, 0.885);
+          headGroup.add(nostril);
+        });
+
+        const noseRing = new THREE.Mesh(new THREE.TorusGeometry(0.086, 0.020, 16, 36), titaniumGoldMat);
+        noseRing.position.set(0, -0.63, 0.81);
+        noseRing.rotation.x = 0.32;
+        headGroup.add(noseRing);
+
+        // 6) Floating Torso Core & Out-of-Phase Breathing Capsule Arms
+        const torsoPoints = [
+          new THREE.Vector2(0.0, -0.32),
+          new THREE.Vector2(0.28, -0.30),
+          new THREE.Vector2(0.46, -0.10),
+          new THREE.Vector2(0.50, 0.16),
+          new THREE.Vector2(0.38, 0.28),
+          new THREE.Vector2(0.0, 0.30)
+        ];
+        const torsoGeo = new THREE.LatheGeometry(torsoPoints, 40);
+        const torsoMesh = new THREE.Mesh(torsoGeo, darkTrimMat);
+        torsoMesh.position.set(0, -1.08, -0.03);
+        bodyGroup.add(torsoMesh);
+
+        const torsoRim = new THREE.Mesh(torsoGeo, bullRimMat);
+        torsoRim.position.copy(torsoMesh.position);
+        torsoRim.scale.setScalar(1.006);
+        torsoRim.renderOrder = 2;
+        bodyGroup.add(torsoRim);
+
+        // Chest lightning core emblem
+        const chestCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 1), energyCoreMat);
+        chestCore.scale.set(1.0, 1.3, 0.55);
+        chestCore.position.set(0, -1.03, 0.46);
+        bodyGroup.add(chestCore);
+
+        const armGeo = new THREE.CapsuleGeometry(0.185, 0.38, 16, 32);
+        const arms = [];
+        [
+          { side: -1, x: -1.30, y: -0.78, z: 0.12, rz: -0.54, phase: 0 },
+          { side: 1, x: 1.30, y: -0.78, z: 0.12, rz: 0.54, phase: Math.PI * 0.85 }
+        ].forEach(function (cfg) {
+          const wrap = new THREE.Group();
+          wrap.position.set(cfg.x, cfg.y, cfg.z);
+          wrap.rotation.z = cfg.rz;
+          const armMesh = new THREE.Mesh(armGeo, graphiteBodyMat);
+          wrap.add(armMesh);
+          const armRim = new THREE.Mesh(armGeo, bullRimMat);
+          armRim.scale.setScalar(1.008);
+          armRim.renderOrder = 2;
+          wrap.add(armRim);
+          bodyGroup.add(wrap);
+          arms.push({ wrap: wrap, cfg: cfg });
+        });
+
+        // ---------------- 3D GPU PARTICLE FLYWHEEL + CURSOR REPULSION + CTA SMOOTHSTEP DISPERSAL ----------------
+        const PARTICLE_COUNT = 2400;
+        const pGeo = new THREE.BufferGeometry();
+        const pPos = new Float32Array(PARTICLE_COUNT * 3);
+        const pDisperse = new Float32Array(PARTICLE_COUNT * 3);
+        const pMeta = new Float32Array(PARTICLE_COUNT * 3); // x: seed, y: size, z: colorMix
+
+        // Deterministic PRNG so visuals are crisp & reproducible
+        let rngState = 20261211;
+        function rand() {
+          rngState = (rngState * 1664525 + 1013904223) >>> 0;
+          return rngState / 4294967296;
+        }
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const i3 = i * 3;
+          const ringChoice = rand();
+          let x, y, z;
+          if (ringChoice < 0.72) {
+            // Dual tilted flywheel rings orbiting around the bull
+            const angle = rand() * Math.PI * 2;
+            const r = 1.95 + Math.pow(rand(), 0.75) * 2.85;
+            const band = i % 2 === 0 ? 0.36 : -0.32;
+            const spreadY = (rand() - 0.5) * 0.42;
+            const rawX = Math.cos(angle) * r;
+            const rawZ = Math.sin(angle) * r;
+            x = rawX;
+            y = spreadY + rawX * Math.sin(band) * 0.48;
+            z = rawZ * 0.85 - 0.3;
+          } else {
+            // Deep ambient starlight canopy (clear of center face)
+            const theta = rand() * Math.PI * 2;
+            const rad = 2.8 + rand() * 5.2;
+            x = Math.cos(theta) * rad;
+            y = (rand() - 0.5) * 4.8;
+            z = -1.2 - rand() * 4.5;
+          }
+          pPos[i3] = x;
+          pPos[i3 + 1] = y;
+          pPos[i3 + 2] = z;
+
+          // Lilac-Arbor style smoothstep dispersal target vector (bursts into floating glowing bokeh stars)
+          const phi = Math.acos(2 * rand() - 1);
+          const lam = rand() * Math.PI * 2;
+          const dist = 4.5 + rand() * 9.5;
+          pDisperse[i3] = Math.sin(phi) * Math.cos(lam) * dist;
+          pDisperse[i3 + 1] = Math.sin(phi) * Math.sin(lam) * dist * 0.78;
+          pDisperse[i3 + 2] = (Math.cos(phi) * 0.65 + 0.25) * dist;
+
+          pMeta[i3] = rand() * Math.PI * 2;
+          pMeta[i3 + 1] = 0.55 + Math.pow(rand(), 1.8) * 1.85;
+          pMeta[i3 + 2] = rand();
+        }
+
+        pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+        pGeo.setAttribute("aDisperse", new THREE.BufferAttribute(pDisperse, 3));
+        pGeo.setAttribute("aMeta", new THREE.BufferAttribute(pMeta, 3));
+
+        const particleMat = new THREE.ShaderMaterial({
+          uniforms: {
+            uTime: { value: 0 },
+            uDisperse: { value: 0 },
+            uOrbitAngle: { value: 0 },
+            uCursorWorld: { value: new THREE.Vector3(99, 99, 0) },
+            uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+            uColorA: { value: new THREE.Color("#df2d7a") },
+            uColorB: { value: new THREE.Color("#ffd166") },
+            uColorC: { value: new THREE.Color("#7dd3fc") }
+          },
+          vertexShader: [
+            "attribute vec3 aDisperse;",
+            "attribute vec3 aMeta;",
+            "uniform float uTime;",
+            "uniform float uDisperse;",
+            "uniform float uOrbitAngle;",
+            "uniform vec3 uCursorWorld;",
+            "uniform float uPixelRatio;",
+            "varying float vColorMix;",
+            "varying float vGlow;",
+            "varying float vAlpha;",
+            "void main() {",
+            "  float seed = aMeta.x;",
+            "  float baseSize = aMeta.y;",
+            "  vColorMix = aMeta.z;",
+            "  float c = cos(uOrbitAngle);",
+            "  float s = sin(uOrbitAngle);",
+            "  vec3 orb = vec3(",
+            "    position.x * c - position.z * s,",
+            "    position.y + sin(uTime * 1.3 + seed) * 0.08,",
+            "    position.x * s + position.z * c",
+            "  );",
+            "  float d = smoothstep(0.0, 1.0, uDisperse);",
+            "  vec3 burstDrift = vec3(sin(uTime * 0.9 + seed), cos(uTime * 0.7 + seed * 1.3), 0.0) * (0.28 * d);",
+            "  vec3 pos = mix(orb, orb * 0.35 + aDisperse + burstDrift, d);",
+            "  vec2 toCursor = pos.xy - uCursorWorld.xy;",
+            "  float distCursor = length(toCursor);",
+            "  float repel = (1.0 - smoothstep(0.0, 1.55, distCursor)) * (1.0 - d * 0.4);",
+            "  vec2 pushDir = distCursor > 0.001 ? normalize(toCursor) : vec2(0.0, 1.0);",
+            "  pos.xy += pushDir * repel * 0.68;",
+            "  pos.z += repel * 0.35;",
+            "  vGlow = repel * 1.8 + d * 0.75;",
+            "  vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);",
+            "  float depthScale = clamp(11.0 / max(-mvPos.z, 1.2), 0.35, 3.2);",
+            "  gl_PointSize = baseSize * (10.5 + d * 8.5 + repel * 6.0) * depthScale * uPixelRatio;",
+            "  vAlpha = clamp(0.45 + 0.45 * sin(uTime * 1.7 + seed * 2.0) * 0.3 + repel * 0.5 + d * 0.3, 0.15, 1.0);",
+            "  gl_Position = projectionMatrix * mvPos;",
+            "}"
+          ].join("\n"),
+          fragmentShader: [
+            "uniform vec3 uColorA;",
+            "uniform vec3 uColorB;",
+            "uniform vec3 uColorC;",
+            "varying float vColorMix;",
+            "varying float vGlow;",
+            "varying float vAlpha;",
+            "void main() {",
+            "  vec2 uv = gl_PointCoord - vec2(0.5);",
+            "  float r = length(uv) * 2.0;",
+            "  if (r > 1.0) discard;",
+            "  float core = exp(-r * r * 5.2);",
+            "  float halo = pow(1.0 - r, 2.2) * 0.55;",
+            "  vec3 col = vColorMix < 0.55 ? mix(uColorA, uColorB, vColorMix / 0.55) : mix(uColorB, uColorC, (vColorMix - 0.55) / 0.45);",
+            "  col = mix(col, vec3(1.0, 0.97, 0.99), clamp(core * 0.55 + vGlow * 0.28, 0.0, 0.92));",
+            "  float alpha = (core + halo) * vAlpha;",
+            "  gl_FragColor = vec4(col * (1.0 + vGlow * 0.85), alpha);",
+            "}"
+          ].join("\n"),
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+
+        const particleCloud = new THREE.Points(pGeo, particleMat);
+        scene.add(particleCloud);
+
+        // ---------------- LAYOUT & CAMERA VIEW OFFSET (DESKTOP RIGHT / MOBILE TOP) ----------------
+        let viewW = 1440, viewH = 900;
+        let anchorX = 980, anchorY = 460;
+        let baseCamZ = 10.2;
+
+        function layoutHero() {
+          const rect = sectionEl.getBoundingClientRect();
+          viewW = Math.max(rect.width || window.innerWidth, 320);
+          viewH = Math.max(rect.height || window.innerHeight, 480);
+          const isMobile = viewW <= 860;
+
+          renderer.setSize(viewW, viewH, false);
+          camera.aspect = viewW / viewH;
+
+          let robotPx;
+          if (!isMobile) {
+            robotPx = Math.min(viewH * 0.62, viewW * 0.42, 600);
+            anchorX = viewW * 0.69;
+            anchorY = viewH * 0.52;
+          } else {
+            const copyEl = sectionEl.querySelector(".hero-copy");
+            const copyRect = copyEl ? copyEl.getBoundingClientRect() : null;
+            const copyTop = copyRect ? Math.max(copyRect.top - rect.top, 240) : 330;
+            const room = Math.max(copyTop - 64, 210);
+            robotPx = Math.min(room * 0.88, viewW * 0.72);
+            anchorX = viewW * 0.5;
+            anchorY = 64 + room * 0.52;
+          }
+
+          const fovRad = THREE.MathUtils.degToRad(camera.fov);
+          baseCamZ = (3.45 * viewH) / (Math.max(robotPx, 160) * 2 * Math.tan(fovRad * 0.5));
+          camera.position.z = baseCamZ;
+          camera.setViewOffset(viewW, viewH, viewW * 0.5 - anchorX, viewH * 0.5 - anchorY, viewW, viewH);
+          camera.updateProjectionMatrix();
+        }
+
+        layoutHero();
+        if (typeof ResizeObserver !== "undefined") {
+          new ResizeObserver(layoutHero).observe(sectionEl);
+        } else {
+          window.addEventListener("resize", layoutHero);
+        }
+
+        // ---------------- POINTER TRACKING, BLINKING, MODE SWITCH & CTA DISPERSAL ----------------
+        const pointerTarget = { x: 0.08, y: -0.04 };
+        const lookSmooth = { x: 0.08, y: -0.04 };
+        const cursorWorldTarget = new THREE.Vector3(99, 99, 0);
+        let lastMoveTime = -10;
+
+        function onPointerInput(clientX, clientY) {
+          const rect = sectionEl.getBoundingClientRect();
+          const localX = clientX - rect.left;
+          const localY = clientY - rect.top;
+          const rx = Math.max(viewW * 0.52, 380);
+          const ry = Math.max(viewH * 0.52, 340);
+          pointerTarget.x = clamp((localX - anchorX) / rx, -1.2, 1.2);
+          pointerTarget.y = clamp((localY - anchorY) / ry, -1.15, 1.15);
+          lastMoveTime = performance.now() * 0.001;
+
+          // Map cursor relative to anchor into 3D plane near z = 0 for particle repulsion
+          const fovRad = THREE.MathUtils.degToRad(camera.fov);
+          const worldPerPx = (2 * Math.tan(fovRad * 0.5) * baseCamZ) / viewH;
+          cursorWorldTarget.set(
+            (localX - anchorX) * worldPerPx,
+            -(localY - anchorY) * worldPerPx,
+            0
+          );
+        }
+
+        window.addEventListener("pointermove", function (e) {
+          onPointerInput(e.clientX, e.clientY);
+        }, { passive: true });
+        window.addEventListener("pointerdown", function (e) {
+          onPointerInput(e.clientX, e.clientY);
+        }, { passive: true });
+        window.addEventListener("touchmove", function (e) {
+          if (e.touches && e.touches[0]) {
+            onPointerInput(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+
+        // CTA Hover = Lilac-Arbor smoothstep dispersal!
+        const heroCtaBtn = document.getElementById("heroCtaBtn");
+        let isDispersing = false;
+        let disperseProgress = 0;
+
+        function setDispersal(active) {
+          isDispersing = active;
+          sectionEl.setAttribute("data-dispersed", String(active));
+        }
+
+        if (heroCtaBtn) {
+          heroCtaBtn.addEventListener("pointerenter", function () { setDispersal(true); });
+          heroCtaBtn.addEventListener("pointerleave", function () { setDispersal(false); });
+          heroCtaBtn.addEventListener("mouseenter", function () { setDispersal(true); });
+          heroCtaBtn.addEventListener("mouseleave", function () { setDispersal(false); });
+          heroCtaBtn.addEventListener("focus", function () { setDispersal(true); });
+          heroCtaBtn.addEventListener("blur", function () { setDispersal(false); });
+        }
+
+        // Natural random blink state
+        let blinkTimer = 1.8;
+        let blinkPhase = -1; // -1 = idle, 0..1 = blinking
+
+        function triggerQuickBlink() {
+          blinkPhase = 0;
+        }
+
+        // Bull Mode Switcher
+        const modeButtons = document.querySelectorAll("[data-bull-mode]");
+        const modeCaptionEl = document.getElementById("modeCaption");
+
+        modeButtons.forEach(function (btn) {
+          if (btn.tagName !== "BUTTON") return;
+          btn.addEventListener("click", function () {
+            const key = btn.getAttribute("data-bull-mode");
+            if (!BULL_MODES[key]) return;
+            activeModeKey = key;
+            telemetry.bullMode = key;
+            sectionEl.setAttribute("data-bull-mode", key);
+            modeButtons.forEach(function (b) {
+              if (b.tagName === "BUTTON") {
+                b.setAttribute("aria-selected", String(b === btn));
+              }
+            });
+            if (modeCaptionEl) modeCaptionEl.textContent = BULL_MODES[key].caption;
+            triggerQuickBlink();
+          });
+        });
+
+        // Pre-compile shaders & render crisp initial frame immediately (3d-design-protocol requirement)
+        renderer.compile(scene, camera);
+
+        let isVisible = true;
+        let lastTime = performance.now() * 0.001;
+        let orbitAccum = 0;
+
+        function updateHeroFrame(nowSec, forceDt) {
+          const dt = forceDt !== undefined ? forceDt : Math.min(Math.max(nowSec - lastTime, 0.001), 0.05);
+          lastTime = nowSec;
+
+          // Idle gentle gaze if pointer inactive > 3.5s
+          if (nowSec - lastMoveTime > 3.5 && lastMoveTime > 0) {
+            pointerTarget.x = Math.sin(nowSec * 0.48) * 0.42;
+            pointerTarget.y = Math.sin(nowSec * 0.33 + 1.1) * 0.18;
+          }
+
+          const smoothAlpha = 1.0 - Math.pow(0.0022, dt);
+          lookSmooth.x += (pointerTarget.x - lookSmooth.x) * smoothAlpha;
+          lookSmooth.y += (pointerTarget.y - lookSmooth.y) * smoothAlpha;
+          telemetry.bullLook.x = Number(lookSmooth.x.toFixed(4));
+          telemetry.bullLook.y = Number(lookSmooth.y.toFixed(4));
+
+          // Smooth color transition across modes
+          const targetPalette = BULL_MODES[activeModeKey];
+          currentAccent.lerp(targetPalette.primary, Math.min(1, dt * 6.5));
+          currentBright.lerp(targetPalette.bright, Math.min(1, dt * 6.5));
+
+          bullRimMat.uniforms.uColor.value.copy(currentAccent);
+          energyCoreMat.color.copy(currentBright);
+          energyCoreMat.emissive.copy(currentAccent);
+          backAuraMat.color.copy(currentAccent);
+          floorGlowMat.color.copy(currentAccent);
+          particleMat.uniforms.uColorA.value.copy(currentAccent);
+          eyeRingMats.forEach(function (m) { m.color.copy(currentBright); });
+          eyeHaloMats.forEach(function (m) { m.color.copy(currentAccent); });
+          hornTipSprites.forEach(function (m) { m.color.copy(currentBright); });
+
+          // CTA Hover dispersal easing + subtle FOV widening
+          const targetDisp = isDispersing ? 1.0 : 0.0;
+          const dispRate = isDispersing ? 2.8 : 3.1;
+          disperseProgress += (targetDisp - disperseProgress) * Math.min(1, dt * dispRate);
+          if (Math.abs(targetDisp - disperseProgress) < 0.0005) disperseProgress = targetDisp;
+          particleMat.uniforms.uDisperse.value = disperseProgress;
+          telemetry.particleDisperse = Number(disperseProgress.toFixed(4));
+
+          const targetFov = 28 + disperseProgress * 3.6;
+          if (Math.abs(camera.fov - targetFov) > 0.01) {
+            camera.fov = targetFov;
+            camera.updateProjectionMatrix();
+          }
+
+          // Robot hover breathing, head & pupil tracking, ear spring & out-of-phase floating arms
+          const bob = Math.sin(nowSec * 1.65) * 0.075 * motionScale;
+          bullRoot.position.y = bob;
+
+          headGroup.rotation.y = lookSmooth.x * 0.52;
+          headGroup.rotation.x = lookSmooth.y * 0.40;
+          headGroup.rotation.z = -lookSmooth.x * 0.065 + Math.sin(nowSec * 1.1) * 0.014 * motionScale;
+
+          bodyGroup.rotation.y = lookSmooth.x * 0.25;
+          bodyGroup.rotation.x = lookSmooth.y * 0.11;
+
+          earGroups.forEach(function (ear) {
+            ear.group.rotation.z = Math.sin(nowSec * 2.4 + ear.side) * 0.06 * motionScale - lookSmooth.x * 0.08;
+          });
+
+          noseRing.rotation.x = 0.32 + Math.sin(nowSec * 2.1) * 0.08 * motionScale;
+
+          arms.forEach(function (arm) {
+            const w = Math.sin(nowSec * 2.05 + arm.cfg.phase);
+            arm.wrap.position.y = arm.cfg.y + w * 0.12 * motionScale - bob * 0.35;
+            arm.wrap.position.x = arm.cfg.x + arm.cfg.side * lookSmooth.x * -0.045;
+            arm.wrap.rotation.z = arm.cfg.rz + w * 0.11 * arm.cfg.side * motionScale;
+            arm.wrap.rotation.x = Math.sin(nowSec * 1.35 + arm.cfg.phase) * 0.08 * motionScale;
+          });
+
+          // Pupil real-time cursor offset & natural random blinking
+          const px = clamp(lookSmooth.x * 0.066, -0.062, 0.062);
+          const py = clamp(-lookSmooth.y * 0.054, -0.052, 0.052);
+
+          blinkTimer -= dt;
+          if (blinkTimer <= 0 && blinkPhase < 0) {
+            blinkPhase = 0;
+            blinkTimer = 2.6 + (Math.sin(nowSec * 7.13) * 0.5 + 0.5) * 3.1;
+          }
+          let eyeScaleY = 1.0;
+          if (blinkPhase >= 0) {
+            blinkPhase += dt / 0.28;
+            if (blinkPhase >= 1.0) {
+              blinkPhase = -1;
+              eyeScaleY = 1.0;
+            } else {
+              const s = Math.sin(blinkPhase * Math.PI);
+              eyeScaleY = Math.max(0.07, 1.0 - s * 0.93);
+            }
+          }
+
+          eyeRigList.forEach(function (rig) {
+            rig.pupilWrap.position.x = px;
+            rig.pupilWrap.position.y = py;
+            rig.eyeGroup.scale.y = eyeScaleY;
+          });
+
+          floorGlow.scale.set(3.2 - bob * 2.4, 0.44 - bob * 0.35, 1);
+          floorGlowMat.opacity = 0.62 + (0.08 - bob) * 1.2;
+
+          // Particle flywheel orbit & cursor repulsion update
+          const driftFactor = 1.0 - disperseProgress * 0.75;
+          orbitAccum += dt * targetPalette.orbitSpeed * driftFactor * motionScale;
+          particleMat.uniforms.uTime.value = nowSec;
+          particleMat.uniforms.uOrbitAngle.value = orbitAccum;
+          particleMat.uniforms.uCursorWorld.value.lerp(cursorWorldTarget, Math.min(1, dt * 10));
+
+          renderer.render(scene, camera);
+          telemetry.drawCalls.hero = renderer.info.render.calls;
+        }
+
+        // Render initial frame immediately
+        updateHeroFrame(lastTime, 0.016);
+
+        if (typeof IntersectionObserver !== "undefined") {
+          new IntersectionObserver(function (entries) {
+            isVisible = entries[0].isIntersecting;
+            if (isVisible) lastTime = performance.now() * 0.001;
+          }, { threshold: 0.02 }).observe(sectionEl);
+        }
+
+        function tick() {
+          requestAnimationFrame(tick);
+          if (!isVisible) return;
+          updateHeroFrame(performance.now() * 0.001);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      /* =====================================================================
+         4. STAGE 2: 3D METALLIC BUSINESS CARD & 3D SUN-CODE FLIP SHOWCASE
+      ===================================================================== */
+      function initCardStage() {
+        const wrap = document.getElementById("cardStageWrap");
+        const canvas = document.getElementById("cardCanvas");
+        if (!wrap || !canvas) return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            antialias: true,
+            alpha: true,
+            powerPreference: "high-performance"
+          });
+        } catch (err) {
+          return;
+        }
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        const scene = new THREE.Scene();
+        scene.environment = buildStudioEnvironment(renderer, 0xdf2d7a, 0x008cd6);
+
+        const camera = new THREE.PerspectiveCamera(30, 1.5, 0.2, 40);
+        camera.position.set(0, 0, 5.8);
+
+        const hemi = new THREE.HemisphereLight(0xf1f5ff, 0x101320, 1.85);
+        scene.add(hemi);
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1.1);
+        dirLight.position.set(-2.8, 3.8, 4.5);
+        scene.add(dirLight);
+        const rimLight = new THREE.DirectionalLight(0xff7ab8, 0.65);
+        rimLight.position.set(3.2, -2.0, -3.5);
+        scene.add(rimLight);
+
+        const SKINS = {
+          titanium: {
+            metalColor: "#242834",
+            accent: "#df2d7a",
+            badgeBg: "#df2d7a",
+            cardGradA: "#1c1f2a",
+            cardGradB: "#101219",
+            pinColor: "#e6ebf5",
+            rimHex: "#9aa4be"
+          },
+          rose: {
+            metalColor: "#9e1c54",
+            accent: "#ffd166",
+            badgeBg: "#ff4791",
+            cardGradA: "#6e123b",
+            cardGradB: "#30081b",
+            pinColor: "#ffe39f",
+            rimHex: "#ff75b0"
+          },
+          ocean: {
+            metalColor: "#0e3561",
+            accent: "#38bdf8",
+            badgeBg: "#008cd6",
+            cardGradA: "#0c2b4f",
+            cardGradB: "#071629",
+            pinColor: "#bae6fd",
+            rimHex: "#38bdf8"
+          }
+        };
+
+        // Procedural high-DPI canvas face textures (zero external CORS tainting, works on file:// & http://)
+        const frontCanvas = document.createElement("canvas");
+        frontCanvas.width = 1024;
+        frontCanvas.height = 634;
+        const frontTex = new THREE.CanvasTexture(frontCanvas);
+        frontTex.colorSpace = THREE.SRGBColorSpace;
+        frontTex.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+
+        const backCanvas = document.createElement("canvas");
+        backCanvas.width = 1024;
+        backCanvas.height = 634;
+        const backTex = new THREE.CanvasTexture(backCanvas);
+        backTex.colorSpace = THREE.SRGBColorSpace;
+        backTex.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+
+        function paintCardTextures(skinKey) {
+          const s = SKINS[skinKey] || SKINS.titanium;
+          const ctx = frontCanvas.getContext("2d");
+          const W = 1024, H = 634;
+
+          // Brushed anodized metallic gradient base
+          const bg = ctx.createLinearGradient(0, 0, W, H);
+          bg.addColorStop(0, s.cardGradA);
+          bg.addColorStop(1, s.cardGradB);
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          // Subtle diagonal sheen
+          const sheen = ctx.createLinearGradient(0, 0, W * 0.85, H);
+          sheen.addColorStop(0, "rgba(255,255,255,0.08)");
+          sheen.addColorStop(0.5, "rgba(255,255,255,0.0)");
+          sheen.addColorStop(1, "rgba(255,255,255,0.05)");
+          ctx.fillStyle = sheen;
+          ctx.fillRect(0, 0, W, H);
+
+          // Inner fine hairline frame
+          ctx.strokeStyle = "rgba(255,255,255,0.14)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(28, 28, W - 56, H - 56, 34);
+          ctx.stroke();
+
+          // Vector Jishi Bull Badge (top-left)
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(104, 106, 42, 0, Math.PI * 2);
+          ctx.fillStyle = s.badgeBg;
+          ctx.fill();
+          // Cute bull horns silhouette inside badge
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(104, 112, 21, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 6;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(86, 98); ctx.quadraticCurveTo(76, 82, 88, 74);
+          ctx.moveTo(122, 98); ctx.quadraticCurveTo(132, 82, 120, 74);
+          ctx.stroke();
+          ctx.fillStyle = s.badgeBg;
+          ctx.beginPath();
+          ctx.arc(97, 110, 3.5, 0, Math.PI * 2);
+          ctx.arc(111, 110, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.fillStyle = "#f5f6fa";
+          ctx.font = "700 32px -apple-system, 'PingFang SC', sans-serif";
+          ctx.fillText("吉时电子名片", 164, 102);
+          ctx.fillStyle = "rgba(245,246,250,0.62)";
+          ctx.font = "500 20px -apple-system, 'PingFang SC', sans-serif";
+          ctx.fillText("JISHINIU · NIU NOW", 164, 132);
+
+          // Executive Identity
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "700 58px -apple-system, 'PingFang SC', sans-serif";
+          ctx.fillText("林致远", 72, 282);
+
+          ctx.fillStyle = s.accent;
+          ctx.font = "600 26px -apple-system, 'PingFang SC', sans-serif";
+          ctx.fillText("品牌私域总监", 72, 330);
+
+          ctx.fillStyle = "rgba(245,246,250,0.74)";
+          ctx.font = "400 23px -apple-system, 'PingFang SC', sans-serif";
+          ctx.fillText("杭州吉时牛科技有限公司", 72, 384);
+          ctx.fillText("官网 · 商城 · 严选货盘直通", 72, 422);
+
+          // Bottom NFC smart metallic contact pad
+          ctx.fillStyle = "rgba(255,255,255,0.10)";
+          ctx.beginPath();
+          ctx.roundRect(72, 492, 260, 66, 18);
+          ctx.fill();
+          ctx.fillStyle = "#f5f6fa";
+          ctx.font = "600 22px -apple-system, 'PingFang SC', sans-serif";
+          ctx.fillText("分享，你才能被看见", 100, 533);
+
+          // Right-hand Product Showcase Mini-Card ("单品带码商品名片")
+          ctx.fillStyle = "rgba(9,10,15,0.48)";
+          ctx.strokeStyle = "rgba(255,255,255,0.18)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(592, 136, 360, 422, 28);
+          ctx.fill();
+          ctx.stroke();
+
+          // Stylized gift-box emblem inside mini product showcase
+          const pGrad = ctx.createLinearGradient(624, 168, 920, 368);
+          pGrad.addColorStop(0, "rgba(255,255,255,0.12)");
+          pGrad.addColorStop(1, "rgba(255,255,255,0.03)");
+          ctx.fillStyle = pGrad;
+          ctx.beginPath();
+          ctx.roundRect(624, 168, 296, 206, 20);
+          ctx.fill();
+
+          ctx.strokeStyle = s.accent;
+          ctx.lineWidth = 4;
+          ctx.strokeRect(726, 232, 92, 84);
+          ctx.beginPath();
+          ctx.moveTo(718, 232); ctx.lineTo(826, 232);
+          ctx.moveTo(772, 212); ctx.lineTo(772, 316);
+          ctx.stroke();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "600 28px -apple-system, 'PingFang SC', sans-serif";
+          ctx.fillText("吉时严选 · 山海礼盒", 626, 426);
+
+          ctx.fillStyle = s.accent;
+          ctx.font = "700 34px -apple-system, 'PingFang SC', sans-serif";
+          ctx.fillText("¥398", 626, 476);
+
+          ctx.fillStyle = "rgba(245,246,250,0.68)";
+          ctx.font = "500 21px -apple-system, 'PingFang SC', sans-serif";
+          ctx.fillText("商品名片 · 点开即买", 626, 518);
+
+          frontTex.needsUpdate = true;
+
+          // Back side laser-etched plate around the 3D Sun-Code matrix
+          const bctx = backCanvas.getContext("2d");
+          const bbg = bctx.createLinearGradient(0, 0, W, H);
+          bbg.addColorStop(0, s.cardGradB);
+          bbg.addColorStop(1, s.cardGradA);
+          bctx.fillStyle = bbg;
+          bctx.fillRect(0, 0, W, H);
+
+          bctx.strokeStyle = "rgba(255,255,255,0.14)";
+          bctx.lineWidth = 2;
+          bctx.beginPath();
+          bctx.roundRect(28, 28, W - 56, H - 56, 34);
+          bctx.stroke();
+
+          // Concentric guide rings around center (W/2, H/2 - 22)
+          bctx.strokeStyle = "rgba(255,255,255,0.12)";
+          bctx.lineWidth = 2;
+          [210, 238].forEach(function (rad) {
+            bctx.beginPath();
+            bctx.arc(W * 0.5, H * 0.5 - 18, rad, 0, Math.PI * 2);
+            bctx.stroke();
+          });
+
+          bctx.fillStyle = "#f5f6fa";
+          bctx.textAlign = "center";
+          bctx.font = "600 26px -apple-system, 'PingFang SC', sans-serif";
+          bctx.fillText("微信扫码 · 直通企业品牌商城", W * 0.5, H - 64);
+          bctx.textAlign = "left";
+          backTex.needsUpdate = true;
+        }
+
+        // ---------------- 3D CHAMFERED METAL CARD + TRUE 3D INSTANCED SUN-CODE ----------------
+        const cardPivot = new THREE.Group();
+        scene.add(cardPivot);
+
+        const cardShape = makeRoundedRectShape(3.38, 2.08, 0.19, 0);
+        const cardBodyGeo = new THREE.ExtrudeGeometry(cardShape, {
+          depth: 0.08,
+          bevelEnabled: true,
+          bevelThickness: 0.022,
+          bevelSize: 0.022,
+          bevelSegments: 5,
+          curveSegments: 24
+        });
+        cardBodyGeo.center(); // Front/back bevel extremes sit cleanly at z = ±0.062
+
+        const metalBodyMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(SKINS.titanium.metalColor),
+          metalness: 0.86,
+          roughness: 0.23,
+          clearcoat: 0.72,
+          clearcoatRoughness: 0.14,
+          envMapIntensity: 1.25
+        });
+        const cardBodyMesh = new THREE.Mesh(cardBodyGeo, metalBodyMat);
+        cardPivot.add(cardBodyMesh);
+
+        // Front crystal inlay (z = +0.065 -> explicit 0.003 clearance, zero Z-fighting)
+        const faceShape = makeRoundedRectShape(3.26, 1.98, 0.15, 0);
+        const faceGeo = new THREE.ShapeGeometry(faceShape, 24);
+        // Normalize UVs to 0..1 across bounds
+        const fPos = faceGeo.attributes.position;
+        const fUv = new Float32Array(fPos.count * 2);
+        for (let i = 0; i < fPos.count; i++) {
+          fUv[i * 2] = (fPos.getX(i) + 1.63) / 3.26;
+          fUv[i * 2 + 1] = (fPos.getY(i) + 0.99) / 1.98;
+        }
+        faceGeo.setAttribute("uv", new THREE.BufferAttribute(fUv, 2));
+
+        const frontFaceMat = new THREE.MeshPhysicalMaterial({
+          map: frontTex,
+          metalness: 0.12,
+          roughness: 0.16,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.08,
+          envMapIntensity: 0.95
+        });
+        const frontFaceMesh = new THREE.Mesh(faceGeo, frontFaceMat);
+        frontFaceMesh.position.z = 0.065;
+        cardPivot.add(frontFaceMesh);
+
+        // Back laser-etched plate (z = -0.065, facing -Z)
+        const backFaceMat = new THREE.MeshPhysicalMaterial({
+          map: backTex,
+          metalness: 0.22,
+          roughness: 0.24,
+          clearcoat: 0.9,
+          clearcoatRoughness: 0.12,
+          envMapIntensity: 0.95
+        });
+        const backFaceMesh = new THREE.Mesh(faceGeo, backFaceMat);
+        backFaceMesh.rotation.y = Math.PI;
+        backFaceMesh.position.z = -0.065;
+        cardPivot.add(backFaceMesh);
+
+        // True 3D Relief Sun-Code Matrix on the back (1 InstancedMesh = 1 Draw Call!)
+        const sunCodeGroup = new THREE.Group();
+        sunCodeGroup.position.set(0, 0.06, -0.068);
+        sunCodeGroup.rotation.y = Math.PI;
+        cardPivot.add(sunCodeGroup);
+
+        const discPedestal = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.68, 0.70, 0.016, 48),
+          new THREE.MeshPhysicalMaterial({
+            color: new THREE.Color("#0e1018"),
+            metalness: 0.4,
+            roughness: 0.28,
+            clearcoat: 0.8
+          })
+        );
+        discPedestal.rotation.x = Math.PI * 0.5;
+        discPedestal.position.z = 0.008;
+        sunCodeGroup.add(discPedestal);
+
+        // Center embossed bull core medallion
+        const centerCoreMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color("#df2d7a"),
+          emissive: new THREE.Color("#df2d7a"),
+          emissiveIntensity: 0.45,
+          metalness: 0.3,
+          roughness: 0.2,
+          clearcoat: 1.0
+        });
+        const centerCore = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.16, 0.036, 32), centerCoreMat);
+        centerCore.rotation.x = Math.PI * 0.5;
+        centerCore.position.z = 0.022;
+        sunCodeGroup.add(centerCore);
+
+        // Build radial Sun-Code pin coordinates (4 concentric rings + 3 finder locator beacons)
+        const pinTransforms = [];
+        const rings = [
+          { r: 0.25, count: 22 },
+          { r: 0.35, count: 32 },
+          { r: 0.45, count: 42 },
+          { r: 0.55, count: 52 }
+        ];
+        let codeSeed = 7719;
+        function nextBit() {
+          codeSeed = (codeSeed * 1103515245 + 12345) & 0x7fffffff;
+          return (codeSeed % 100) / 100;
+        }
+        rings.forEach(function (ring, rIdx) {
+          for (let k = 0; k < ring.count; k++) {
+            const ang = (k / ring.count) * Math.PI * 2 + rIdx * 0.19;
+            // Leave room for the 3 finder beacons at 45°, 135°, 225° on outer rings
+            const deg = ((ang * 180) / Math.PI) % 360;
+            const nearBeacon = (rIdx >= 2) && (
+              Math.abs(deg - 45) < 13 ||
+              Math.abs(deg - 135) < 13 ||
+              Math.abs(deg - 225) < 13
+            );
+            if (nearBeacon) continue;
+            if (nextBit() < 0.22) continue;
+            const hScale = 0.75 + nextBit() * 0.9;
+            pinTransforms.push({
+              x: Math.cos(ang) * ring.r,
+              y: Math.sin(ang) * ring.r,
+              sx: 1.0,
+              sy: 1.0,
+              sz: hScale
+            });
+          }
+        });
+
+        // Add 3 prominent Sun-Code finder beacons
+        [45, 135, 225].forEach(function (deg) {
+          const rad = (deg * Math.PI) / 180;
+          pinTransforms.push({
+            x: Math.cos(rad) * 0.49,
+            y: Math.sin(rad) * 0.49,
+            sx: 2.3,
+            sy: 2.3,
+            sz: 1.45
+          });
+        });
+
+        const pinGeo = new THREE.CylinderGeometry(0.022, 0.024, 0.036, 12);
+        pinGeo.rotateX(Math.PI * 0.5);
+        const pinMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(SKINS.titanium.pinColor),
+          metalness: 0.75,
+          roughness: 0.2,
+          clearcoat: 0.8,
+          envMapIntensity: 1.3
+        });
+        const pinInstanced = new THREE.InstancedMesh(pinGeo, pinMat, pinTransforms.length);
+        const dummy = new THREE.Object3D();
+        pinTransforms.forEach(function (pt, idx) {
+          dummy.position.set(pt.x, pt.y, 0.02 + pt.sz * 0.012);
+          dummy.scale.set(pt.sx, pt.sy, pt.sz);
+          dummy.updateMatrix();
+          pinInstanced.setMatrixAt(idx, dummy.matrix);
+        });
+        pinInstanced.instanceMatrix.needsUpdate = true;
+        sunCodeGroup.add(pinInstanced);
+
+        // Scanline halo ring + Sakura-QR flip burst particles on back
+        const scanRingMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color("#ff5c9e"),
+          transparent: true,
+          opacity: 0.45,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const scanRing = new THREE.Mesh(new THREE.RingGeometry(0.66, 0.69, 64), scanRingMat);
+        scanRing.position.z = 0.032;
+        sunCodeGroup.add(scanRing);
+
+        const BURST_N = 56;
+        const burstGeo = new THREE.BufferGeometry();
+        const burstDirs = [];
+        const burstPosArr = new Float32Array(BURST_N * 3);
+        for (let b = 0; b < BURST_N; b++) {
+          const a = (b / BURST_N) * Math.PI * 2;
+          const spd = 0.72 + (b % 5) * 0.14;
+          burstDirs.push({ vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, vz: 0.08 + (b % 3) * 0.05 });
+        }
+        burstGeo.setAttribute("position", new THREE.BufferAttribute(burstPosArr, 3));
+        const burstMat = new THREE.PointsMaterial({
+          color: new THREE.Color("#ff7ab8"),
+          size: 0.065,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const burstPoints = new THREE.Points(burstGeo, burstMat);
+        burstPoints.position.z = 0.04;
+        sunCodeGroup.add(burstPoints);
+
+        paintCardTextures("titanium");
+
+        // ---------------- SAKURA-QR INERTIAL DRAG, 180° ORTHOGRAPHIC LOCK FLIP & SKINNING ----------------
+        let isFlipped = false;
+        let isDragging = false;
+        let dragMoved = false;
+        let prevX = 0, prevY = 0;
+        let lastDragTs = performance.now();
+        let dragYawOffset = 0.20;
+        let dragPitchOffset = -0.11;
+        let yawVel = 0;
+        let pitchVel = 0;
+        let currentRotY = 0.20;
+        let currentRotX = -0.11;
+        let flipAnimImpulse = 0;
+        let burstProgress = 1.0;
+
+        const flipBtn = document.getElementById("flipCardBtn");
+
+        function toggleCardFlip() {
+          isFlipped = !isFlipped;
+          yawVel = 0;
+          pitchVel = 0;
+          // Sakura-QR paradigm: lock flush & square to camera when flipped for optimal QR scanning,
+          // restore isometric showcase tilt when flipped back to executive front!
+          dragYawOffset = isFlipped ? 0.0 : 0.20;
+          dragPitchOffset = isFlipped ? 0.0 : -0.11;
+          flipAnimImpulse = 1.0;
+          if (isFlipped) burstProgress = 0.0;
+          telemetry.cardFlipped = isFlipped;
+          wrap.setAttribute("data-flipped", String(isFlipped));
+          if (flipBtn) flipBtn.setAttribute("aria-pressed", String(isFlipped));
+        }
+
+        if (flipBtn) {
+          flipBtn.addEventListener("click", toggleCardFlip);
+        }
+
+        canvas.addEventListener("pointerdown", function (e) {
+          isDragging = true;
+          dragMoved = false;
+          prevX = e.clientX;
+          prevY = e.clientY;
+          yawVel = 0;
+          pitchVel = 0;
+          lastDragTs = performance.now();
+          if (canvas.setPointerCapture) {
+            try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+
+        canvas.addEventListener("pointermove", function (e) {
+          if (!isDragging) {
+            if (!isFlipped && Math.abs(yawVel) < 0.02 && Math.abs(pitchVel) < 0.02) {
+              const r = canvas.getBoundingClientRect();
+              const nx = ((e.clientX - r.left) / Math.max(r.width, 1) - 0.5) * 2;
+              const ny = ((e.clientY - r.top) / Math.max(r.height, 1) - 0.5) * 2;
+              dragYawOffset = nx * 0.24;
+              dragPitchOffset = clamp(ny * 0.16, -0.34, 0.34);
+            }
+            return;
+          }
+          const nowMs = performance.now();
+          const stepDt = Math.max((nowMs - lastDragTs) * 0.001, 0.004);
+          lastDragTs = nowMs;
+
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          if (Math.hypot(dx, dy) > 4) dragMoved = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+
+          const dYaw = dx * 0.011;
+          const dPitch = dy * 0.009;
+          dragYawOffset += dYaw;
+          dragPitchOffset = clamp(dragPitchOffset + dPitch, -0.75, 0.75);
+          yawVel = clamp(dYaw / stepDt, -6.0, 6.0) * 0.45;
+          pitchVel = clamp(dPitch / stepDt, -5.0, 5.0) * 0.45;
+        });
+
+        function endDrag(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          if (!dragMoved) {
+            toggleCardFlip();
+          }
+          if (e && canvas.releasePointerCapture) {
+            try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+          }
+        }
+        canvas.addEventListener("pointerup", endDrag);
+        canvas.addEventListener("pointercancel", endDrag);
+
+        // Skin tabs
+        const skinTabs = document.querySelectorAll("[data-card-skin]");
+        skinTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            const key = tab.getAttribute("data-card-skin");
+            if (!SKINS[key]) return;
+            telemetry.cardSkin = key;
+            wrap.setAttribute("data-skin", key);
+            skinTabs.forEach(function (t) {
+              t.setAttribute("aria-selected", String(t === tab));
+            });
+            const s = SKINS[key];
+            metalBodyMat.color.set(s.metalColor);
+            pinMat.color.set(s.pinColor);
+            centerCoreMat.color.set(s.badgeBg);
+            centerCoreMat.emissive.set(s.badgeBg);
+            scanRingMat.color.set(s.accent);
+            burstMat.color.set(s.accent);
+            paintCardTextures(key);
+          });
+        });
+
+        function resizeCardStage() {
+          const r = wrap.getBoundingClientRect();
+          const w = Math.max(r.width || 600, 280);
+          const h = Math.max(r.height || 440, 300);
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.position.z = w < 460 ? 6.9 : 5.75;
+          camera.updateProjectionMatrix();
+        }
+        resizeCardStage();
+        if (typeof ResizeObserver !== "undefined") {
+          new ResizeObserver(resizeCardStage).observe(wrap);
+        } else {
+          window.addEventListener("resize", resizeCardStage);
+        }
+
+        renderer.compile(scene, camera);
+
+        let visible = true;
+        let prevT = performance.now() * 0.001;
+
+        function renderCard(nowSec) {
+          const dt = Math.min(Math.max(nowSec - prevT, 0.001), 0.05);
+          prevT = nowSec;
+
+          // Exponentially decaying inertial momentum after pointer release
+          if (!isDragging && (Math.abs(yawVel) > 0.001 || Math.abs(pitchVel) > 0.001)) {
+            dragYawOffset += yawVel * dt;
+            dragPitchOffset = clamp(dragPitchOffset + pitchVel * dt, -0.75, 0.75);
+            const decay = Math.pow(0.04, dt);
+            yawVel *= decay;
+            pitchVel *= decay;
+          }
+
+          const baseFlipY = isFlipped ? Math.PI : 0;
+          const targetY = baseFlipY + dragYawOffset;
+          const targetX = dragPitchOffset;
+
+          const ease = 1.0 - Math.exp(-dt * 9.5);
+          currentRotY += (targetY - currentRotY) * ease;
+          currentRotX += (targetX - currentRotX) * ease;
+
+          flipAnimImpulse = Math.max(0, flipAnimImpulse - dt * 2.1);
+          const liftZ = Math.sin(flipAnimImpulse * Math.PI) * 0.44;
+
+          cardPivot.rotation.y = currentRotY;
+          cardPivot.rotation.x = currentRotX;
+          cardPivot.position.y = Math.sin(nowSec * 1.5) * 0.042 * motionScale;
+          cardPivot.position.z = liftZ;
+
+          // Update flip burst particle ring bloom
+          if (burstProgress < 1.0) {
+            burstProgress = Math.min(1.0, burstProgress + dt * 1.35);
+            const easeOut = 1.0 - Math.pow(1.0 - burstProgress, 3);
+            const arr = burstGeo.attributes.position.array;
+            for (let b = 0; b < BURST_N; b++) {
+              const bd = burstDirs[b];
+              arr[b * 3] = bd.vx * (0.45 + easeOut * 0.78);
+              arr[b * 3 + 1] = bd.vy * (0.45 + easeOut * 0.78);
+              arr[b * 3 + 2] = bd.vz * easeOut;
+            }
+            burstGeo.attributes.position.needsUpdate = true;
+            burstMat.opacity = (1.0 - burstProgress) * 0.9;
+          } else {
+            burstMat.opacity = 0;
+          }
+
+          const pulse = 0.85 + Math.sin(nowSec * 3.0) * 0.15;
+          scanRing.scale.setScalar(0.92 + ((nowSec * 0.45) % 1) * 0.2);
+          scanRingMat.opacity = (1.0 - ((nowSec * 0.45) % 1)) * 0.55 * pulse;
+
+          renderer.render(scene, camera);
+          telemetry.drawCalls.card = renderer.info.render.calls;
+        }
+
+        renderCard(prevT + 0.016);
+
+        if (typeof IntersectionObserver !== "undefined") {
+          new IntersectionObserver(function (entries) {
+            visible = entries[0].isIntersecting;
+            if (visible) prevT = performance.now() * 0.001;
+          }, { threshold: 0.02 }).observe(wrap);
+        }
+
+        function loop() {
+          requestAnimationFrame(loop);
+          if (!visible) return;
+          renderCard(performance.now() * 0.001);
+        }
+        requestAnimationFrame(loop);
+      }
+
+      /* =====================================================================
+         5. STAGE 3: 6 MODULES 3D HOLOGRAPHIC ORBIT SCULPTURES
+      ===================================================================== */
+      function initHoloStage() {
+        const wrap = document.getElementById("holoStageWrap");
+        const canvas = document.getElementById("holoCanvas");
+        if (!wrap || !canvas) return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            antialias: true,
+            alpha: true,
+            powerPreference: "high-performance"
+          });
+        } catch (err) {
+          return;
+        }
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.1;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        const scene = new THREE.Scene();
+        scene.environment = buildStudioEnvironment(renderer, 0x38bdf8, 0xdf2d7a);
+
+        const camera = new THREE.PerspectiveCamera(32, 1.2, 0.2, 40);
+        camera.position.set(0, 0.35, 5.6);
+        camera.lookAt(0, -0.1, 0);
+
+        scene.add(new THREE.HemisphereLight(0xeaf2ff, 0x101424, 1.9));
+        const key = new THREE.DirectionalLight(0xffffff, 0.95);
+        key.position.set(-3, 4, 4);
+        scene.add(key);
+
+        const MODULES_META = [
+          { metric: "人走客留", note: "访客自动建档，单品带码一键报价。", color: "#df2d7a" },
+          { metric: "GEO 信源", note: "零代码自助维护，品牌实力一屏读懂。", color: "#38bdf8" },
+          { metric: "0 平台抽佣", note: "货款直进自家商户号，会员全归自己。", color: "#f59e0b" },
+          { metric: "30万+ SKU", note: "京杭佛三仓直发，一件代发零压货。", color: "#10b981" },
+          { metric: "3 大 Agent", note: "答案监测、爆款脚本与潜客识别协同。", color: "#a855f7" },
+          { metric: "合规两级", note: "专属码永久归因，过退货期自动结算。", color: "#fb7185" }
+        ];
+
+        const metalDark = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color("#222736"),
+          metalness: 0.78,
+          roughness: 0.22,
+          clearcoat: 0.9,
+          envMapIntensity: 1.2
+        });
+
+        const crystalMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color("#d8ecff"),
+          metalness: 0.1,
+          roughness: 0.08,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.05,
+          envMapIntensity: 1.4
+        });
+
+        const holoGlowMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color("#df2d7a"),
+          emissive: new THREE.Color("#df2d7a"),
+          emissiveIntensity: 1.15,
+          metalness: 0.25,
+          roughness: 0.2,
+          clearcoat: 1.0
+        });
+
+        const holoRimMat = createFresnelRimMaterial(0xdf2d7a, 3.0, 0.75);
+
+        // Holographic base pedestal rings
+        const stageRoot = new THREE.Group();
+        stageRoot.position.y = 0.22;
+        scene.add(stageRoot);
+
+        const baseRing = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.018, 12, 72), holoGlowMat);
+        baseRing.rotation.x = Math.PI * 0.5;
+        baseRing.position.y = -1.12;
+        stageRoot.add(baseRing);
+
+        const outerBaseRing = new THREE.Mesh(new THREE.TorusGeometry(1.82, 0.009, 10, 72), metalDark);
+        outerBaseRing.rotation.x = Math.PI * 0.5;
+        outerBaseRing.position.y = -1.15;
+        stageRoot.add(outerBaseRing);
+
+        // Build 6 bespoke 3D sculptures
+        const sculptures = [];
+
+        // 0: 吉时电子名片 — 名片晶卡 (Dual floating crystal cards + radar wave rings)
+        (function () {
+          const g = new THREE.Group();
+          const cShape = makeRoundedRectShape(1.65, 1.04, 0.12, 0);
+          const cGeo = new THREE.ExtrudeGeometry(cShape, {
+            depth: 0.06,
+            bevelEnabled: true,
+            bevelThickness: 0.018,
+            bevelSize: 0.018,
+            bevelSegments: 4
+          });
+          cGeo.center();
+          const cardA = new THREE.Mesh(cGeo, metalDark);
+          cardA.position.set(-0.18, 0.12, 0.18);
+          cardA.rotation.set(-0.18, 0.35, -0.08);
+          g.add(cardA);
+
+          const cardB = new THREE.Mesh(cGeo, holoGlowMat);
+          cardB.scale.setScalar(0.84);
+          cardB.position.set(0.28, -0.14, -0.22);
+          cardB.rotation.set(0.15, -0.28, 0.12);
+          g.add(cardB);
+
+          const radar = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.022, 14, 64), crystalMat);
+          radar.rotation.x = 1.15;
+          g.add(radar);
+          sculptures.push(g);
+        })();
+
+        // 1: 吉时企业官网 — 30s 官网棱镜 (Octahedral optical prism + structured GEO orbital rings)
+        (function () {
+          const g = new THREE.Group();
+          const prismGeo = new THREE.OctahedronGeometry(0.86, 0);
+          const prism = new THREE.Mesh(prismGeo, crystalMat);
+          g.add(prism);
+          const prismRim = new THREE.Mesh(prismGeo, holoRimMat);
+          prismRim.scale.setScalar(1.03);
+          g.add(prismRim);
+
+          const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), holoGlowMat);
+          g.add(core);
+
+          const orbitA = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.024, 14, 64), metalDark);
+          orbitA.rotation.set(0.8, 0.4, 0);
+          g.add(orbitA);
+          const orbitB = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.024, 14, 64), holoGlowMat);
+          orbitB.rotation.set(-0.8, 0.4, 0);
+          g.add(orbitB);
+          sculptures.push(g);
+        })();
+
+        // 2: 吉时品牌商城 — 自有商城金库 (Dodecahedral Titanium Vault + dual locking vault rings)
+        (function () {
+          const g = new THREE.Group();
+          const vault = new THREE.Mesh(new THREE.DodecahedronGeometry(0.76, 0), metalDark);
+          g.add(vault);
+          const dial = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.055, 16, 48), holoGlowMat);
+          dial.position.z = 0.68;
+          g.add(dial);
+          const guardRing = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.045, 16, 64), crystalMat);
+          guardRing.rotation.y = 0.55;
+          g.add(guardRing);
+          sculptures.push(g);
+        })();
+
+        // 3: 吉时严选供应链 — 北杭佛三仓星体 (Central hub + 3 warehouse star nodes & supply arcs)
+        (function () {
+          const g = new THREE.Group();
+          const hub = new THREE.Mesh(new THREE.IcosahedronGeometry(0.54, 2), metalDark);
+          g.add(hub);
+          const hubRim = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 2), holoRimMat);
+          g.add(hubRim);
+
+          for (let i = 0; i < 3; i++) {
+            const ang = (i / 3) * Math.PI * 2;
+            const nodePos = new THREE.Vector3(
+              Math.cos(ang) * 1.15,
+              (i - 1) * 0.36,
+              Math.sin(ang) * 1.15
+            );
+            const sat = new THREE.Mesh(new THREE.SphereGeometry(0.19, 24, 18), holoGlowMat);
+            sat.position.copy(nodePos);
+            g.add(sat);
+
+            const arcCurve = new THREE.CatmullRomCurve3([
+              new THREE.Vector3(0, 0, 0),
+              nodePos.clone().multiplyScalar(0.55).add(new THREE.Vector3(0, 0.38, 0)),
+              nodePos
+            ]);
+            const tube = new THREE.Mesh(new THREE.TubeGeometry(arcCurve, 24, 0.026, 10, false), crystalMat);
+            g.add(tube);
+          }
+          sculptures.push(g);
+        })();
+
+        // 4: 吉时 AI 智能 — AI 三核陀螺 (3 orthogonal precision gimbal gyro rings + pulsing AI core)
+        (function () {
+          const g = new THREE.Group();
+          const core = new THREE.Mesh(new THREE.SphereGeometry(0.38, 32, 24), holoGlowMat);
+          g.add(core);
+          const r1 = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.036, 16, 64), crystalMat);
+          const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.036, 16, 64), metalDark);
+          r2.rotation.x = Math.PI * 0.5;
+          const r3 = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.036, 16, 64), holoGlowMat);
+          r3.rotation.y = Math.PI * 0.5;
+          g.add(r1, r2, r3);
+          g.userData.gyros = [r1, r2, r3];
+          sculptures.push(g);
+        })();
+
+        // 5: 吉时分享 — 二级裂变双星环 (Interlocked binary torus rings with 2-tier compliant nodes)
+        (function () {
+          const g = new THREE.Group();
+          const ringA = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.055, 18, 64), holoGlowMat);
+          ringA.position.x = -0.34;
+          ringA.rotation.y = 0.48;
+          g.add(ringA);
+
+          const ringB = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.055, 18, 64), crystalMat);
+          ringB.position.x = 0.34;
+          ringB.rotation.x = 1.12;
+          g.add(ringB);
+
+          const node1 = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), holoGlowMat);
+          node1.position.set(-1.12, 0.1, 0);
+          const node2 = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), metalDark);
+          node2.position.set(1.12, -0.1, 0);
+          g.add(node1, node2);
+          sculptures.push(g);
+        })();
+
+        const sculptureWeights = sculptures.map(function (s, idx) {
+          s.visible = idx === 0;
+          s.scale.setScalar(idx === 0 ? 1 : 0.001);
+          stageRoot.add(s);
+          return idx === 0 ? 1.0 : 0.0;
+        });
+
+        let activeIndex = 0;
+        const targetColor = new THREE.Color(MODULES_META[0].color);
+        let userDragY = 0;
+        let dragging = false;
+        let lx = 0;
+
+        canvas.addEventListener("pointerdown", function (e) {
+          dragging = true;
+          lx = e.clientX;
+        });
+        window.addEventListener("pointermove", function (e) {
+          if (!dragging) return;
+          userDragY += (e.clientX - lx) * 0.01;
+          lx = e.clientX;
+        }, { passive: true });
+        window.addEventListener("pointerup", function () { dragging = false; });
+
+        const holoTabs = document.querySelectorAll("[data-holo-index]");
+        const metricEl = document.getElementById("holoMetric");
+        const noteEl = document.getElementById("holoNote");
+
+        holoTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            const idx = Number(tab.getAttribute("data-holo-index")) || 0;
+            if (idx < 0 || idx >= sculptures.length) return;
+            activeIndex = idx;
+            telemetry.holoIndex = idx;
+            wrap.setAttribute("data-module-index", String(idx));
+            holoTabs.forEach(function (t) {
+              t.setAttribute("aria-selected", String(t === tab));
+            });
+            sculptures[idx].visible = true;
+            if (sculptureWeights[idx] < 0.22) sculptureWeights[idx] = 0.22;
+            const m = MODULES_META[idx];
+            targetColor.set(m.color);
+            if (metricEl) metricEl.textContent = m.metric;
+            if (noteEl) noteEl.textContent = m.note;
+          });
+        });
+
+        function resizeHolo() {
+          const r = wrap.getBoundingClientRect();
+          const w = Math.max(r.width || 560, 280);
+          const h = Math.max(r.height || 420, 300);
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.position.z = w < 460 ? 6.4 : 5.4;
+          camera.updateProjectionMatrix();
+        }
+        resizeHolo();
+        if (typeof ResizeObserver !== "undefined") {
+          new ResizeObserver(resizeHolo).observe(wrap);
+        } else {
+          window.addEventListener("resize", resizeHolo);
+        }
+
+        // Pre-warm all 6 sculptures during compile so switching is zero-hitch 60fps
+        sculptures.forEach(function (s) { s.visible = true; });
+        renderer.compile(scene, camera);
+        sculptures.forEach(function (s, idx) { s.visible = idx === activeIndex; });
+
+        let visible = true;
+        let prevT = performance.now() * 0.001;
+
+        function renderHolo(nowSec) {
+          const dt = Math.min(Math.max(nowSec - prevT, 0.001), 0.05);
+          prevT = nowSec;
+
+          holoGlowMat.color.lerp(targetColor, Math.min(1, dt * 7));
+          holoGlowMat.emissive.lerp(targetColor, Math.min(1, dt * 7));
+          holoRimMat.uniforms.uColor.value.lerp(targetColor, Math.min(1, dt * 7));
+
+          // Interruptible cross-morph damping (60fps smooth under rapid consecutive tab clicks)
+          const dampIn = 1.0 - Math.exp(-dt * 11.0);
+          const dampOut = 1.0 - Math.exp(-dt * 14.0);
+          for (let i = 0; i < sculptures.length; i++) {
+            const s = sculptures[i];
+            const targetW = i === activeIndex ? 1.0 : 0.0;
+            sculptureWeights[i] += (targetW - sculptureWeights[i]) * (i === activeIndex ? dampIn : dampOut);
+            const w = sculptureWeights[i];
+            if (i !== activeIndex && w < 0.015) {
+              sculptureWeights[i] = 0;
+              s.visible = false;
+              continue;
+            }
+            s.visible = true;
+            s.scale.setScalar(Math.max(0.001, w));
+            s.rotation.y = nowSec * 0.55 * motionScale + userDragY + (1.0 - w) * 0.85;
+            s.rotation.x = Math.sin(nowSec * 0.8) * 0.14 * motionScale;
+            s.position.y = Math.sin(nowSec * 1.7) * 0.07 * motionScale;
+
+            if (s.userData.gyros) {
+              const gyros = s.userData.gyros;
+              gyros[0].rotation.x = nowSec * 1.4 * motionScale;
+              gyros[1].rotation.y = nowSec * 1.1 * motionScale;
+              gyros[2].rotation.z = nowSec * 0.9 * motionScale;
+            }
+          }
+
+          renderer.render(scene, camera);
+          telemetry.drawCalls.holo = renderer.info.render.calls;
+        }
+
+        renderHolo(prevT + 0.016);
+
+        if (typeof IntersectionObserver !== "undefined") {
+          new IntersectionObserver(function (entries) {
+            visible = entries[0].isIntersecting;
+            if (visible) prevT = performance.now() * 0.001;
+          }, { threshold: 0.02 }).observe(wrap);
+        }
+
+        function loop() {
+          requestAnimationFrame(loop);
+          if (!visible) return;
+          renderHolo(performance.now() * 0.001);
+        }
+        requestAnimationFrame(loop);
+      }
+
+      // Boot all three spatial stages cleanly
+      initHeroStage();
+      initCardStage();
+      initHoloStage();
+    })();
+  </script>
+</body>
+</html>
